@@ -69,5 +69,11 @@ window.CONTEUDO = {
     { t: "Entrega", d: "Recebes os ficheiros finais ou o sistema a funcionar, com as explicações necessárias." }
   ],
 
+  // Formação: "detalhe" é opcional (instituição, ano). Vazio = não aparece.
+  formacao: [
+    { curso: "Licenciatura em Design Gráfico", detalhe: "" },
+    { curso: "Técnico de TI", detalhe: "" }
+  ],
+
   ferramentas: ["Photoshop", "Illustrator", "Canva", "Figma", "Windows", "Redes e Wi-Fi", "HTML e CSS"]
 };

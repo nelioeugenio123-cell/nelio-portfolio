@@ -100,6 +100,8 @@
   $("#serv-design").innerHTML = servicos("design");
   $("#serv-it").innerHTML = servicos("it");
   $("#passos").innerHTML = C.processo.map((s) => `<li><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p></li>`).join("");
+  $("#formacao").innerHTML = (C.formacao || []).map((f) =>
+    `<li><b>${esc(f.curso)}</b>${f.detalhe ? `<span>${esc(f.detalhe)}</span>` : ""}</li>`).join("");
   $("#ferramentas").innerHTML = C.ferramentas.map((f) => `<li>${esc(f)}</li>`).join("");
 
   /* ---------- contactos e WhatsApp ---------- */
