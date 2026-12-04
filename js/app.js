@@ -1,0 +1,157 @@
+{
+  const C = window.CONTEUDO;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const cats = Object.fromEntries(C.categorias.map((c) => [c.id, c.nome]));
+
+  /* ---------- modo Design / IT ---------- */
+  const setModo = (m) => {
+    document.documentElement.dataset.modo = m;
+    document.querySelectorAll("[data-set-modo]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setModo === m)));
+    document.querySelector('meta[name="theme-color"]').content = m === "it" ? "#080D2B" : "#2A44E8";
+    try { localStorage.setItem("modo", m); } catch (e) {}
+  };
+  let modoInicial = "design";
+  try { modoInicial = localStorage.getItem("modo") || "design"; } catch (e) {}
+  setModo(modoInicial === "it" ? "it" : "design");
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-set-modo]");
+    if (b) setModo(b.dataset.setModo);
+  });
+
+  /* ---------- arte provisória para projetos sem imagem ---------- */
+  const arte = (p, i) => {
+    const c = esc(p.cor || "#2A44E8");
+    const v = i % 3;
+    let g = "";
+    if (v === 0) {
+      g = [150, 112, 74, 36].map((r, k) => `<circle cx="290" cy="215" r="${r}" fill="${k % 2 ? c : "#fff"}" opacity="${k % 2 ? 1 : 0.92}"/>`).join("")
+        + `<circle cx="88" cy="80" r="34" fill="#FF7A1A"/>`;
+    } else if (v === 1) {
+      for (let y = 0; y < 7; y++) for (let x = 0; x < 9; x++) {
+        const cx = x * 52 + (y % 2 ? 26 : 0), cy = y * 52;
+        const forte = (x + y) % 4 === 0;
+        g += `<rect x="${cx - 14}" y="${cy - 14}" width="28" height="28" transform="rotate(45 ${cx} ${cy})" fill="${forte ? "#FF7A1A" : "#fff"}" opacity="${forte ? 1 : 0.22}"/>`;
+      }
+    } else {
+      for (let k = 0; k < 8; k++) g += `<rect y="${k * 40}" width="400" height="18" fill="#fff" opacity=".14"/>`;
+      g += `<circle cx="200" cy="150" r="92" fill="#FF7A1A"/><circle cx="200" cy="150" r="44" fill="#fff"/>`;
+    }
+    return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${c}"/>${g}</svg>`;
+  };
+  // Com 3 ou mais imagens, a capa mostra as três primeiras lado a lado,
+  // a não ser que o projeto escolha uma imagem de capa com "capa: n"
+  const capa = (p, i) => {
+    const im = p.imagens || [];
+    if (!im.length) return arte(p, i);
+    if (Number.isInteger(p.capa) && im[p.capa]) return `<img src="${esc(im[p.capa])}" alt="" loading="lazy">`;
+    if (im.length >= 3) return `<span class="mosaico">${im.slice(0, 3).map((s) => `<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</span>`;
+    return `<img src="${esc(im[0])}" alt="" loading="lazy">`;
+  };
+
+  /* ---------- trabalhos ---------- */
+  let filtro = "todos";
+  const desenharFiltros = () => {
+    $("#filtros").innerHTML = [{ id: "todos", nome: "Todos" }, ...C.categorias]
+      .map((c) => `<button type="button" class="chip" data-f="${esc(c.id)}" aria-pressed="${c.id === filtro}">${esc(c.nome)}</button>`).join("");
+  };
+  const desenharGrelha = () => {
+    const lista = C.projetos.map((p, i) => ({ p, i })).filter(({ p }) => filtro === "todos" || p.categoria === filtro);
+    $("#grelha").innerHTML = lista.length
+      ? lista.map(({ p, i }) => `<button type="button" class="card" data-i="${i}">
+          <span class="thumb">${capa(p, i)}</span>
+          <span class="card-t">${esc(p.titulo)}</span>
+          <span class="card-c">${esc(cats[p.categoria] || "")}</span>
+        </button>`).join("")
+      : `<p class="vazio">Ainda não há projetos nesta categoria.</p>`;
+  };
+  $("#filtros").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-f]");
+    if (!b) return;
+    filtro = b.dataset.f;
+    desenharFiltros();
+    desenharGrelha();
+  });
+  desenharFiltros();
+  desenharGrelha();
+
+  const dlg = $("#det");
+  $("#grelha").addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (!card) return;
+    const i = +card.dataset.i, p = C.projetos[i];
+    $("#det-media").classList.toggle("varias", (p.imagens || []).length > 1);
+    $("#det-media").classList.toggle("impar", (p.imagens || []).length > 1 && (p.imagens || []).length % 2 === 1);
+    $("#det-media").innerHTML = (p.imagens && p.imagens.length)
+      ? p.imagens.map((src) => `<img src="${esc(src)}" alt="${esc(p.titulo)}">`).join("")
+      : arte(p, i);
+    $("#det-t").textContent = p.titulo;
+    $("#det-meta").textContent = [cats[p.categoria], p.cliente, p.ano].filter(Boolean).join(", ");
+    $("#det-d").textContent = p.resumo || "";
+    $("#det-links").innerHTML = (p.links || [])
+      .map((l) => `<a class="btn cheio" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("");
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  });
+  $("#det-fechar").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
+  /* ---------- serviços, processo, ferramentas ---------- */
+  const servicos = (k) => C.servicos[k].map((s) => `<li><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p></li>`).join("");
+  $("#serv-design").innerHTML = servicos("design");
+  $("#serv-it").innerHTML = servicos("it");
+  $("#passos").innerHTML = C.processo.map((s) => `<li><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p></li>`).join("");
+  $("#ferramentas").innerHTML = C.ferramentas.map((f) => `<li>${esc(f)}</li>`).join("");
+
+  /* ---------- contactos e WhatsApp ---------- */
+  const k = C.contacto;
+  const num = (k.whatsapp || "").replace(/\D/g, "");
+  const numBonito = /^258\d{9}$/.test(num) ? `+258 ${num.slice(3, 5)} ${num.slice(5, 8)} ${num.slice(8)}` : "+" + num;
+  const wa = (texto) => `https://wa.me/${num}${texto ? "?text=" + encodeURIComponent(texto) : ""}`;
+  if (num) document.querySelectorAll(".js-whats").forEach((a) => { a.href = wa("Olá Nélio, vi o teu site."); a.target = "_blank"; a.rel = "noopener"; });
+
+  // Nome curto a mostrar para cada link (ex: @utilizador)
+  const perfil = (url) => {
+    let s = url.replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop();
+    try { s = decodeURIComponent(s); } catch (e) {}
+    return s;
+  };
+  const nomeLinkedin = (url) => perfil(url).replace(/-[0-9a-z]*\d[0-9a-z]*$/i, "").split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+  const link = (url, texto) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(texto)}</a>`;
+
+  const linhas = [
+    ["WhatsApp", num ? link(wa(), numBonito) : ""],
+    ["Email", k.email ? `<a href="mailto:${esc(k.email)}">${esc(k.email)}</a>` : ""],
+    ["LinkedIn", k.linkedin ? link(k.linkedin, nomeLinkedin(k.linkedin)) : ""],
+    ["Instagram", k.instagram ? link(k.instagram, "@" + perfil(k.instagram)) : ""],
+    ["Facebook", k.facebook ? link(k.facebook, perfil(k.facebook)) : ""],
+    ["Behance", k.behance ? link(k.behance, perfil(k.behance)) : ""],
+    ["Onde estou", k.local ? `<b>${esc(k.local)}</b>` : ""]
+  ];
+  $("#contactos").innerHTML = linhas
+    .filter(([, v]) => v)
+    .map(([n, v]) => `<li><span>${n}</span>${v}</li>`).join("");
+
+  const enviar = $("#f-enviar"), nota = $("#f-nota");
+  const atualizar = () => {
+    if (!num) {
+      enviar.setAttribute("aria-disabled", "true");
+      enviar.removeAttribute("href");
+      nota.textContent = "O botão fica ativo quando o número de WhatsApp for adicionado.";
+      return;
+    }
+    const nome = $("#f-nome").value.trim(), tipo = $("#f-tipo").value, msg = $("#f-msg").value.trim();
+    const texto = `Olá Nélio, sou ${nome || "(nome)"}. Preciso de ajuda com ${tipo}.` + (msg ? `\n\n${msg}` : "");
+    enviar.href = wa(texto);
+    enviar.target = "_blank";
+    enviar.rel = "noopener";
+    nota.textContent = "Abre o WhatsApp com a tua mensagem já escrita.";
+  };
+  $("#form").addEventListener("input", atualizar);
+  $("#form").addEventListener("submit", (e) => e.preventDefault());
+  atualizar();
+
+  /* ---------- rodapé e aviso ---------- */
+  $("#ano").textContent = new Date().getFullYear();
+  if (C.rascunho) $("#aviso").hidden = false;
+}
