@@ -72,7 +72,8 @@ window.CONTEUDO = {
   // Formação: "detalhe" é opcional (instituição, ano). Vazio = não aparece.
   formacao: [
     { curso: "Licenciatura em Design Gráfico", detalhe: "" },
-    { curso: "Técnico de TI", detalhe: "" }
+    { curso: "Técnico de TI", detalhe: "" },
+    { curso: "Design UX", detalhe: "" }
   ],
 
   ferramentas: ["Photoshop", "Illustrator", "Canva", "Figma", "Windows", "Redes e Wi-Fi", "HTML e CSS"]
