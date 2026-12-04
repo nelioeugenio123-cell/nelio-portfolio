@@ -75,6 +75,21 @@
   desenharFiltros();
   desenharGrelha();
 
+  // Inclinação 3D dos cartões do portfólio ao passar o rato
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    $("#grelha").addEventListener("pointermove", (e) => {
+      const th = e.target.closest(".thumb");
+      if (!th) return;
+      const r = th.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      th.style.transform = `perspective(900px) rotateX(${(-y * 9).toFixed(2)}deg) rotateY(${(x * 11).toFixed(2)}deg) scale(1.02)`;
+    });
+    $("#grelha").addEventListener("pointerout", (e) => {
+      const th = e.target.closest(".thumb");
+      if (th && !th.contains(e.relatedTarget)) th.style.transform = "";
+    });
+  }
+
   const dlg = $("#det");
   $("#grelha").addEventListener("click", (e) => {
     const card = e.target.closest(".card");

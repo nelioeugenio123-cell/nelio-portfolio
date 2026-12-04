@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@500&family=Unbounded:wght@700;800&display=swap">
 <link rel="stylesheet" href="css/estilo.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 </head>
 <body>
 
@@ -46,6 +47,7 @@
       </div>
     </div>
 
+    <div class="cena3d" id="cena3d" aria-hidden="true"></div>
     <svg class="cena" viewBox="0 0 1200 420" aria-hidden="true">
       <defs>
         <pattern id="quadricula" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#3CC8B4" stroke-opacity=".10"/></pattern>
@@ -238,5 +240,6 @@
 
 <script src="js/conteudo.js"></script>
 <script src="js/app.js"></script>
+<script type="module" src="js/cena3d.js"></script>
 </body>
 </html>
