@@ -8,7 +8,7 @@
   const setModo = (m) => {
     document.documentElement.dataset.modo = m;
     document.querySelectorAll("[data-set-modo]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setModo === m)));
-    document.querySelector('meta[name="theme-color"]').content = m === "it" ? "#080D2B" : "#2A44E8";
+    document.querySelector('meta[name="theme-color"]').content = m === "it" ? "#0C1013" : "#121722";
     try { localStorage.setItem("modo", m); } catch (e) {}
   };
   let modoInicial = "design";
@@ -21,21 +21,21 @@
 
   /* ---------- arte provisória para projetos sem imagem ---------- */
   const arte = (p, i) => {
-    const c = esc(p.cor || "#2A44E8");
+    const c = esc(p.cor || "#1F2A44");
     const v = i % 3;
     let g = "";
     if (v === 0) {
       g = [150, 112, 74, 36].map((r, k) => `<circle cx="290" cy="215" r="${r}" fill="${k % 2 ? c : "#fff"}" opacity="${k % 2 ? 1 : 0.92}"/>`).join("")
-        + `<circle cx="88" cy="80" r="34" fill="#FF7A1A"/>`;
+        + `<circle cx="88" cy="80" r="34" fill="#6E8BFF"/>`;
     } else if (v === 1) {
       for (let y = 0; y < 7; y++) for (let x = 0; x < 9; x++) {
         const cx = x * 52 + (y % 2 ? 26 : 0), cy = y * 52;
         const forte = (x + y) % 4 === 0;
-        g += `<rect x="${cx - 14}" y="${cy - 14}" width="28" height="28" transform="rotate(45 ${cx} ${cy})" fill="${forte ? "#FF7A1A" : "#fff"}" opacity="${forte ? 1 : 0.22}"/>`;
+        g += `<rect x="${cx - 14}" y="${cy - 14}" width="28" height="28" transform="rotate(45 ${cx} ${cy})" fill="${forte ? "#6E8BFF" : "#fff"}" opacity="${forte ? 1 : 0.22}"/>`;
       }
     } else {
       for (let k = 0; k < 8; k++) g += `<rect y="${k * 40}" width="400" height="18" fill="#fff" opacity=".14"/>`;
-      g += `<circle cx="200" cy="150" r="92" fill="#FF7A1A"/><circle cx="200" cy="150" r="44" fill="#fff"/>`;
+      g += `<circle cx="200" cy="150" r="92" fill="#6E8BFF"/><circle cx="200" cy="150" r="44" fill="#fff"/>`;
     }
     return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${c}"/>${g}</svg>`;
   };
