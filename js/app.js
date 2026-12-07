@@ -81,7 +81,9 @@
   const limite = grelha ? +grelha.dataset.limite || 0 : 0;
   let filtro = "todos";
   const desenharFiltros = () => {
-    $("#filtros").innerHTML = [{ id: "todos", nome: "Todos" }, ...C.categorias]
+    // só mostra as categorias que têm projetos
+    const usadas = new Set(C.projetos.map((p) => p.categoria));
+    $("#filtros").innerHTML = [{ id: "todos", nome: "Todos" }, ...C.categorias.filter((c) => usadas.has(c.id))]
       .map((c) => `<button type="button" class="chip" data-f="${esc(c.id)}" aria-pressed="${c.id === filtro}">${esc(c.nome)}</button>`).join("");
   };
   const desenharGrelha = () => {
@@ -133,14 +135,19 @@
     $("#det-media").classList.toggle("varias", (p.imagens || []).length > 1);
     $("#det-media").classList.toggle("impar", (p.imagens || []).length > 1 && (p.imagens || []).length % 2 === 1);
     $("#det-media").innerHTML = (p.imagens && p.imagens.length)
-      ? p.imagens.map((src) => img(src, `alt="${esc(p.titulo)}" decoding="async"`, false)).join("")
+      ? p.imagens.map((src, k) => img(src, `alt="${esc(p.titulo)}, imagem ${k + 1}" loading="lazy" decoding="async"`, false)).join("")
       : arte(p, i);
     $("#det-t").textContent = p.titulo;
     $("#det-meta").textContent = [cats[p.categoria], p.cliente, p.ano].filter(Boolean).join(", ");
-    $("#det-d").textContent = p.resumo || "";
+    // História do projeto: o desafio, o que fiz e o resultado (se houver); senão, o resumo
+    const bloco = (t, x) => (x ? `<h4>${t}</h4><p>${esc(x)}</p>` : "");
+    $("#det-d").innerHTML = p.desafio
+      ? bloco("O desafio", p.desafio) + bloco("O que fiz", p.solucao) + bloco("O resultado", p.resultado)
+      : `<p>${esc(p.resumo || "")}</p>`;
     $("#det-links").innerHTML = (p.links || [])
       .map((l) => `<a class="btn cheio" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("");
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    dlg.scrollTop = 0;
   });
   if (dlg) {
     $("#det-fechar").addEventListener("click", () => dlg.close());
@@ -213,6 +220,28 @@
   atualizar();
 
   /* ---------- rodapé e aviso ---------- */
+
+  /* ---------- menu do telemóvel ---------- */
+  const topo = $(".topo"), menuBtn = $(".menu-btn"), menu = $("#menu");
+  if (topo && menuBtn && menu) {
+    const fechar = () => { menu.classList.remove("aberto"); menuBtn.setAttribute("aria-expanded", "false"); };
+    menuBtn.addEventListener("click", () => {
+      const abrir = !menu.classList.contains("aberto");
+      menu.classList.toggle("aberto", abrir);
+      menuBtn.setAttribute("aria-expanded", String(abrir));
+      if (abrir) topo.classList.remove("escondido");
+    });
+    addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
+    document.addEventListener("click", (e) => { if (!topo.contains(e.target)) fechar(); });
+    // esconde o topo ao descer e mostra-o ao subir (só no telemóvel)
+    let ultimoY = scrollY;
+    addEventListener("scroll", () => {
+      const y = scrollY;
+      if (innerWidth <= 760 && !menu.classList.contains("aberto")) topo.classList.toggle("escondido", y > ultimoY && y > 140);
+      ultimoY = y;
+    }, { passive: true });
+  }
+
   $("#ano").textContent = new Date().getFullYear();
   if (C.rascunho) $("#aviso").hidden = false;
 }

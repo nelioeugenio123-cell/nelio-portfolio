@@ -26,10 +26,10 @@ window.CONTEUDO = {
       { t: "Catálogos e promoções", d: "Artes de produto com preços, para partilhar no WhatsApp e no Facebook." }
     ],
     it: [
-      { t: "Suporte técnico", d: "Diagnóstico e reparação de computadores, portáteis e impressoras." },
+      { t: "Sites e presença online", d: "Sites, catálogos online, domínio próprio e email profissional." },
       { t: "Redes e Wi-Fi", d: "Instalação e configuração de redes para casa, loja ou escritório." },
       { t: "Instalação de sistemas", d: "Windows, Office, antivírus e os programas de que o teu trabalho precisa." },
-      { t: "Sites e presença online", d: "Sites simples, domínio próprio e email profissional." }
+      { t: "Suporte técnico", d: "Diagnóstico e reparação de computadores, portáteis e impressoras." }
     ]
   },
 
@@ -45,31 +45,46 @@ window.CONTEUDO = {
   projetos: [
     { destaque: true, titulo: "Redes sociais da Aanzoo Distribuidor", cliente: "Aanzoo Distribuidor", categoria: "redes", ano: "2026", cor: "#1F2A44", capa: [0, 1],
       imagens: ["img/aanzoo-redes-4.jpg", "img/aanzoo-redes-5.jpg", "img/aanzoo-redes-1.jpg", "img/aanzoo-redes-2.jpg", "img/aanzoo-redes-3.jpg"],
+      desafio: "Um distribuidor com centenas de produtos precisa de mostrar novidades e promoções todas as semanas, com uma imagem que as lojas clientes reconheçam logo.",
+      solucao: "Criei um estilo fixo para as artes de produto, com o preço em destaque e a faixa de contacto do WhatsApp, e faço as artes, os vídeos promocionais e os anúncios pagos para Facebook, Instagram e TikTok.",
+      resultado: "",
       resumo: "Gestão das páginas de Facebook, Instagram e TikTok de um grande distribuidor em Moçambique: artes de produto, vídeos promocionais para lojas clientes e anúncios pagos.",
       links: [{ t: "Ver no Instagram", url: "https://www.instagram.com/aanzoodistribuidor.shop/" }] },
     { destaque: true, titulo: "Site da NEXA Microcrédito & Finanças", cliente: "NEXA (empresa própria)", categoria: "it", ano: "2026", cor: "#0E4D3A", capa: 0,
       imagens: ["img/nexa-site-1.jpg", "img/nexa-site-2.jpg"],
+      desafio: "Explicar o microcrédito de forma simples e receber pedidos sem obrigar o cliente a ir ao escritório.",
+      solucao: "Site com os produtos de crédito, como funciona e os requisitos, e um pedido de empréstimo online em quatro passos que chega pelo WhatsApp.",
+      resultado: "",
       resumo: "Site completo da NEXA: produtos de crédito, como funciona, requisitos, contactos e um pedido de empréstimo online em quatro passos que chega pelo WhatsApp.",
       links: [{ t: "Abrir o site", url: "https://nexa-creditos.vercel.app/" }] },
     { titulo: "Catálogo online da Aanzoo", cliente: "Aanzoo Distribuidor", categoria: "it", ano: "2026", cor: "#2B2F3A", capa: 0,
       imagens: ["img/aanzoo-catalogo-1.jpg", "img/aanzoo-catalogo-2.jpg"],
+      desafio: "Pôr mais de 700 produtos à mão das lojas clientes, no telemóvel e sem aplicação para instalar.",
+      solucao: "Catálogo online com pesquisa por produto ou marca, 22 categorias e envio da encomenda direto para o WhatsApp do vendedor de cada loja.",
+      resultado: "",
       resumo: "Catálogo com mais de 700 produtos em 22 categorias. A loja procura por produto ou marca, escolhe o seu vendedor e envia a encomenda diretamente para o WhatsApp dele.",
       links: [{ t: "Abrir o catálogo", url: "https://claude.ai/artifact/HpXjB6LAPPdruvruj9uyN8" }] },
     { destaque: true, titulo: "Identidade visual da NEXA", cliente: "NEXA (empresa própria)", categoria: "identidade", ano: "2026", cor: "#0E4D3A", capa: 0,
       imagens: ["img/nexa-aplicacao-1.jpg", "img/nexa-logo-2.jpg", "img/nexa-logo-1.jpg", "img/nexa-logo-3.jpg", "img/nexa-logo-4.jpg", "img/nexa-logo-5.jpg", "img/nexa-aplicacao-2.jpg", "img/nexa-aplicacao-3.jpg"],
+      desafio: "Uma empresa de microcrédito nova precisa de passar confiança desde o primeiro contacto.",
+      solucao: "Logótipo com o X em dourado, quatro versões de cor, tipografia Montserrat e as aplicações da marca em cartões de visita, posts e stories.",
+      resultado: "",
       resumo: "Logótipo da NEXA Microcrédito & Finanças e as suas versões de cor: verde-escuro, verde, creme e preto, sempre com o X em dourado. Tipografia Montserrat. Inclui as aplicações da marca: cartões de visita, posts e stories para as redes sociais.",
       links: [{ t: "Ver no Instagram", url: "https://www.instagram.com/nexacreditos.mz/" }] },
     { destaque: true, titulo: "HUBSOCIAL: marca, site e briefing de clientes", cliente: "HUBSOCIAL", categoria: "identidade", ano: "2026", cor: "#161826", capa: [0, 1],
       imagens: ["img/hubsocial-marca.jpg", "img/hubsocial-briefing-1.jpg", "img/hubsocial-briefing-2.jpg"],
+      desafio: "Antes de desenhar uma identidade visual é preciso conhecer bem o negócio do cliente, e as conversas soltas perdem-se.",
+      solucao: "Site institucional da HUBSOCIAL e um inquérito de briefing com a marca, que o cliente preenche no telemóvel. As respostas chegam já organizadas pelo WhatsApp.",
+      resultado: "",
       resumo: "Trabalho para a HUBSOCIAL, produtora de fotografia, vídeo, drone e reels: o site institucional da marca e um inquérito de briefing com a identidade da HUBSOCIAL, que o cliente preenche no telemóvel antes de começarmos uma identidade visual. As respostas chegam já organizadas pelo WhatsApp.",
       links: [{ t: "Ver o site", url: "https://claude.ai/artifact/MW8Mu7hbK3sh889peNtijT" }, { t: "Abrir o briefing", url: "https://claude.ai/artifact/QSVYxZVV2qiwHFAKxASDYS" }] },
-    { titulo: "Cartão de visita digital da direção da Aanzoo", cliente: "Aanzoo Distribuidor", categoria: "impressos", ano: "2026", cor: "#2B2F3A", capa: 0,
+    { titulo: "Cartão de visita digital da direção da Aanzoo", cliente: "Aanzoo Distribuidor", categoria: "it", ano: "2026", cor: "#2B2F3A", capa: 0,
       imagens: ["img/aanzoo-cartao-1.jpg", "img/aanzoo-cartao-2.jpg", "img/aanzoo-cartao-3.jpg"],
+      desafio: "A direção do grupo precisava de um cartão que funcionasse em papel e no telemóvel.",
+      solucao: "Cartão em azul e dourado com uma versão clara, verso com os países onde o grupo opera, e uma página digital com chamada, WhatsApp, email e guardar contacto a um toque.",
+      resultado: "",
       resumo: "Cartão de visita do General Manager da Aanzoo Group: frente em azul e dourado e numa versão clara, verso com os países onde o grupo opera, e uma página digital com os contactos a um toque (chamada, WhatsApp, email e guardar contacto).",
-      links: [{ t: "Ver o cartão", url: "https://claude.ai/artifact/PG5q2RwqvGECUHDCikG2at" }] },
-    { titulo: "Campanha de perfis de streaming", cliente: "Projeto próprio", categoria: "redes", ano: "2026", cor: "#2B2F3A", capa: [0, 1],
-      imagens: ["img/streaming-1.jpg", "img/streaming-2.jpg"],
-      resumo: "Artes para divulgar um serviço próprio nas redes sociais: tabela com os dois tipos de perfil e os preços, e um guia visual em quatro passos para o cliente entrar na conta no ecrã da televisão." }
+      links: [{ t: "Ver o cartão", url: "https://claude.ai/artifact/PG5q2RwqvGECUHDCikG2at" }] }
   ],
 
   processo: [

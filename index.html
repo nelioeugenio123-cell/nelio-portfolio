@@ -32,7 +32,8 @@
     <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#6E8BFF"/><path d="M11.5 25V11l13 14V11" fill="none" stroke="#0B0E14" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
     Nélio Chiulele
   </a>
-  <nav aria-label="Páginas">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span>Menu</button>
+  <nav id="menu" aria-label="Páginas">
     <a href="trabalhos.html">Trabalhos</a>
     <a href="servicos.html">Serviços</a>
     <a href="sobre.html">Sobre</a>
@@ -45,7 +46,7 @@
 <section class="hero" id="inicio">
   <div class="wrap">
     <a class="quem" href="sobre.html">
-      <img class="avatar" src="img/mini/nelio.webp" alt="" width="56" height="56">
+      <img class="avatar" src="img/mini/nelio.webp" alt="Foto de Nélio Chiulele" width="56" height="56">
       <span class="disp"><i aria-hidden="true"></i>Disponível para projetos</span>
     </a>
     <h1>Nélio<br>Chiulele</h1>
@@ -53,7 +54,7 @@
       <p class="digita" aria-label="Design gráfico, Design UX e Técnico de TI"><span class="digita-t" aria-hidden="true">Design gráfico</span><span class="cursor" aria-hidden="true"></span></p>
       <p>
         <span data-so="design">Designer gráfico em Moçambique. Crio marcas, artes e materiais que fazem o teu negócio ser reconhecido.</span>
-        <span data-so="it">Técnico de IT em Moçambique. Monto redes, reparo computadores e mantenho o teu escritório a trabalhar.</span>
+        <span data-so="it">Técnico de IT em Moçambique. Faço sites e catálogos online, e monto as redes e os sistemas que mantêm o teu negócio a funcionar.</span>
       </p>
       <div class="modo" role="group" aria-label="Ver o meu trabalho de">
         <button type="button" data-set-modo="design" aria-pressed="true">Design</button>
@@ -156,9 +157,9 @@
   <div class="wrap">
     <h2 id="marcas-t">Marcas em que trabalhei</h2>
     <ul>
-      <li><a href="trabalhos.html" title="Aanzoo Distribuidor"><img src="img/marcas/aanzoo.png" alt="Aanzoo Distribuidor" height="40" loading="lazy"></a></li>
-      <li><a href="trabalhos.html" title="NEXA Microcrédito &amp; Finanças"><img src="img/marcas/nexa.png" alt="NEXA Microcrédito &amp; Finanças" height="40" loading="lazy"></a></li>
-      <li><a href="trabalhos.html" title="HUBSOCIAL" class="hub" aria-label="HUBSOCIAL">
+      <li><a href="trabalhos.html" aria-label="Ver trabalhos para a Aanzoo Distribuidor"><img src="img/marcas/aanzoo.png" alt="Aanzoo Distribuidor" height="40" loading="lazy"></a></li>
+      <li><a href="trabalhos.html" aria-label="Ver trabalhos para a NEXA Microcrédito e Finanças"><img src="img/marcas/nexa.png" alt="NEXA Microcrédito &amp; Finanças" height="40" loading="lazy"></a></li>
+      <li><a href="trabalhos.html" class="hub" aria-label="Ver trabalhos para a HUBSOCIAL">
         <svg viewBox="0 0 330 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="4.5"/><circle cx="32" cy="32" r="10" fill="none" stroke="currentColor" stroke-width="4.5"/><text x="78" y="45" font-family="Figtree,system-ui,sans-serif" font-weight="700" font-size="38" letter-spacing="5" fill="currentColor">HUBSOCIAL</text></svg>
       </a></li>
     </ul>
@@ -197,13 +198,13 @@
 
 <dialog id="det" aria-labelledby="det-t">
   <button class="fechar" id="det-fechar" type="button" aria-label="Fechar">×</button>
-  <div class="det-media" id="det-media"></div>
   <div class="det-texto">
     <h3 id="det-t"></h3>
     <p class="nota" id="det-meta"></p>
-    <p id="det-d"></p>
+    <div class="det-historia" id="det-d"></div>
     <div class="det-links" id="det-links"></div>
   </div>
+  <div class="det-media" id="det-media"></div>
 </dialog>
 
 <section class="band chamada" id="chamada">
@@ -217,7 +218,7 @@
       <span class="camada atual">Precisas de uma marca?</span>
       <span class="camada nova"></span>
     </div>
-    <p>Marcas, artes para redes sociais, sites e a parte técnica do teu escritório.</p>
+    <p>Marcas, artes para redes sociais, sites e a parte técnica da tua presença digital.</p>
     <div class="chamada-acoes"><a class="btn cheio" href="contacto.html">Pedir uma proposta</a><a class="btn" href="servicos.html">Ver serviços</a></div>
   </div>
 </section>

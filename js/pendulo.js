@@ -9,7 +9,7 @@
   const caixa = document.getElementById("pend-frase");
   if (!sec || !n || !caixa) return;
   const atual = caixa.querySelector(".atual"), nova = caixa.querySelector(".nova");
-  const FRASES = ["Precisas de uma marca?", "Artes para o Instagram?", "O computador avariou?", "Um site para o teu negócio?", "Fala comigo."];
+  const FRASES = ["Precisas de uma marca?", "Artes para o Instagram?", "Um catálogo online?", "Um site para o teu negócio?", "Fala comigo."];
   const ULTIMA = FRASES.length - 1;
   const pinta = (el, i) => { el.textContent = FRASES[i]; el.classList.toggle("destaque", i === ULTIMA); };
   let fi = 0; pinta(atual, 0);
@@ -19,51 +19,50 @@
   // geometria (coordenadas da secção). O ponto de suspensão fica acima da secção.
   let W = 0, P = 0, L = 0, cx = 0, bx = 0, by = 0, bw = 0, bh = 0, amp = 0.6, k = 3;
   const medir = () => {
-    const rs = sec.getBoundingClientRect(), rc = caixa.getBoundingClientRect();
+    // mede só o texto (a caixa pode ser mais larga do que a frase)
+    const intervalo = document.createRange(); intervalo.selectNodeContents(atual);
+    const rs = sec.getBoundingClientRect(), rc = intervalo.getBoundingClientRect();
     W = rs.width; cx = W / 2;
     bx = rc.left - rs.left; by = rc.top - rs.top; bw = rc.width; bh = rc.height;
     P = W < 760 ? 320 : 520;
-    L = P + by + bh + 44;
     const yc = P + by + bh / 2;
     amp = Math.min(1.15, Math.atan((bw / 2 + 60) / yc) + 0.08);
+    // fio comprido o suficiente para o "N" passar sempre por baixo da frase
+    L = (P + by + bh + 22) / Math.cos(amp);
     k = 9.8 / (L / 260); // período de cerca de 3 segundos
+    const fundo = caixa.getBoundingClientRect().bottom - rs.top - parseFloat(caixa.style.marginBottom || 0) * 0;
+    const espaco = Math.ceil(-P + L - Math.max(by + bh, fundo - 0) + 64 + 28);
+    if (Math.abs(parseFloat(caixa.style.marginBottom || 0) - espaco) > 2) caixa.style.marginBottom = espaco + "px";
     fio.setAttribute("viewBox", `0 0 ${W} ${rs.height}`);
   };
 
   let th = -amp, v = 0, agarrado = false;
   const xLinha = (y) => cx + (y + P) * Math.tan(th);
 
-  // revelação da frase seguinte
-  let estado = "esq", dir = 0;
+  // troca da frase: a antiga sai quando o fio entra na frase,
+  // a nova entra quando o fio acaba de a atravessar (nunca as duas ao mesmo tempo)
+  let estado = "esq", entrada = "esq";
+  nova.hidden = true;
   const lado = () => {
     const xT = xLinha(by) - bx, xB = xLinha(by + bh) - bx;
     if (xT < -8 && xB < -8) return "esq";
     if (xT > bw + 8 && xB > bw + 8) return "dir";
     return "dentro";
   };
-  const recortar = () => {
-    const xT = xLinha(by) - bx, xB = xLinha(by + bh) - bx, e = 40;
-    const esq = `polygon(${-e}px ${-e}px, ${xT}px ${-e}px, ${xB}px ${bh + e}px, ${-e}px ${bh + e}px)`;
-    const dirP = `polygon(${xT}px ${-e}px, ${bw + e}px ${-e}px, ${bw + e}px ${bh + e}px, ${xB}px ${bh + e}px)`;
-    // a frase nova fica do lado por onde o fio já passou
-    nova.style.clipPath = dir > 0 ? esq : dirP;
-    atual.style.clipPath = dir > 0 ? dirP : esq;
+  // quando o fio passa o meio da frase, a frase troca: a antiga desaparece
+  // depressa e só depois entra a nova (nunca as duas sobrepostas)
+  let trocou = false;
+  const trocar = () => {
+    atual.classList.add("saindo");
+    setTimeout(() => { fi = (fi + 1) % FRASES.length; pinta(atual, fi); medir(); atual.classList.remove("saindo"); }, 160);
   };
   const atualizarFrase = () => {
     const l = lado();
-    if (estado !== "dentro" && l === "dentro") {
-      dir = estado === "esq" ? 1 : -1;
-      pinta(nova, (fi + 1) % FRASES.length);
-      nova.hidden = false;
-      medir();
+    if (estado !== "dentro" && l === "dentro") { entrada = estado; trocou = false; }
+    if (l === "dentro" && !trocou) {
+      const xc = xLinha(by + bh / 2) - bx;
+      if (entrada === "esq" ? xc > bw * 0.5 : xc < bw * 0.5) { trocou = true; trocar(); }
     }
-    if (estado === "dentro" && l !== "dentro") {
-      const atravessou = (dir > 0 && l === "dir") || (dir < 0 && l === "esq");
-      if (atravessou) { fi = (fi + 1) % FRASES.length; pinta(atual, fi); }
-      nova.hidden = true; atual.style.clipPath = "none";
-      medir();
-    }
-    if (l === "dentro") recortar();
     estado = l;
   };
 
