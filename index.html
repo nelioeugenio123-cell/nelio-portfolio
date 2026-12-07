@@ -44,6 +44,10 @@
 <main>
 <section class="hero" id="inicio">
   <div class="wrap">
+    <a class="quem" href="sobre.html">
+      <img class="avatar" src="img/mini/nelio.webp" alt="" width="56" height="56">
+      <span class="disp"><i aria-hidden="true"></i>Disponível para projetos</span>
+    </a>
     <h1>Nélio<br>Chiulele</h1>
     <div class="hero-linha">
       <p class="digita" aria-label="Design gráfico, Design UX e Técnico de TI"><span class="digita-t" aria-hidden="true">Design gráfico</span><span class="cursor" aria-hidden="true"></span></p>
@@ -55,6 +59,11 @@
         <button type="button" data-set-modo="design" aria-pressed="true">Design</button>
         <button type="button" data-set-modo="it" aria-pressed="false">IT</button>
       </div>
+    </div>
+
+    <div class="hero-acoes">
+      <a class="btn cheio" href="trabalhos.html">Ver trabalhos</a>
+      <a class="btn js-whats" href="contacto.html">Falar no WhatsApp</a>
     </div>
 
     <div class="cena3d" id="cena3d" aria-hidden="true"></div>
@@ -140,10 +149,19 @@
       </g>
     </svg>
 
-    <div class="hero-acoes">
-      <a class="btn cheio" href="trabalhos.html">Ver trabalhos</a>
-      <a class="btn js-whats" href="contacto.html">Falar no WhatsApp</a>
-    </div>
+  </div>
+</section>
+
+<section class="marcas" aria-labelledby="marcas-t">
+  <div class="wrap">
+    <h2 id="marcas-t">Marcas em que trabalhei</h2>
+    <ul>
+      <li><a href="trabalhos.html" title="Aanzoo Distribuidor"><img src="img/marcas/aanzoo.png" alt="Aanzoo Distribuidor" height="40" loading="lazy"></a></li>
+      <li><a href="trabalhos.html" title="NEXA Microcrédito &amp; Finanças"><img src="img/marcas/nexa.png" alt="NEXA Microcrédito &amp; Finanças" height="40" loading="lazy"></a></li>
+      <li><a href="trabalhos.html" title="HUBSOCIAL" class="hub" aria-label="HUBSOCIAL">
+        <svg viewBox="0 0 330 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="4.5"/><circle cx="32" cy="32" r="10" fill="none" stroke="currentColor" stroke-width="4.5"/><text x="78" y="45" font-family="Figtree,system-ui,sans-serif" font-weight="700" font-size="38" letter-spacing="5" fill="currentColor">HUBSOCIAL</text></svg>
+      </a></li>
+    </ul>
   </div>
 </section>
 
@@ -155,13 +173,24 @@
   </div>
 </section>
 
+<section class="band resumo" aria-labelledby="resumo-t">
+  <div class="wrap">
+    <div class="cabeca"><h2 id="resumo-t">O que faço</h2><p>Trato da imagem do teu negócio e da tecnologia que o faz funcionar.</p></div>
+    <div class="resumo-col">
+      <article class="col-design"><h3>Design</h3><ul id="res-design"></ul></article>
+      <article class="col-it"><h3>IT</h3><ul id="res-it"></ul></article>
+    </div>
+    <div class="mais"><a class="btn" href="servicos.html">Ver todos os serviços</a></div>
+  </div>
+</section>
+
 <section class="band" id="trabalhos">
   <div class="wrap">
     <div class="cabeca">
       <h2>Trabalhos em destaque</h2>
       <p>Alguns projetos recentes de design e de IT. Toca num projeto para ver os detalhes.</p>
     </div>
-    <div class="grelha" id="grelha" data-limite="3"></div>
+    <div class="grelha" id="grelha" data-limite="4"></div>
     <div class="mais"><a class="btn cheio" href="trabalhos.html">Ver todos os trabalhos</a></div>
   </div>
 </section>

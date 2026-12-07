@@ -43,11 +43,11 @@ window.CONTEUDO = {
   // Cada projeto: põe as imagens na pasta /img e escreve o caminho, ex: "img/nexa-1.jpg".
   // Sem imagem, o site desenha uma arte provisória com a cor indicada.
   projetos: [
-    { titulo: "Redes sociais da Aanzoo Distribuidor", cliente: "Aanzoo Distribuidor", categoria: "redes", ano: "2026", cor: "#1F2A44", capa: [0, 1],
+    { destaque: true, titulo: "Redes sociais da Aanzoo Distribuidor", cliente: "Aanzoo Distribuidor", categoria: "redes", ano: "2026", cor: "#1F2A44", capa: [0, 1],
       imagens: ["img/aanzoo-redes-4.jpg", "img/aanzoo-redes-5.jpg", "img/aanzoo-redes-1.jpg", "img/aanzoo-redes-2.jpg", "img/aanzoo-redes-3.jpg"],
       resumo: "Gestão das páginas de Facebook, Instagram e TikTok de um grande distribuidor em Moçambique: artes de produto, vídeos promocionais para lojas clientes e anúncios pagos.",
       links: [{ t: "Ver no Instagram", url: "https://www.instagram.com/aanzoodistribuidor.shop/" }] },
-    { titulo: "Site da NEXA Microcrédito & Finanças", cliente: "NEXA (empresa própria)", categoria: "it", ano: "2026", cor: "#0E4D3A", capa: 0,
+    { destaque: true, titulo: "Site da NEXA Microcrédito & Finanças", cliente: "NEXA (empresa própria)", categoria: "it", ano: "2026", cor: "#0E4D3A", capa: 0,
       imagens: ["img/nexa-site-1.jpg", "img/nexa-site-2.jpg"],
       resumo: "Site completo da NEXA: produtos de crédito, como funciona, requisitos, contactos e um pedido de empréstimo online em quatro passos que chega pelo WhatsApp.",
       links: [{ t: "Abrir o site", url: "https://nexa-creditos.vercel.app/" }] },
@@ -55,11 +55,11 @@ window.CONTEUDO = {
       imagens: ["img/aanzoo-catalogo-1.jpg", "img/aanzoo-catalogo-2.jpg"],
       resumo: "Catálogo com mais de 700 produtos em 22 categorias. A loja procura por produto ou marca, escolhe o seu vendedor e envia a encomenda diretamente para o WhatsApp dele.",
       links: [{ t: "Abrir o catálogo", url: "https://claude.ai/artifact/HpXjB6LAPPdruvruj9uyN8" }] },
-    { titulo: "Identidade visual da NEXA", cliente: "NEXA (empresa própria)", categoria: "identidade", ano: "2026", cor: "#0E4D3A", capa: 0,
+    { destaque: true, titulo: "Identidade visual da NEXA", cliente: "NEXA (empresa própria)", categoria: "identidade", ano: "2026", cor: "#0E4D3A", capa: 0,
       imagens: ["img/nexa-aplicacao-1.jpg", "img/nexa-logo-2.jpg", "img/nexa-logo-1.jpg", "img/nexa-logo-3.jpg", "img/nexa-logo-4.jpg", "img/nexa-logo-5.jpg", "img/nexa-aplicacao-2.jpg", "img/nexa-aplicacao-3.jpg"],
       resumo: "Logótipo da NEXA Microcrédito & Finanças e as suas versões de cor: verde-escuro, verde, creme e preto, sempre com o X em dourado. Tipografia Montserrat. Inclui as aplicações da marca: cartões de visita, posts e stories para as redes sociais.",
       links: [{ t: "Ver no Instagram", url: "https://www.instagram.com/nexacreditos.mz/" }] },
-    { titulo: "HUBSOCIAL: marca, site e briefing de clientes", cliente: "HUBSOCIAL", categoria: "identidade", ano: "2026", cor: "#161826", capa: [0, 1],
+    { destaque: true, titulo: "HUBSOCIAL: marca, site e briefing de clientes", cliente: "HUBSOCIAL", categoria: "identidade", ano: "2026", cor: "#161826", capa: [0, 1],
       imagens: ["img/hubsocial-marca.jpg", "img/hubsocial-briefing-1.jpg", "img/hubsocial-briefing-2.jpg"],
       resumo: "Trabalho para a HUBSOCIAL, produtora de fotografia, vídeo, drone e reels: o site institucional da marca e um inquérito de briefing com a identidade da HUBSOCIAL, que o cliente preenche no telemóvel antes de começarmos uma identidade visual. As respostas chegam já organizadas pelo WhatsApp.",
       links: [{ t: "Ver o site", url: "https://claude.ai/artifact/MW8Mu7hbK3sh889peNtijT" }, { t: "Abrir o briefing", url: "https://claude.ai/artifact/QSVYxZVV2qiwHFAKxASDYS" }] },

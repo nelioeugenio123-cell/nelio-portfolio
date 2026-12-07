@@ -86,7 +86,10 @@
   };
   const desenharGrelha = () => {
     let lista = C.projetos.map((p, i) => ({ p, i })).filter(({ p }) => filtro === "todos" || p.categoria === filtro);
-    if (limite) lista = lista.slice(0, limite);
+    if (limite) {
+      const marcados = lista.filter(({ p }) => p.destaque);
+      lista = (marcados.length ? marcados : lista).slice(0, limite);
+    }
     $("#grelha").innerHTML = lista.length
       ? lista.map(({ p, i }) => `<button type="button" class="card" data-i="${i}">
           <span class="thumb">${capa(p, i)}${revela(p)}</span>
@@ -149,6 +152,9 @@
   const encher = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
   encher("#serv-design", servicos("design"));
   encher("#serv-it", servicos("it"));
+  const resumo = (k) => C.servicos[k].slice(0, 3).map((s) => `<li>${esc(s.t)}</li>`).join("");
+  encher("#res-design", resumo("design"));
+  encher("#res-it", resumo("it"));
   encher("#passos", C.processo.map((s) => `<li><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p></li>`).join(""));
   encher("#formacao", (C.formacao || []).map((f) =>
     `<li><b>${esc(f.curso)}</b>${f.detalhe ? `<span>${esc(f.detalhe)}</span>` : ""}</li>`).join(""));
