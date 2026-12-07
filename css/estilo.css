@@ -87,6 +87,21 @@ html[data-modo=design] .cena-it,html[data-modo=it] .cena-design{opacity:0;transf
   .hero .cena3d{height:clamp(440px,44vw,600px)}
 }
 
+/* ---------- mosaico cultural ---------- */
+.mosaico-faixa{position:relative;background:#0B0E14;border-bottom:1px solid var(--linha)}
+.mosaico-grelha{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:3px;padding:3px}
+.azulejo{aspect-ratio:1;border-radius:6px;overflow:hidden;perspective:400px;cursor:crosshair}
+.azulejo svg{display:block;width:100%;height:100%;transition:transform .26s ease-in,filter .3s}
+.azulejo.vira svg{transform:rotateY(90deg)}
+.azulejo:hover svg{filter:brightness(1.15)}
+.mosaico-legenda{position:absolute;left:max(5vw,16px);bottom:clamp(16px,3vw,32px);max-width:min(460px,calc(100% - 32px));padding:18px 22px;border-radius:16px;
+  background:var(--vidro-brilho),rgba(11,14,20,.62);border:1px solid var(--vidro-borda);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:var(--vidro-sombra)}
+.mosaico-legenda h2{font-size:clamp(20px,2.2vw,26px);margin-bottom:6px}
+.mosaico-legenda p{font-size:15px;color:var(--mute);line-height:1.5}
+@media (max-width:600px){.mosaico-grelha{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+  .mosaico-legenda{position:static;margin:12px 16px 16px;max-width:none}}
+
 /* ---------- trabalhos ---------- */
 .cabeca{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px;margin-bottom:32px}
 .cabeca p{max-width:46ch;color:var(--mute)}
