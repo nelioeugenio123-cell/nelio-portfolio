@@ -27,12 +27,13 @@ const ponto = (lat, lon, r) => {
 };
 
 function iniciar() {
+  const movel = innerWidth < 760 || matchMedia("(hover: none)").matches;
   const css = getComputedStyle(document.documentElement);
   const corAcento = () => new THREE.Color(css.getPropertyValue("--acento").trim() || "#6E8BFF");
   const DOURADO = new THREE.Color("#F2B33D");
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1.5 : 2));
+  renderer.setPixelRatio(movel ? 1 : Math.min(devicePixelRatio || 1, 2));
   caixa.appendChild(renderer.domElement);
   const cena = new THREE.Scene();
   const camara = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
@@ -44,7 +45,7 @@ function iniciar() {
   const R = 1.9;
 
   // ---------- esfera de partículas (espiral de Fibonacci, com "pelo" à volta) ----------
-  const N = 6500, pos = new Float32Array(N * 3), cor = new Float32Array(N * 3), ouro = new Uint8Array(N);
+  const N = movel ? 3500 : 6500, pos = new Float32Array(N * 3), cor = new Float32Array(N * 3), ouro = new Uint8Array(N);
   const base = corAcento(), branco = new THREE.Color("#E9ECF1");
   const moz = ponto(-18.7, 35.5, 1); // centro de Moçambique
   for (let i = 0; i < N; i++) {
@@ -154,9 +155,12 @@ function iniciar() {
   let visivel = true;
   new IntersectionObserver((en) => { visivel = en[0].isIntersecting; }).observe(caixa);
   const relogio = new THREE.Clock();
-  const quadro = () => {
+  let ultimoQuadro = 0;
+  const quadro = (agora = 0) => {
     requestAnimationFrame(quadro);
     if (!visivel || document.hidden) return;
+    if (movel && agora - ultimoQuadro < 32) return; // telemóvel: 30 imagens por segundo
+    ultimoQuadro = agora;
     const dt = Math.min(relogio.getDelta(), 0.05), t = relogio.elapsedTime;
     if (!menosMovimento) {
       if (!arrastar) { globo.rotation.y += 0.09 * dt + velY * 0.92; velY *= 0.92; }

@@ -90,9 +90,12 @@
 
       let visivel = false, t0 = performance.now(), ultimo = t0;
       new IntersectionObserver((en) => { visivel = en[0].isIntersecting; }).observe(caixa);
+      // no telemóvel a órbita anda a 30 imagens por segundo (chega bem e gasta metade)
+      const intervalo = matchMedia("(hover: none)").matches ? 32 : 0;
       const quadro = (t) => {
         requestAnimationFrame(quadro);
         if (!visivel || document.hidden) { ultimo = t; return; }
+        if (t - ultimo < intervalo) return;
         const dt = Math.min(0.05, (t - ultimo) / 1000); ultimo = t;
         const tempo = (t - t0) / 1000;
         for (const it of itens) {

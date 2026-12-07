@@ -365,10 +365,12 @@ form .btn{justify-self:start}
   background:var(--vidro);border:1px solid var(--vidro-borda);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);width:fit-content}
 .quem .avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--acento);transition:border-color .5s}
 .quem .disp{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
-.quem .disp i{width:9px;height:9px;border-radius:50%;background:#2BD27C;box-shadow:0 0 0 0 rgba(43,210,124,.6);animation:pulsar 2s infinite}
-@keyframes pulsar{70%{box-shadow:0 0 0 9px rgba(43,210,124,0)}100%{box-shadow:0 0 0 0 rgba(43,210,124,0)}}
+.quem .disp i{position:relative;width:9px;height:9px;border-radius:50%;background:#2BD27C}
+/* o anel mexe só com transform e opacity: não obriga o navegador a redesenhar a página */
+.quem .disp i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#2BD27C;animation:pulsar 2s infinite;will-change:transform,opacity}
+@keyframes pulsar{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(3);opacity:0}}
 .quem:hover{border-color:var(--acento)}
-@media (prefers-reduced-motion:reduce){.quem .disp i{animation:none}}
+@media (prefers-reduced-motion:reduce){.quem .disp i::after{animation:none;opacity:0}}
 
 /* No computador o topo passa a ter 4 linhas: foto, nome, texto, botões */
 @media (min-width:960px){
@@ -486,3 +488,24 @@ form .btn{justify-self:start}
 .rascunho-cursor{position:absolute;left:0;top:0;display:flex;align-items:flex-start;gap:2px;transition:transform .42s cubic-bezier(.5,0,.2,1);will-change:transform}
 .rascunho-cursor svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 .rascunho-cursor b{margin-top:14px;padding:2px 8px;border-radius:6px 6px 6px 2px;font:700 12px/1.4 var(--texto);color:#0B0E14;white-space:nowrap}
+
+
+/* =====================================================================
+   TELEMÓVEL MAIS LEVE
+   O desfoque de vidro (backdrop-filter) obriga o telemóvel a redesenhar
+   tudo o que está por trás a cada movimento. No telemóvel, o vidro passa
+   a ser uma cor translúcida simples, que parece igual e custa quase nada.
+   ===================================================================== */
+@media (hover:none),(max-width:760px){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .topo{background:rgba(15,18,24,.97)}
+  .orbita li{background:rgba(27,32,41,.94)}
+  .numeros li{background:rgba(18,23,34,.88)}
+  .mosaico-legenda{background:rgba(18,23,34,.92)}
+  .menu-btn,.quem{background:rgba(255,255,255,.06)}
+  .morph-passo h3,.morph-passo p{background:rgba(8,11,16,.85)}
+  .orbita li,.fila,.pend-n,.rascunho-cursor{will-change:transform}
+  /* animações que não param: no telemóvel ficam paradas (o ponto verde e o cursor continuam visíveis) */
+  .digita .cursor,.quem .disp i::after{animation:none}
+  .quem .disp i::after{opacity:0}
+}

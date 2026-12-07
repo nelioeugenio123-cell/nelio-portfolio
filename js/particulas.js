@@ -13,7 +13,8 @@ const menosMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (palco && passos.length) iniciar();
 
 function iniciar() {
-  const N = innerWidth < 760 ? 3200 : 5000;
+  const movel = innerWidth < 760 || matchMedia("(hover: none)").matches;
+  const N = movel ? 2200 : 5000;
   const css = getComputedStyle(document.documentElement);
   const acento = () => new THREE.Color(css.getPropertyValue("--acento").trim() || "#6E8BFF");
 
@@ -33,7 +34,7 @@ function iniciar() {
   }
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1.5 : 2));
+  renderer.setPixelRatio(movel ? 1 : Math.min(devicePixelRatio || 1, 2));
   palco.appendChild(renderer.domElement);
   const cena = new THREE.Scene();
   const camara = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
@@ -49,7 +50,7 @@ function iniciar() {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   geo.setAttribute("color", new THREE.BufferAttribute(cor, 3));
-  const pontos = new THREE.Points(geo, new THREE.PointsMaterial({ size: innerWidth < 760 ? 0.032 : 0.022, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false }));
+  const pontos = new THREE.Points(geo, new THREE.PointsMaterial({ size: movel ? 0.036 : 0.022, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false }));
   const grupo = new THREE.Group();
   grupo.add(pontos);
   cena.add(grupo);
@@ -92,10 +93,13 @@ function iniciar() {
   let visivel = true;
   new IntersectionObserver((en) => { visivel = en[0].isIntersecting; }).observe(palco);
   const relogio = new THREE.Clock();
-  let giro = 0, antes = 0;
-  const quadro = () => {
+  let giro = 0, antes = 0, ultimoQ = -99;
+  let ultimoQuadro = 0;
+  const quadro = (agora = 0) => {
     requestAnimationFrame(quadro);
     if (!visivel || document.hidden) return;
+    if (movel && agora - ultimoQuadro < 32) return; // telemóvel: 30 imagens por segundo
+    ultimoQuadro = agora;
     const t = relogio.getElapsedTime(), dt = Math.min(0.05, t - antes); antes = t;
     const p = progresso();
     marcar(p);
@@ -103,8 +107,11 @@ function iniciar() {
     const a = Math.max(0, Math.min(moldes.length - 1, Math.floor(q)));
     const b = Math.min(moldes.length - 1, a + 1), f = q - a;
     const A = moldes[a], B = moldes[b];
-    const tremer = menosMovimento ? 0 : 0.012;
-    for (let k = 0; k < N; k++) {
+    // no telemóvel os pontos não tremem: só se recalculam quando o scroll muda a forma
+    const tremer = menosMovimento || movel ? 0 : 0.012;
+    const mudou = Math.abs(q - ultimoQ) > 0.0005 || tremer > 0;
+    ultimoQ = q;
+    if (mudou) for (let k = 0; k < N; k++) {
       const fk = suave(Math.max(0, Math.min(1, (f - atraso[k]) / 0.65)));
       // a meio da transformação os pontos espalham-se um pouco
       const sopro = Math.sin(fk * Math.PI) * 0.35;
@@ -114,7 +121,7 @@ function iniciar() {
         pos[j] = v + Math.sin(ruido[j] + t * 1.3) * (tremer + sopro * 0.25);
       }
     }
-    geo.attributes.position.needsUpdate = true;
+    if (mudou) geo.attributes.position.needsUpdate = true;
     if (!menosMovimento) {
       rx += (alvoX - rx) * 0.05; ry += (alvoY - ry) * 0.05;
       // a nuvem gira; quando vira ícone, volta a ficar de frente

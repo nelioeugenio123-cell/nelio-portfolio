@@ -212,7 +212,7 @@
         if (!visivel || document.hidden) return;
         const todos = grelha.querySelectorAll(".azulejo");
         if (todos.length) trocar(todos[r(todos.length)]);
-      }, 1300);
+      }, matchMedia("(hover: none)").matches ? 2600 : 1300); // no telemóvel, metade das trocas
     }
   }
 }
