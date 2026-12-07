@@ -77,13 +77,16 @@
   };
 
   /* ---------- trabalhos ---------- */
+  const grelha = $("#grelha"), filtros = $("#filtros");
+  const limite = grelha ? +grelha.dataset.limite || 0 : 0;
   let filtro = "todos";
   const desenharFiltros = () => {
     $("#filtros").innerHTML = [{ id: "todos", nome: "Todos" }, ...C.categorias]
       .map((c) => `<button type="button" class="chip" data-f="${esc(c.id)}" aria-pressed="${c.id === filtro}">${esc(c.nome)}</button>`).join("");
   };
   const desenharGrelha = () => {
-    const lista = C.projetos.map((p, i) => ({ p, i })).filter(({ p }) => filtro === "todos" || p.categoria === filtro);
+    let lista = C.projetos.map((p, i) => ({ p, i })).filter(({ p }) => filtro === "todos" || p.categoria === filtro);
+    if (limite) lista = lista.slice(0, limite);
     $("#grelha").innerHTML = lista.length
       ? lista.map(({ p, i }) => `<button type="button" class="card" data-i="${i}">
           <span class="thumb">${capa(p, i)}${revela(p)}</span>
@@ -92,18 +95,18 @@
         </button>`).join("")
       : `<p class="vazio">Ainda não há projetos nesta categoria.</p>`;
   };
-  $("#filtros").addEventListener("click", (e) => {
+  if (filtros) filtros.addEventListener("click", (e) => {
     const b = e.target.closest("[data-f]");
     if (!b) return;
     filtro = b.dataset.f;
     desenharFiltros();
     desenharGrelha();
   });
-  desenharFiltros();
-  desenharGrelha();
+  if (filtros) desenharFiltros();
+  if (grelha) desenharGrelha();
 
   // Inclinação 3D dos cartões do portfólio ao passar o rato
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (grelha && matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     $("#grelha").addEventListener("pointermove", (e) => {
       const th = e.target.closest(".thumb");
       if (!th) return;
@@ -120,7 +123,7 @@
   }
 
   const dlg = $("#det");
-  $("#grelha").addEventListener("click", (e) => {
+  if (grelha && dlg) grelha.addEventListener("click", (e) => {
     const card = e.target.closest(".card");
     if (!card) return;
     const i = +card.dataset.i, p = C.projetos[i];
@@ -136,17 +139,20 @@
       .map((l) => `<a class="btn cheio" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("");
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   });
-  $("#det-fechar").addEventListener("click", () => dlg.close());
-  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  if (dlg) {
+    $("#det-fechar").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  }
 
   /* ---------- serviços, processo, ferramentas ---------- */
   const servicos = (k) => C.servicos[k].map((s) => `<li><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p></li>`).join("");
-  $("#serv-design").innerHTML = servicos("design");
-  $("#serv-it").innerHTML = servicos("it");
-  $("#passos").innerHTML = C.processo.map((s) => `<li><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p></li>`).join("");
-  $("#formacao").innerHTML = (C.formacao || []).map((f) =>
-    `<li><b>${esc(f.curso)}</b>${f.detalhe ? `<span>${esc(f.detalhe)}</span>` : ""}</li>`).join("");
-  $("#ferramentas").innerHTML = C.ferramentas.map((f) => `<li>${esc(f)}</li>`).join("");
+  const encher = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
+  encher("#serv-design", servicos("design"));
+  encher("#serv-it", servicos("it"));
+  encher("#passos", C.processo.map((s) => `<li><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p></li>`).join(""));
+  encher("#formacao", (C.formacao || []).map((f) =>
+    `<li><b>${esc(f.curso)}</b>${f.detalhe ? `<span>${esc(f.detalhe)}</span>` : ""}</li>`).join(""));
+  encher("#ferramentas", C.ferramentas.map((f) => `<li>${esc(f)}</li>`).join(""));
 
   /* ---------- contactos e WhatsApp ---------- */
   const k = C.contacto;
@@ -174,12 +180,13 @@
     ["Behance", k.behance ? link(k.behance, perfil(k.behance)) : ""],
     ["Onde estou", k.local ? `<b>${esc(k.local)}</b>` : ""]
   ];
-  $("#contactos").innerHTML = linhas
+  if ($("#contactos")) $("#contactos").innerHTML = linhas
     .filter(([, v]) => v)
     .map(([n, v]) => `<li><span>${n}</span>${v}</li>`).join("");
 
   const enviar = $("#f-enviar"), nota = $("#f-nota");
   const atualizar = () => {
+    if (!enviar) return;
     if (!num) {
       enviar.setAttribute("aria-disabled", "true");
       enviar.removeAttribute("href");
@@ -193,8 +200,10 @@
     enviar.rel = "noopener";
     nota.textContent = "Abre o WhatsApp com a tua mensagem já escrita.";
   };
-  $("#form").addEventListener("input", atualizar);
-  $("#form").addEventListener("submit", (e) => e.preventDefault());
+  if ($("#form")) {
+    $("#form").addEventListener("input", atualizar);
+    $("#form").addEventListener("submit", (e) => e.preventDefault());
+  }
   atualizar();
 
   /* ---------- rodapé e aviso ---------- */

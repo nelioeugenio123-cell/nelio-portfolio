@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt" data-modo="design">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serviços | Nélio Chiulele</title>
+<meta name="description" content="Serviços de design gráfico e de IT: identidade visual, artes para redes sociais, suporte técnico, redes e sites.">
+<meta property="og:title" content="Serviços | Nélio Chiulele">
+<meta property="og:description" content="Serviços de design gráfico e de IT: identidade visual, artes para redes sociais, suporte técnico, redes e sites.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nelio-portfolio.vercel.app/servicos">
+<meta property="og:site_name" content="Nélio Chiulele">
+<meta property="og:image" content="https://nelio-portfolio.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nélio Chiulele: Design gráfico, Design UX e Técnico de TI, Moçambique">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nelio-portfolio.vercel.app/img/og.jpg">
+<link rel="canonical" href="https://nelio-portfolio.vercel.app/servicos">
+<meta name="theme-color" content="#121722">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@500&family=Unbounded:wght@700;800&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body class="pag-servicos">
+
+<header class="topo">
+  <a class="marca" href="index.html" aria-label="Nélio Chiulele, início">
+    <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#6E8BFF"/><path d="M11.5 25V11l13 14V11" fill="none" stroke="#0B0E14" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    Nélio Chiulele
+  </a>
+  <nav aria-label="Páginas">
+    <a href="trabalhos.html">Trabalhos</a>
+    <a href="servicos.html" aria-current="page">Serviços</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+  <a class="btn cheio js-whats" href="contacto.html">WhatsApp</a>
+</header>
+
+<main>
+<section class="band servicos" id="servicos">
+  <div class="wrap">
+    <div class="cabeca">
+      <h1 class="titulo-pag">Serviços</h1>
+      <p>Trato da imagem do teu negócio e da tecnologia que o faz funcionar. Podes pedir um dos lados ou os dois.</p>
+    </div>
+    <div class="colunas">
+      <article class="coluna col-design">
+        <h3>Design</h3>
+        <p>Para o teu negócio ser visto e lembrado.</p>
+        <ul id="serv-design"></ul>
+        <a class="btn js-whats" href="contacto.html">Pedir orçamento de design</a>
+      </article>
+      <article class="coluna col-it">
+        <h3>IT</h3>
+        <p>Para os teus equipamentos e sistemas não pararem.</p>
+        <ul id="serv-it"></ul>
+        <a class="btn js-whats" href="contacto.html">Pedir orçamento de IT</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="processo">
+  <div class="wrap">
+    <div class="cabeca"><h2>Como trabalho</h2></div>
+    <ol class="passos" id="passos"></ol>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <span>© <span id="ano">2026</span> Nélio Chiulele</span>
+  <nav aria-label="Páginas do rodapé"><a href="index.html">Início</a><a href="trabalhos.html">Trabalhos</a><a href="servicos.html">Serviços</a><a href="sobre.html">Sobre</a><a href="contacto.html">Contacto</a></nav>
+  <span>Design e IT em Moçambique</span>
+</footer>
+
+<div class="aviso" id="aviso" hidden>Pré-visualização: textos e projetos de exemplo</div>
+
+<script>
+/* Estatísticas de visitas da Vercel (só no site publicado na Vercel) */
+if (!/^(localhost|127\.|.*claudeusercontent|.*claude\.ai)/.test(location.hostname)) {
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s);
+}
+</script>
+<script src="js/conteudo.js"></script>
+<script src="js/app.js"></script>
+<script src="js/animacoes.js"></script>
+</body>
+</html>
