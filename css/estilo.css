@@ -357,3 +357,8 @@ form .btn{justify-self:start}
 .pend-frase .destaque{color:var(--acento)}
 .pend-frase .nova[hidden]{display:block;visibility:hidden}
 .chamada .wrap > p,.chamada-acoes{position:relative;z-index:2}
+
+/* O Nélio olha para o rato (Sobre) */
+.sobre .foto{position:relative}
+.foto .olhar{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.foto.a-olhar .olhar{opacity:1}
