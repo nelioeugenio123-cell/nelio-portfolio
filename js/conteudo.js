@@ -62,7 +62,10 @@ window.CONTEUDO = {
     { titulo: "Cartão de visita digital da direção da Aanzoo", cliente: "Aanzoo Distribuidor", categoria: "impressos", ano: "2026", cor: "#2B2F3A", capa: 0,
       imagens: ["img/aanzoo-cartao-1.jpg", "img/aanzoo-cartao-2.jpg", "img/aanzoo-cartao-3.jpg"],
       resumo: "Cartão de visita do General Manager da Aanzoo Group: frente em azul e dourado e numa versão clara, verso com os países onde o grupo opera, e uma página digital com os contactos a um toque (chamada, WhatsApp, email e guardar contacto).",
-      links: [{ t: "Ver o cartão", url: "https://claude.ai/artifact/PG5q2RwqvGECUHDCikG2at" }] }
+      links: [{ t: "Ver o cartão", url: "https://claude.ai/artifact/PG5q2RwqvGECUHDCikG2at" }] },
+    { titulo: "Campanha de perfis de streaming", cliente: "Projeto próprio", categoria: "redes", ano: "2026", cor: "#2B2F3A", capa: [0, 1],
+      imagens: ["img/streaming-1.jpg", "img/streaming-2.jpg"],
+      resumo: "Artes para divulgar um serviço próprio nas redes sociais: tabela com os dois tipos de perfil e os preços, e um guia visual em quatro passos para o cliente entrar na conta no ecrã da televisão." }
   ],
 
   processo: [
