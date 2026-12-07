@@ -28,7 +28,7 @@ function iniciar() {
 
   // ---------- base ----------
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, innerWidth < 760 ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   caixa.appendChild(renderer.domElement);
 

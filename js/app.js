@@ -19,6 +19,21 @@
     if (b) setModo(b.dataset.setModo);
   });
 
+  /* ---------- imagens leves ----------
+     No conteudo.js escreves "img/nome.jpg". O site usa a versão WebP
+     (mais leve) e, nas capas, a miniatura de img/mini. Se a versão leve
+     não existir, mostra o .jpg original. */
+  const leve = (src, mini) => {
+    const m = /^img\/([^/]+)\.(jpe?g|png)$/i.exec(src);
+    return m ? `img/${mini ? "mini/" : ""}${m[1]}.webp` : src;
+  };
+  const img = (src, extra = "", mini = true) =>
+    `<img src="${esc(leve(src, mini))}" data-orig="${esc(src)}" ${extra}>`;
+  document.addEventListener("error", (e) => {
+    const el = e.target;
+    if (el.tagName === "IMG" && el.dataset.orig && !el.src.endsWith(el.dataset.orig)) el.src = el.dataset.orig;
+  }, true);
+
   /* ---------- arte provisória para projetos sem imagem ---------- */
   const arte = (p, i) => {
     const c = esc(p.cor || "#1F2A44");
@@ -46,11 +61,11 @@
     if (!im.length) return arte(p, i);
     if (Array.isArray(p.capa)) {
       const escolhidas = p.capa.map((n) => im[n]).filter(Boolean);
-      if (escolhidas.length) return `<span class="mosaico" style="grid-template-columns:repeat(${escolhidas.length},minmax(0,1fr))">${escolhidas.map((s) => `<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</span>`;
+      if (escolhidas.length) return `<span class="mosaico" style="grid-template-columns:repeat(${escolhidas.length},minmax(0,1fr))">${escolhidas.map((s) => img(s, 'alt="" loading="lazy" decoding="async"')).join("")}</span>`;
     }
-    if (Number.isInteger(p.capa) && im[p.capa]) return `<img src="${esc(im[p.capa])}" alt="" loading="lazy">`;
-    if (im.length >= 3) return `<span class="mosaico">${im.slice(0, 3).map((s) => `<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</span>`;
-    return `<img src="${esc(im[0])}" alt="" loading="lazy">`;
+    if (Number.isInteger(p.capa) && im[p.capa]) return img(im[p.capa], 'alt="" loading="lazy" decoding="async"');
+    if (im.length >= 3) return `<span class="mosaico">${im.slice(0, 3).map((s) => img(s, 'alt="" loading="lazy" decoding="async"')).join("")}</span>`;
+    return img(im[0], 'alt="" loading="lazy" decoding="async"');
   };
 
   // Imagem que aparece ao passar o rato: a primeira que ainda não está na capa
@@ -58,7 +73,7 @@
     const im = p.imagens || [];
     const usadas = Array.isArray(p.capa) ? p.capa : Number.isInteger(p.capa) ? [p.capa] : im.length >= 3 ? [0, 1, 2] : [0];
     const n = im.findIndex((_, k) => !usadas.includes(k));
-    return n >= 0 ? `<img class="revela" src="${esc(im[n])}" alt="" loading="lazy">` : "";
+    return n >= 0 ? img(im[n], 'class="revela" alt="" loading="lazy" decoding="async"') : "";
   };
 
   /* ---------- trabalhos ---------- */
@@ -112,7 +127,7 @@
     $("#det-media").classList.toggle("varias", (p.imagens || []).length > 1);
     $("#det-media").classList.toggle("impar", (p.imagens || []).length > 1 && (p.imagens || []).length % 2 === 1);
     $("#det-media").innerHTML = (p.imagens && p.imagens.length)
-      ? p.imagens.map((src) => `<img src="${esc(src)}" alt="${esc(p.titulo)}">`).join("")
+      ? p.imagens.map((src) => img(src, `alt="${esc(p.titulo)}" decoding="async"`, false)).join("")
       : arte(p, i);
     $("#det-t").textContent = p.titulo;
     $("#det-meta").textContent = [cats[p.categoria], p.cliente, p.ano].filter(Boolean).join(", ");

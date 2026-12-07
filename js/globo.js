@@ -14,16 +14,6 @@ const temWebGL = () => {
   catch (e) { return false; }
 };
 
-if (caixa) {
-  if (!temWebGL()) desenhoParado();
-  else {
-    const io = new IntersectionObserver((en) => {
-      if (en[0].isIntersecting) { io.disconnect(); try { iniciar(); } catch (e) { console.error(e); desenhoParado(); } }
-    }, { rootMargin: "200px" });
-    io.observe(caixa);
-  }
-}
-
 function desenhoParado() {
   caixa.innerHTML = `<svg class="sem3d" viewBox="0 0 400 400"><defs><radialGradient id="gl" cx="40%" cy="35%"><stop offset="0" stop-color="#3CC8B4" stop-opacity=".5"/><stop offset="1" stop-color="#3CC8B4" stop-opacity=".05"/></radialGradient></defs>
   <circle cx="200" cy="200" r="150" fill="url(#gl)"/><circle cx="200" cy="200" r="150" fill="none" stroke="#3CC8B4" stroke-opacity=".4"/>
@@ -42,7 +32,7 @@ function iniciar() {
   const DOURADO = new THREE.Color("#F2B33D");
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1.5 : 2));
   caixa.appendChild(renderer.domElement);
   const cena = new THREE.Scene();
   const camara = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
@@ -188,3 +178,10 @@ function iniciar() {
   };
   quadro();
 }
+
+// Arranca depois de tudo estar definido
+if (caixa) {
+  if (!temWebGL()) desenhoParado();
+  else { try { iniciar(); } catch (e) { console.error(e); desenhoParado(); } }
+}
+
