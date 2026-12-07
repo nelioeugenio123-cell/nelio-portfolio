@@ -197,25 +197,15 @@
     });
   }
 
-  /* ---------- 5. trabalhos em destaque a flutuar em 3D (Início) ---------- */
-  const destaques = document.querySelector('.grelha[data-limite]');
-  if (destaques && !menosMovimento) {
-    const cartoes = [...destaques.querySelectorAll(".card")];
-    destaques.style.perspective = "1400px";
-    const flutuar = () => {
-      cartoes.forEach((c, i) => {
-        const r = c.getBoundingClientRect();
-        const p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * 0.75)));
-        const q = 1 - (p * p * (3 - 2 * p)); // 1 = longe, 0 = no lugar
-        const lado = i === 0 ? -1 : 1;
-        c.style.transform = q < 0.001 ? "" :
-          `translate3d(0, ${(q * 110).toFixed(1)}px, ${(-q * 320).toFixed(1)}px) rotateX(${(q * 32).toFixed(2)}deg) rotateY(${(lado * q * 22).toFixed(2)}deg) rotateZ(${(lado * q * -4).toFixed(2)}deg)`;
-        c.style.opacity = (0.25 + 0.75 * (1 - q)).toFixed(3);
-      });
+  /* ---------- 6. números do topo a contar ---------- */
+  const numeros = [...document.querySelectorAll(".numeros b[data-n]")];
+  if (numeros.length && !menosMovimento) {
+    const t0 = performance.now(), dur = 1200;
+    const contar = (t) => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - (1 - p) ** 3;
+      numeros.forEach((b) => { b.textContent = Math.round(+b.dataset.n * e); });
+      if (p < 1) requestAnimationFrame(contar);
     };
-    let pedido = 0;
-    addEventListener("scroll", () => { if (!pedido) pedido = requestAnimationFrame(() => { pedido = 0; flutuar(); }); }, { passive: true });
-    addEventListener("resize", flutuar);
-    flutuar();
+    requestAnimationFrame(contar);
   }
 }
