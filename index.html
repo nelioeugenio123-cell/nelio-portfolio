@@ -177,9 +177,17 @@
   </div>
 </dialog>
 
-<section class="band chamada">
+<section class="band chamada" id="chamada">
+  <svg class="pend-fio" id="pend-fio" aria-hidden="true"><line id="pend-linha" x1="0" y1="0" x2="0" y2="0"/></svg>
+  <button class="pend-n" id="pend-n" type="button" aria-label="Mostrar a frase seguinte">
+    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M11.5 25V11l13 14V11" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+  </button>
   <div class="wrap">
-    <h2>Tens um projeto? Fala comigo.</h2>
+    <h2 class="sr-only">Tens um projeto? Fala comigo.</h2>
+    <div class="pend-frase" id="pend-frase" aria-hidden="true">
+      <span class="camada atual">Precisas de uma marca?</span>
+      <span class="camada nova"></span>
+    </div>
     <p>Marcas, artes para redes sociais, sites e a parte técnica do teu escritório.</p>
     <div class="chamada-acoes"><a class="btn cheio" href="contacto.html">Pedir uma proposta</a><a class="btn" href="servicos.html">Ver serviços</a></div>
   </div>
@@ -205,6 +213,7 @@ if (!/^(localhost|127\.|.*claudeusercontent|.*claude\.ai)/.test(location.hostnam
 <script src="js/app.js"></script>
 <script src="js/mosaico.js"></script>
 <script src="js/animacoes.js"></script>
+<script src="js/pendulo.js"></script>
 <script type="module" src="js/3d.js"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@ const webgl = (() => {
 const pode3d = webgl && !poupar && !fraco;
 
 // Cena do topo: com movimento e aparelho capaz
-if (pode3d && !parado) import("./cena3d.js").catch((e) => console.error(e));
+if (pode3d && !parado && document.getElementById("cena3d")) import("./cena3d.js").catch((e) => console.error(e));
 
 // Globo: carrega só quando a secção se aproxima do ecrã
 const globo = document.getElementById("globo");
@@ -31,5 +31,35 @@ if (globo) {
       if (en[0].isIntersecting) { io.disconnect(); import("./globo.js").catch((e) => console.error(e)); }
     }, { rootMargin: "300px" });
     io.observe(globo);
+  }
+}
+
+// Partículas da página Serviços
+const morph = document.getElementById("morph-palco");
+if (morph) {
+  if (pode3d) {
+    const io = new IntersectionObserver((en) => {
+      if (en[0].isIntersecting) { io.disconnect(); import("./particulas.js").catch((e) => console.error(e)); }
+    }, { rootMargin: "400px" });
+    io.observe(morph);
+  } else {
+    // Sem 3D: o ícone do serviço ativo, desenhado em 2D
+    import("./formas.js").then(({ desenhar }) => {
+      const cv = document.createElement("canvas");
+      cv.width = cv.height = 512;
+      cv.className = "morph-2d";
+      morph.appendChild(cv);
+      const passos = [...document.querySelectorAll(".morph-passo")];
+      let atual = -1;
+      const ver = () => {
+        const meio = innerHeight / 2;
+        let i = 0;
+        passos.forEach((p, k) => { if (p.getBoundingClientRect().top < meio) i = k; });
+        passos.forEach((p, k) => p.classList.toggle("ativo", k === i));
+        if (i !== atual) { atual = i; desenhar(cv, i + 1, getComputedStyle(document.documentElement).getPropertyValue("--acento").trim()); }
+      };
+      addEventListener("scroll", ver, { passive: true });
+      ver();
+    });
   }
 }
