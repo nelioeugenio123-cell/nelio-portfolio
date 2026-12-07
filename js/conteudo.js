@@ -59,8 +59,9 @@ window.CONTEUDO = {
       imagens: ["img/nexa-aplicacao-1.jpg", "img/nexa-logo-2.jpg", "img/nexa-logo-1.jpg", "img/nexa-logo-3.jpg", "img/nexa-logo-4.jpg", "img/nexa-logo-5.jpg", "img/nexa-aplicacao-2.jpg", "img/nexa-aplicacao-3.jpg"],
       resumo: "Logótipo da NEXA Microcrédito & Finanças e as suas versões de cor: verde-escuro, verde, creme e preto, sempre com o X em dourado. Tipografia Montserrat. Inclui as aplicações da marca: cartões de visita, posts e stories para as redes sociais.",
       links: [{ t: "Ver no Instagram", url: "https://www.instagram.com/nexacreditos.mz/" }] },
-    { titulo: "Cartão de visita digital da direção da Aanzoo", cliente: "Aanzoo Distribuidor", categoria: "impressos", ano: "2026", cor: "#2B2F3A", imagens: [],
-      resumo: "Cartão de visita do General Manager, em versão impressa e numa página digital com os contactos a um toque: chamada, WhatsApp e email.",
+    { titulo: "Cartão de visita digital da direção da Aanzoo", cliente: "Aanzoo Distribuidor", categoria: "impressos", ano: "2026", cor: "#2B2F3A", capa: 0,
+      imagens: ["img/aanzoo-cartao-1.jpg", "img/aanzoo-cartao-2.jpg", "img/aanzoo-cartao-3.jpg"],
+      resumo: "Cartão de visita do General Manager da Aanzoo Group: frente em azul e dourado e numa versão clara, verso com os países onde o grupo opera, e uma página digital com os contactos a um toque (chamada, WhatsApp, email e guardar contacto).",
       links: [{ t: "Ver o cartão", url: "https://claude.ai/artifact/PG5q2RwqvGECUHDCikG2at" }] }
   ],
 
