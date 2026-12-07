@@ -43,8 +43,8 @@ window.CONTEUDO = {
   // Cada projeto: põe as imagens na pasta /img e escreve o caminho, ex: "img/nexa-1.jpg".
   // Sem imagem, o site desenha uma arte provisória com a cor indicada.
   projetos: [
-    { titulo: "Redes sociais da Aanzoo Distribuidor", cliente: "Aanzoo Distribuidor", categoria: "redes", ano: "2026", cor: "#1F2A44",
-      imagens: ["img/aanzoo-redes-1.jpg", "img/aanzoo-redes-2.jpg", "img/aanzoo-redes-3.jpg", "img/aanzoo-redes-4.jpg", "img/aanzoo-redes-5.jpg"],
+    { titulo: "Redes sociais da Aanzoo Distribuidor", cliente: "Aanzoo Distribuidor", categoria: "redes", ano: "2026", cor: "#1F2A44", capa: [0, 1],
+      imagens: ["img/aanzoo-redes-4.jpg", "img/aanzoo-redes-5.jpg", "img/aanzoo-redes-1.jpg", "img/aanzoo-redes-2.jpg", "img/aanzoo-redes-3.jpg"],
       resumo: "Gestão das páginas de Facebook, Instagram e TikTok de um grande distribuidor em Moçambique: artes de produto, vídeos promocionais para lojas clientes e anúncios pagos.",
       links: [{ t: "Ver no Instagram", url: "https://www.instagram.com/aanzoodistribuidor.shop/" }] },
     { titulo: "Site da NEXA Microcrédito & Finanças", cliente: "NEXA (empresa própria)", categoria: "it", ano: "2026", cor: "#0E4D3A", capa: 0,

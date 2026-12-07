@@ -44,6 +44,10 @@
   const capa = (p, i) => {
     const im = p.imagens || [];
     if (!im.length) return arte(p, i);
+    if (Array.isArray(p.capa)) {
+      const escolhidas = p.capa.map((n) => im[n]).filter(Boolean);
+      if (escolhidas.length) return `<span class="mosaico" style="grid-template-columns:repeat(${escolhidas.length},minmax(0,1fr))">${escolhidas.map((s) => `<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</span>`;
+    }
     if (Number.isInteger(p.capa) && im[p.capa]) return `<img src="${esc(im[p.capa])}" alt="" loading="lazy">`;
     if (im.length >= 3) return `<span class="mosaico">${im.slice(0, 3).map((s) => `<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</span>`;
     return `<img src="${esc(im[0])}" alt="" loading="lazy">`;

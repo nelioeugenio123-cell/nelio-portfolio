@@ -117,7 +117,7 @@ dialog::backdrop{background:rgba(5,7,10,.78)}
 .det-media svg{height:min(45vh,400px)}
 .det-media.varias{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px}
 .det-media.varias img{border-radius:8px}
-.det-media.impar img:first-child{grid-column:span 2}
+.det-media.impar img:last-child{grid-column:span 2}
 .mosaico{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%;height:100%}
 .mosaico img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
 .det-texto{padding:24px clamp(20px,4vw,36px) 32px;display:grid;gap:10px}
