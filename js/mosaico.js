@@ -135,21 +135,51 @@
     };
 
     // ---------- montar a grelha ----------
-    const contarColunas = () => getComputedStyle(grelha).gridTemplateColumns.split(" ").filter(Boolean).length || 1;
+    // Cada fila tem 2 azulejos a mais de cada lado, para poder deslizar
+    // com o scroll sem mostrar buracos nas pontas.
+    let cols = 1;
+    const contarColunas = () => cols;
     const linhas = () => (innerWidth < 600 ? 4 : 3);
-
-    const montar = () => {
-      const total = contarColunas() * linhas();
-      let html = "";
-      for (let i = 0; i < total; i++) html += `<div class="azulejo">${azulejo()}</div>`;
-      grelha.innerHTML = html;
+    const medida = () => {
+      const w = grelha.clientWidth, alvo = innerWidth < 600 ? 64 : 84;
+      cols = Math.max(4, Math.floor((w + 3) / (alvo + 3)));
+      const t = (w - (cols - 1) * 3) / cols;
+      grelha.style.setProperty("--t", t + "px");
+      return t;
     };
-    let ultimas = 0;
+    let filas = [], passoT = 0;
+    const montar = () => {
+      passoT = medida() + 3;
+      let html = "";
+      for (let l = 0; l < linhas(); l++) {
+        html += `<div class="fila">`;
+        for (let i = 0; i < cols + 4; i++) html += `<div class="azulejo">${azulejo()}</div>`;
+        html += `</div>`;
+      }
+      grelha.innerHTML = html;
+      filas = [...grelha.querySelectorAll(".fila")];
+      deslizar();
+    };
+    let ultimas = "";
     const ro = new ResizeObserver(() => {
-      const n = contarColunas() * linhas();
-      if (n !== ultimas) { ultimas = n; montar(); }
+      const assinatura = grelha.clientWidth + "x" + linhas();
+      if (assinatura !== ultimas) { ultimas = assinatura; montar(); }
     });
     ro.observe(grelha);
+
+    // ---------- filas em camadas: deslizam em sentidos opostos com o scroll ----------
+    const deslizar = () => {
+      if (menosMovimento || !filas.length) return;
+      const r = grelha.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
+      const d = (p - 0.5) * 2 * passoT * 1.8;
+      filas.forEach((f, k) => {
+        const sentido = k % 2 ? -1 : 1, vel = 1 - (k % 3) * 0.18;
+        f.style.transform = `translate3d(${(d * sentido * vel).toFixed(1)}px,0,0)`;
+      });
+    };
+    let pedido = 0;
+    addEventListener("scroll", () => { if (!pedido) pedido = requestAnimationFrame(() => { pedido = 0; deslizar(); }); }, { passive: true });
 
     // ---------- trocar azulejos ----------
     const trocar = (el, atraso = 0) => {
@@ -161,7 +191,7 @@
 
     // Ao mudar de modo, uma onda percorre o mosaico da esquerda para a direita
     new MutationObserver(() => {
-      const cols = contarColunas();
+      const cols = contarColunas() + 4;
       grelha.querySelectorAll(".azulejo").forEach((el, i) => {
         if (menosMovimento) { el.innerHTML = azulejo(); return; }
         trocar(el, (i % cols) * 35 + Math.floor(i / cols) * 60);

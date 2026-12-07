@@ -205,3 +205,92 @@ form .btn{justify-self:start}
 .rodape{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:15px;color:var(--mute)}
 .aviso{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;width:max-content;max-width:calc(100% - 32px);
   padding:10px 18px;border-radius:999px;background:var(--acento);color:var(--acento-txt);font-weight:600;font-size:14px;box-shadow:0 6px 20px rgba(8,13,43,.3)}
+
+/* =====================================================================
+   ANIMAÇÕES (inspiradas no vídeo de referência)
+   ===================================================================== */
+
+/* Frase escrita à máquina no topo */
+.hero-linha .digita{width:100%;flex:none;max-width:none;display:flex;align-items:center;min-height:1.5em;
+  font:700 clamp(20px,2.4vw,28px)/1.2 var(--display);color:var(--acento);letter-spacing:-.01em;transition:color .5s}
+.digita .cursor{display:inline-block;width:3px;height:1.05em;margin-left:4px;border-radius:2px;background:currentColor;animation:piscar 1s steps(1) infinite}
+@keyframes piscar{50%{opacity:0}}
+
+/* Capas que revelam outra imagem a partir do rato */
+.thumb{position:relative}
+.thumb .revela{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:circle(0 at var(--rx,50%) var(--ry,50%));
+  transition:clip-path .6s cubic-bezier(.65,0,.25,1);pointer-events:none}
+.card:hover .thumb .revela,.card:focus-visible .thumb .revela{clip-path:circle(150% at var(--rx,50%) var(--ry,50%))}
+.card:hover .thumb .revela{transform:none}
+
+/* Botões magnéticos com brilho a passar */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:-2px auto -2px -60%;width:45%;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);opacity:0}
+.btn:hover::after{animation:brilho .8s ease-out}
+@keyframes brilho{0%{left:-60%;opacity:1}100%{left:120%;opacity:1}}
+.btn.iman{transition:background .35s,border-color .35s,box-shadow .35s,transform .25s cubic-bezier(.2,.8,.2,1)}
+
+/* Mosaico em camadas: filas que deslizam em sentidos opostos */
+.mosaico-grelha{display:grid;gap:3px;padding:3px 0;grid-template-columns:none;overflow:hidden}
+.fila{display:flex;gap:3px;margin-left:calc(-2 * (var(--t) + 3px));will-change:transform}
+.fila .azulejo{flex:none;width:var(--t)}
+
+/* Ferramentas em órbita à volta da foto */
+.foto-orbita{position:relative;padding:clamp(28px,4vw,48px)}
+.orbita{position:absolute;inset:0;list-style:none;margin:0;padding:0;pointer-events:none}
+.orbita li{position:absolute;left:0;top:0;padding:8px 14px;border-radius:999px;white-space:nowrap;font-weight:600;font-size:15px;color:var(--ink);
+  background:var(--vidro-brilho),rgba(22,26,34,.7);border:1px solid var(--vidro-borda);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:var(--vidro-sombra);will-change:transform}
+.orbita li::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--acento);vertical-align:1px;transition:background .5s}
+.orbita-rasto{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.orbita-rasto ellipse{fill:none;stroke:var(--acento);stroke-opacity:.28;stroke-width:1.2;stroke-dasharray:3 7;transition:stroke .5s}
+.orbita.parada{position:static;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;pointer-events:auto}
+.orbita.parada li{position:static;transform:none!important}
+@media (max-width:520px){.orbita li{font-size:13px;padding:6px 11px}}
+
+/* Conversa de WhatsApp no contacto */
+.contacto .wrap{grid-template-columns:minmax(0,1fr) 300px minmax(0,1fr);align-items:start}
+.tel-wrap{min-width:0}
+.tel-chat{width:min(300px,100%);margin:0 auto;border-radius:42px;padding:10px;background:#07090c;
+  box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 0 0 2px #2a2f37}
+.tel-chat .ecra{height:540px;border-radius:33px;overflow:hidden;display:flex;flex-direction:column;background:#0B141A;color:#E9EDEF;font-size:14.5px;line-height:1.4}
+.chat-topo{display:flex;align-items:center;gap:10px;padding:16px 14px 10px;background:#1F2C34}
+.chat-topo .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--acento);color:var(--acento-txt);font:800 15px var(--display);transition:background .5s}
+.chat-topo b{display:block;font-size:15px}
+.chat-topo small{font-size:12.5px;color:#8696A0}
+.chat-corpo{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:12px 10px;overflow:hidden;
+  background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.025) 0 2px,transparent 3px) 0 0/22px 22px,#0B141A}
+.msg{max-width:84%;padding:7px 10px 6px;border-radius:10px;opacity:0;transform:translateY(10px) scale(.96);transform-origin:bottom left;
+  transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.msg.vis{opacity:1;transform:none}
+.msg.dele{align-self:flex-start;background:#202C33;border-top-left-radius:3px}
+.msg.minha{align-self:flex-end;background:#005C4B;border-top-right-radius:3px;transform-origin:bottom right}
+.msg .hora{display:block;text-align:right;font-size:11px;color:rgba(233,237,239,.6);margin-top:2px}
+.msg .hora i{font-style:normal;color:#53BDEB;margin-left:3px}
+.msg.ficheiro{display:flex;align-items:center;gap:10px}
+.msg.ficheiro .pdf{flex:none;width:34px;height:40px;border-radius:5px;background:#E8412C;color:#fff;font:700 10px/40px var(--texto);text-align:center}
+.msg.ficheiro small{display:block;color:#8696A0;font-size:12px}
+.a-escrever{align-self:flex-start;display:none;gap:4px;padding:11px 12px;border-radius:10px;background:#202C33}
+.a-escrever.vis{display:flex}
+.a-escrever i{width:7px;height:7px;border-radius:50%;background:#8696A0;animation:saltar 1s infinite}
+.a-escrever i:nth-child(2){animation-delay:.15s}.a-escrever i:nth-child(3){animation-delay:.3s}
+@keyframes saltar{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.chat-base{display:flex;align-items:center;gap:8px;padding:8px 10px 14px;background:#0B141A}
+.chat-base span{flex:1;height:38px;border-radius:19px;background:#202C33;color:#8696A0;font-size:13.5px;display:flex;align-items:center;padding:0 14px}
+.chat-base b{width:38px;height:38px;border-radius:50%;background:#00A884;display:grid;place-items:center}
+.chat-legenda{margin-top:12px;text-align:center;font-size:14px;color:var(--mute)}
+@media (max-width:1100px){.contacto .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.contacto .wrap > div:first-child{grid-column:1 / -1}}
+@media (max-width:760px){.contacto .wrap{grid-template-columns:minmax(0,1fr)}.tel-chat .ecra{height:480px}}
+
+/* Globo de partículas */
+.mundo{background:radial-gradient(600px 420px at 70% 50%,color-mix(in srgb,var(--acento) 14%,transparent),transparent 70%),#080B10;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);overflow:hidden}
+.mundo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.mundo .texto{display:grid;gap:16px;max-width:44ch}
+.mundo .texto p{color:var(--mute);font-size:18px}
+.globo{position:relative;aspect-ratio:1;max-height:620px;width:100%;cursor:grab}
+.globo canvas{display:block;width:100%!important;height:100%!important}
+.globo .sem3d{width:100%;height:100%}
+@media (max-width:760px){.mundo .wrap{grid-template-columns:minmax(0,1fr)}.globo{max-width:460px;justify-self:center}}
+
+@media (prefers-reduced-motion:reduce){.msg{opacity:1;transform:none}}

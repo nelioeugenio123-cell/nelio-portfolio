@@ -53,6 +53,14 @@
     return `<img src="${esc(im[0])}" alt="" loading="lazy">`;
   };
 
+  // Imagem que aparece ao passar o rato: a primeira que ainda não está na capa
+  const revela = (p) => {
+    const im = p.imagens || [];
+    const usadas = Array.isArray(p.capa) ? p.capa : Number.isInteger(p.capa) ? [p.capa] : im.length >= 3 ? [0, 1, 2] : [0];
+    const n = im.findIndex((_, k) => !usadas.includes(k));
+    return n >= 0 ? `<img class="revela" src="${esc(im[n])}" alt="" loading="lazy">` : "";
+  };
+
   /* ---------- trabalhos ---------- */
   let filtro = "todos";
   const desenharFiltros = () => {
@@ -63,7 +71,7 @@
     const lista = C.projetos.map((p, i) => ({ p, i })).filter(({ p }) => filtro === "todos" || p.categoria === filtro);
     $("#grelha").innerHTML = lista.length
       ? lista.map(({ p, i }) => `<button type="button" class="card" data-i="${i}">
-          <span class="thumb">${capa(p, i)}</span>
+          <span class="thumb">${capa(p, i)}${revela(p)}</span>
           <span class="card-t">${esc(p.titulo)}</span>
           <span class="card-c">${esc(cats[p.categoria] || "")}</span>
         </button>`).join("")
@@ -86,6 +94,8 @@
       if (!th) return;
       const r = th.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      th.style.setProperty("--rx", ((x + 0.5) * 100).toFixed(1) + "%");
+      th.style.setProperty("--ry", ((y + 0.5) * 100).toFixed(1) + "%");
       th.style.transform = `perspective(900px) rotateX(${(-y * 9).toFixed(2)}deg) rotateY(${(x * 11).toFixed(2)}deg) scale(1.02)`;
     });
     $("#grelha").addEventListener("pointerout", (e) => {

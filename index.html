@@ -37,6 +37,7 @@
   <div class="wrap">
     <h1>Nélio<br>Chiulele</h1>
     <div class="hero-linha">
+      <p class="digita" aria-label="Design gráfico, Design UX e Técnico de TI"><span class="digita-t" aria-hidden="true">Design gráfico</span><span class="cursor" aria-hidden="true"></span></p>
       <p>
         <span data-so="design">Designer gráfico em Moçambique. Crio marcas, artes e materiais que fazem o teu negócio ser reconhecido.</span>
         <span data-so="it">Técnico de IT em Moçambique. Monto redes, reparo computadores e mantenho o teu escritório a trabalhar.</span>
@@ -197,12 +198,24 @@
   </div>
 </section>
 
+<section class="band mundo" id="mundo" aria-labelledby="mundo-t">
+  <div class="wrap">
+    <div class="texto">
+      <h2 id="mundo-t">De Moçambique para qualquer lado</h2>
+      <p>Trabalho a partir de Moçambique e atendo clientes à distância. O briefing, as aprovações e a entrega dos ficheiros fazem-se pelo WhatsApp e por email.</p>
+      <a class="btn cheio js-whats" href="#contacto">Começar um projeto</a>
+    </div>
+    <div class="globo" id="globo" aria-hidden="true"></div>
+  </div>
+</section>
+
 <section class="band sobre" id="sobre">
   <div class="wrap">
-    <div>
+    <div class="foto-orbita" id="foto-orbita">
       <figure class="foto" style="margin:0">
         <img src="img/nelio.jpg" alt="Nélio Chiulele" width="800" height="1000">
       </figure>
+      <ul class="orbita" id="ferramentas" aria-label="Ferramentas que uso"></ul>
     </div>
     <div class="sobre-texto">
       <h2>Sobre mim</h2>
@@ -211,8 +224,6 @@
       <p>Também faço trabalhos para pequenos negócios, lojas e marcas, desde a identidade visual e as artes do dia a dia até à parte técnica: computadores, redes e presença online. Gosto de projetos em que posso tratar das duas coisas: a marca que o cliente mostra ao mundo e a tecnologia que o faz trabalhar.</p>
       <h4>Formação</h4>
       <ul class="formacao" id="formacao"></ul>
-      <h4>Ferramentas que uso</h4>
-      <ul class="ferramentas" id="ferramentas"></ul>
     </div>
   </div>
 </section>
@@ -223,6 +234,23 @@
       <h2>Tens um projeto? Fala comigo.</h2>
       <p class="intro">Conta-me o que precisas e respondo pelo WhatsApp com uma proposta.</p>
       <ul class="lista-contactos" id="contactos"></ul>
+    </div>
+    <div class="tel-wrap">
+      <div class="tel-chat" aria-hidden="true">
+        <div class="ecra">
+          <div class="chat-topo"><span class="av">N</span><div><b>Nélio Chiulele</b><small id="chat-estado">online</small></div></div>
+          <div class="chat-corpo" id="chat-corpo">
+            <div class="msg minha" data-t="0">Olá Nélio, vi o teu site. Preciso de um logótipo e de artes para a minha loja.<span class="hora">09:41<i>✓✓</i></span></div>
+            <div class="msg dele" data-t="1">Olá! Conta-me o nome da loja e o que vendes, e mostra-me 2 ou 3 marcas de que gostas.<span class="hora">09:42</span></div>
+            <div class="msg minha" data-t="0">É uma loja de roupa em Maputo. Mando já as referências.<span class="hora">09:43<i>✓✓</i></span></div>
+            <div class="msg dele ficheiro" data-t="1"><span class="pdf">PDF</span><div>Proposta.pdf<small>Prazo e preço</small></div></div>
+            <div class="msg minha" data-t="0">Perfeito, vamos avançar! 🙌<span class="hora">09:51<i>✓✓</i></span></div>
+            <div class="a-escrever" id="chat-escrever"><i></i><i></i><i></i></div>
+          </div>
+          <div class="chat-base"><span id="chat-campo">Mensagem</span><b><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></b></div>
+        </div>
+      </div>
+      <p class="chat-legenda">Escreve no formulário e vê a tua mensagem aqui.</p>
     </div>
     <form id="form">
       <label>O teu nome<input id="f-nome" name="nome" autocomplete="name" required></label>
@@ -249,6 +277,8 @@
 <script src="js/conteudo.js"></script>
 <script src="js/app.js"></script>
 <script src="js/mosaico.js"></script>
+<script src="js/animacoes.js"></script>
 <script type="module" src="js/cena3d.js"></script>
+<script type="module" src="js/globo.js"></script>
 </body>
 </html>
