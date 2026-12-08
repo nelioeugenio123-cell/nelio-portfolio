@@ -8,7 +8,7 @@
   const n = document.getElementById("pend-n"), linha = document.getElementById("pend-linha"), fio = document.getElementById("pend-fio");
   const caixa = document.getElementById("pend-frase");
   if (!sec || !n || !caixa) return;
-  const atual = caixa.querySelector(".atual"), nova = caixa.querySelector(".nova");
+  const atual = caixa.querySelector(".atual");
   const FRASES = ["Precisas de uma marca?", "Artes para o Instagram?", "Um catálogo online?", "Um site para o teu negócio?", "Fala comigo."];
   const ULTIMA = FRASES.length - 1;
   const pinta = (el, i) => { el.textContent = FRASES[i]; el.classList.toggle("destaque", i === ULTIMA); };
@@ -39,10 +39,7 @@
   let th = -amp, v = 0, agarrado = false;
   const xLinha = (y) => cx + (y + P) * Math.tan(th);
 
-  // troca da frase: a antiga sai quando o fio entra na frase,
-  // a nova entra quando o fio acaba de a atravessar (nunca as duas ao mesmo tempo)
   let estado = "esq", entrada = "esq";
-  nova.hidden = true;
   const lado = () => {
     const xT = xLinha(by) - bx, xB = xLinha(by + bh) - bx;
     if (xT < -8 && xB < -8) return "esq";

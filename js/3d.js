@@ -7,16 +7,12 @@
 const nav = navigator;
 const poupar = !!(nav.connection && (nav.connection.saveData || /(^|-)2g$/.test(nav.connection.effectiveType || "")));
 const fraco = (nav.deviceMemory && nav.deviceMemory <= 2) || (nav.hardwareConcurrency && nav.hardwareConcurrency <= 2);
-const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const webgl = (() => {
   try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); }
   catch (e) { return false; }
 })();
 
 const pode3d = webgl && !poupar && !fraco;
-
-// Cena do topo: com movimento e aparelho capaz
-if (pode3d && !parado && document.getElementById("cena3d")) import("./cena3d.js").catch((e) => console.error(e));
 
 // Globo: carrega só quando a secção se aproxima do ecrã
 const globo = document.getElementById("globo");

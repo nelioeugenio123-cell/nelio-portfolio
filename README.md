@@ -1,25 +1,38 @@
 # Site de Nélio Chiulele (Design e IT)
 
-Site estático (HTML, CSS e JavaScript), pronto para publicar na Vercel. Não precisa de instalação nem de build.
+Site estático (HTML, CSS e JavaScript) publicado na Vercel. Não precisa de instalação nem de build: cada envio para o GitHub publica sozinho.
 
-## Estrutura
+## Páginas
 
 ```
-index.html        página com todas as secções
-css/estilo.css    cores, letras e layout
-js/conteudo.js    TODO o conteúdo editável: projetos, serviços, contactos
-js/app.js         lógica (modo Design/IT, filtros, WhatsApp)
-img/              fotos e imagens dos projetos
-favicon.svg       ícone do separador
+index.html       Início: topo com foto, marcas, mosaico, "O que faço", destaques e pêndulo
+trabalhos.html   todos os projetos, com filtros e detalhe de cada um
+servicos.html    serviços, partículas que mudam de forma e "Como trabalho"
+sobre.html       apresentação, competências em órbita, formação e globo
+contacto.html    contactos, conversa de WhatsApp e formulário
+```
+
+## Pastas
+
+```
+css/estilo.css     cores, letras, layout, tema claro/escuro e versão de telemóvel
+js/conteudo.js     TODO o conteúdo editável: projetos, serviços, competências, formação, contactos
+js/app.js          modo Design/IT, tema, menu, filtros, detalhe dos projetos, WhatsApp
+js/animacoes.js    frase escrita, órbita, conversa de WhatsApp, botões magnéticos, números
+js/mosaico.js      mosaico de Moçambique
+js/construir.js    secções do Início que se constroem "do rascunho ao site"
+js/pendulo.js      pêndulo com o N no fim do Início
+js/3d.js           decide se o aparelho aguenta 3D e carrega globo.js / particulas.js
+js/globo.js        globo de partículas (Sobre)
+js/particulas.js   partículas que mudam de forma (Serviços); formas em js/formas.js
+img/               imagens (.jpg original + .webp leve); img/mini = miniaturas das capas
+img/marcas/        logótipos da faixa de marcas
+img/og.jpg         imagem que aparece ao partilhar o link
 ```
 
 ## Como atualizar
 
-- Projetos, serviços, ferramentas e contactos: `js/conteudo.js`.
-- Bio e frases do topo: `index.html`.
-- Imagens: coloca em `img/` e escreve o caminho no projeto, ex: `imagens: ["img/nexa-1.jpg"]`.
-- Quando estiver tudo certo, muda `rascunho: true` para `false` em `js/conteudo.js`.
-
-## Publicar na Vercel
-
-Framework: "Other". Sem comando de build. Pasta de saída: a raiz do projeto.
+- Projetos, serviços, competências, formação e contactos: `js/conteudo.js`.
+- Para um projeto aparecer no Início, põe `destaque: true` nele.
+- Imagens novas: põe o `.jpg` em `img/` e escreve o caminho no projeto (`"img/nome.jpg"`). Se houver `img/nome.webp` e `img/mini/nome.webp`, o site usa essas versões leves; se não, mostra o `.jpg`.
+- Números do topo (anos, projetos, marcas): `index.html`, na lista `numeros`.

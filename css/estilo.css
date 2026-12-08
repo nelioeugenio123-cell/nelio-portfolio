@@ -69,22 +69,12 @@ html[data-modo=design] [data-so=design],html[data-modo=it] [data-so=it]{display:
   font:700 15px var(--display);cursor:pointer;transition:background .3s,color .3s}
 .modo button[aria-pressed=true]{color:#fff;background:var(--vidro-brilho),color-mix(in srgb,var(--acento) 40%,transparent);
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acento) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.3),0 6px 20px color-mix(in srgb,var(--acento) 35%,transparent)}
-.cena{display:block;width:100%;height:auto;margin-top:clamp(20px,3vw,40px)}
-.cena3d{display:none;position:relative;height:clamp(240px,60vw,420px);margin-top:clamp(12px,2vw,28px);cursor:grab}
-.cena3d canvas{display:block;width:100%!important;height:100%!important}
-.hero.tem-3d .cena3d{display:block}
-.hero.tem-3d svg.cena{display:none}
-.cena text{font-family:"JetBrains Mono",ui-monospace,monospace}
-.cena > g{transition:opacity .55s ease,transform .55s ease;transform-box:view-box}
-html[data-modo=design] .cena-it,html[data-modo=it] .cena-design{opacity:0;transform:translateY(14px);pointer-events:none}
 .hero-acoes{display:flex;gap:12px;flex-wrap:wrap;padding:clamp(20px,3vw,32px) 0 clamp(28px,4vw,48px)}
 @media (min-width:960px){
   .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto auto 1fr;column-gap:24px;min-height:min(640px,calc(100vh - 72px))}
   .hero h1{grid-column:1;grid-row:1;font-size:clamp(56px,7.2vw,108px);align-self:end;padding-top:24px}
   .hero-linha{grid-column:1;grid-row:2;flex-direction:column;align-items:flex-start;gap:22px}
   .hero-acoes{grid-column:1;grid-row:3;align-self:start}
-  .hero .cena3d,.hero svg.cena{grid-column:2;grid-row:1 / 4;align-self:center;margin:0}
-  .hero .cena3d{height:clamp(440px,44vw,600px)}
 }
 
 /* ---------- mosaico cultural ---------- */
@@ -177,8 +167,6 @@ html[data-modo=design] .col-design,html[data-modo=it] .col-it{background:var(--s
 .formacao li{display:grid;gap:2px;padding:14px 16px;border-radius:12px;background:var(--suave);border-left:3px solid var(--acento);transition:border-color .5s}
 .formacao b{font-weight:700;font-size:17px}
 .formacao span{font-size:15px;color:var(--mute)}
-.ferramentas{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:6px 0 0;padding:0}
-.ferramentas li{padding:8px 14px;border-radius:999px;background:var(--suave);font-weight:600;font-size:15px}
 @media (max-width:760px){.sobre .wrap{grid-template-columns:minmax(0,1fr)}.foto{max-width:420px}}
 
 /* ---------- contacto ---------- */
@@ -190,7 +178,6 @@ html[data-modo=design] .col-design,html[data-modo=it] .col-it{background:var(--s
 .lista-contactos span{display:block;font-size:14px;opacity:.7}
 .lista-contactos a{color:var(--ink);text-decoration-color:var(--acento);text-underline-offset:4px}
 .lista-contactos a,.lista-contactos b{font-size:18px;font-weight:600;overflow-wrap:anywhere}
-.lista-contactos .falta{opacity:.6;font-weight:400;font-style:italic}
 form{display:grid;gap:14px;padding:clamp(20px,3vw,32px);border-radius:20px;background:var(--superficie);border:1px solid var(--linha)}
 label{display:grid;gap:6px;font-weight:600;font-size:15px}
 input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--linha);
@@ -355,7 +342,6 @@ form .btn{justify-self:start}
 .pend-frase{display:grid;margin-bottom:clamp(96px,10vw,120px);position:relative;z-index:2}
 .pend-frase .camada{grid-area:1/1;font:800 clamp(30px,5.6vw,72px)/1.05 var(--display);letter-spacing:-.02em;text-wrap:balance}
 .pend-frase .destaque{color:var(--acento)}
-.pend-frase .nova[hidden]{display:block;visibility:hidden}
 .chamada .wrap > p,.chamada-acoes{position:relative;z-index:2}
 
 /* =====================================================================
@@ -363,7 +349,6 @@ form .btn{justify-self:start}
    ===================================================================== */
 .quem{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-bottom:18px;padding:5px 16px 5px 5px;border-radius:999px;
   background:var(--vidro);border:1px solid var(--vidro-borda);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);width:fit-content}
-.quem .avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--acento);transition:border-color .5s}
 .quem .disp{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
 .quem .disp i{position:relative;width:9px;height:9px;border-radius:50%;background:#2BD27C}
 /* o anel mexe só com transform e opacity: não obriga o navegador a redesenhar a página */
@@ -379,7 +364,6 @@ form .btn{justify-self:start}
   .hero h1{grid-row:2;padding-top:14px}
   .hero-linha{grid-row:3}
   .hero-acoes{grid-row:4}
-  .hero .cena3d,.hero svg.cena{grid-row:1 / 5}
 }
 
 .marcas{background:var(--bg);border-bottom:1px solid var(--linha);padding:clamp(18px,2.6vw,28px) 0}
@@ -523,7 +507,6 @@ html[data-tema=claro]{color-scheme:light;
   --vidro-brilho:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0) 60%);
   --vidro-sombra:inset 0 1px 0 rgba(255,255,255,.9),0 8px 24px rgba(20,30,60,.10)}
 html[data-tema=claro][data-modo=it]{--acento:#0E8C7A;--palco:#E8F2F0}
-html[data-tema=claro] :root,html[data-tema=claro] body{background:var(--bg)}
 
 html[data-tema=claro] .topo{background:rgba(245,246,249,.88)}
 html[data-tema=claro] .btn:hover{border-color:rgba(19,23,34,.24)}
