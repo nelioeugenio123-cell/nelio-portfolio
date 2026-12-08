@@ -31,8 +31,24 @@
     try { localStorage.setItem("tema", t); } catch (e) {}
   };
   setTema(document.documentElement.dataset.tema === "claro" ? "claro" : "escuro");
+  // o N do interruptor salta para o outro lado; o tema muda a meio do salto
   document.addEventListener("click", (e) => {
-    if (e.target.closest(".tema-btn")) setTema(document.documentElement.dataset.tema === "claro" ? "escuro" : "claro", true);
+    const b = e.target.closest(".tema-btn");
+    if (!b || b.dataset.ocupado) return;
+    const novo = document.documentElement.dataset.tema === "claro" ? "escuro" : "claro";
+    const n = b.querySelector(".tema-n");
+    if (!n || !n.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return setTema(novo, true);
+    const [x0, x1] = novo === "claro" ? [30, 0] : [0, 30], r = novo === "claro" ? -1 : 1;
+    b.dataset.ocupado = "1";
+    n.animate([
+      { transform: `translate(${x0}px,0)` },
+      { transform: `translate(${x0}px,2px) scale(1.14,.84)`, offset: .14 },
+      { transform: `translate(${(x0 + x1) / 2}px,-16px) rotate(${180 * r}deg)`, offset: .5 },
+      { transform: `translate(${x1}px,2px) rotate(${360 * r}deg) scale(1.16,.84)`, offset: .84 },
+      { transform: `translate(${x1}px,0) rotate(${360 * r}deg)` }
+    ], { duration: 640, easing: "cubic-bezier(.45,0,.4,1)" });
+    setTimeout(() => setTema(novo, true), 300);
+    setTimeout(() => delete b.dataset.ocupado, 660);
   });
   let modoInicial = "design";
   try { modoInicial = localStorage.getItem("modo") || "design"; } catch (e) {}
@@ -244,23 +260,48 @@
 
   /* ---------- rodapé e aviso ---------- */
 
-  /* ---------- menu do telemóvel ---------- */
-  const topo = $(".topo"), menuBtn = $(".menu-btn"), menu = $("#menu");
-  if (topo && menuBtn && menu) {
-    const fechar = () => { menu.classList.remove("aberto"); menuBtn.setAttribute("aria-expanded", "false"); };
-    menuBtn.addEventListener("click", () => {
-      const abrir = !menu.classList.contains("aberto");
-      menu.classList.toggle("aberto", abrir);
-      menuBtn.setAttribute("aria-expanded", String(abrir));
-      if (abrir) topo.classList.remove("escondido");
-    });
-    addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
-    document.addEventListener("click", (e) => { if (!topo.contains(e.target)) fechar(); });
-    // esconde o topo ao descer e mostra-o ao subir (só no telemóvel)
+  /* ---------- navegação: bolha de vidro que desliza ---------- */
+  const topo = $(".topo"), nav = $("#menu");
+  if (topo && nav) {
+    const bolha = document.createElement("span");
+    bolha.className = "bolha";
+    bolha.setAttribute("aria-hidden", "true");
+    nav.prepend(bolha);
+    const atual = nav.querySelector("a[aria-current=page]");
+    const movel = () => innerWidth <= 760;
+    // no telemóvel o Contacto tem o seu próprio botão redondo, sem bolha
+    const serve = (a) => a && a.offsetWidth > 0 && !(movel() && a.classList.contains("ab-contacto"));
+    const ir = (a, semAnim) => {
+      if (!serve(a)) { bolha.classList.remove("ver"); return; }
+      bolha.classList.toggle("sem-anim", !!semAnim);
+      bolha.style.setProperty("--x", a.offsetLeft + "px");
+      bolha.style.setProperty("--w", a.offsetWidth + "px");
+      bolha.classList.add("ver");
+      if (semAnim) { void bolha.offsetWidth; bolha.classList.remove("sem-anim"); }
+    };
+    // a bolha parte da página anterior e desliza até esta
+    let antes = null;
+    try {
+      const h = sessionStorage.getItem("aba");
+      if (h) antes = nav.querySelector(`a[href="${h}"]`);
+      if (atual) sessionStorage.setItem("aba", atual.getAttribute("href"));
+    } catch (e) {}
+    if (antes && antes !== atual && serve(antes) && serve(atual)) {
+      ir(antes, true);
+      requestAnimationFrame(() => requestAnimationFrame(() => ir(atual)));
+    } else ir(atual, true);
+    if (document.fonts) document.fonts.ready.then(() => ir(atual, true));
+    addEventListener("resize", () => ir(atual, true));
+    nav.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a) ir(a); });
+    nav.addEventListener("pointerover", (e) => { const a = e.target.closest("a"); if (a && e.pointerType === "mouse") ir(a); });
+    nav.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") ir(atual); });
+    nav.addEventListener("focusin", (e) => { const a = e.target.closest("a"); if (a) ir(a); });
+    nav.addEventListener("focusout", () => ir(atual));
+    // no telemóvel o topo esconde-se ao descer e volta ao subir (a barra de baixo fica sempre)
     let ultimoY = scrollY;
     addEventListener("scroll", () => {
       const y = scrollY;
-      if (innerWidth <= 760 && !menu.classList.contains("aberto")) topo.classList.toggle("escondido", y > ultimoY && y > 140);
+      topo.classList.toggle("escondido", movel() && y > ultimoY && y > 140);
       ultimoY = y;
     }, { passive: true });
   }

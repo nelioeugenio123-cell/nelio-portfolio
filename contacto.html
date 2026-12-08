@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* tema guardado: aplica antes de desenhar a página, para não piscar */try{if(localStorage.getItem("tema")==="claro")document.documentElement.dataset.tema="claro"}catch(e){}</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contacto | Nélio Chiulele</title>
 <meta name="description" content="Fala com Nélio Chiulele pelo WhatsApp ou email para pedir uma proposta de design ou de IT.">
 <meta property="og:title" content="Contacto | Nélio Chiulele">
@@ -32,16 +32,17 @@
     <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#6E8BFF"/><path d="M11.5 25V11l13 14V11" fill="none" stroke="#0B0E14" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
     <span class="marca-nome">Nélio Chiulele</span>
   </a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span>Menu</button>
   <nav id="menu" aria-label="Páginas">
-    <a href="trabalhos.html">Trabalhos</a>
-    <a href="servicos.html">Serviços</a>
-    <a href="sobre.html">Sobre</a>
-    <a href="contacto.html" aria-current="page">Contacto</a>
+    <a class="so-movel" href="index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1h-4.5v-6h-6v6H4.5a1 1 0 0 1-1-1z"/></svg><span>Início</span></a>
+    <a href="trabalhos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Trabalhos</span></a>
+    <a class="ab-contacto" href="contacto.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4a8.5 8.5 0 1 1 15.6-4.6z"/></svg><span>Contacto</span></a>
+    <a href="servicos.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 3 8l9 4.5L21 8z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16 9 4.5 9-4.5"/></svg><span>Serviços</span></a>
+    <a href="sobre.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5a8 8 0 0 1 16 0"/></svg><span>Sobre</span></a>
   </nav>
   <button class="tema-btn" type="button" aria-label="Mudar para o tema claro" title="Tema claro / escuro">
-    <svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    <svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <span class="tema-n" aria-hidden="true"><svg viewBox="8 8 20 20"><path d="M11.5 25V11l13 14V11" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
   </button>
   <a class="btn cheio js-whats" href="contacto.html">WhatsApp</a>
 </header>
