@@ -8,9 +8,32 @@
   const setModo = (m) => {
     document.documentElement.dataset.modo = m;
     document.querySelectorAll("[data-set-modo]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setModo === m)));
-    document.querySelector('meta[name="theme-color"]').content = m === "it" ? "#0C1013" : "#121722";
+    corDaBarra();
     try { localStorage.setItem("modo", m); } catch (e) {}
   };
+  // cor da barra do navegador no telemóvel: segue o modo e o tema
+  const corDaBarra = () => {
+    const h = document.documentElement, claro = h.dataset.tema === "claro", it = h.dataset.modo === "it";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = claro ? (it ? "#E8F2F0" : "#ECEFF6") : (it ? "#0C1013" : "#121722");
+  };
+
+  /* ---------- tema claro / escuro ---------- */
+  const setTema = (t, animar) => {
+    const h = document.documentElement;
+    if (animar) { h.classList.add("a-trocar-tema"); setTimeout(() => h.classList.remove("a-trocar-tema"), 450); }
+    if (t === "claro") h.dataset.tema = "claro"; else delete h.dataset.tema;
+    document.querySelectorAll(".tema-btn").forEach((b) => {
+      b.setAttribute("aria-label", t === "claro" ? "Mudar para o tema escuro" : "Mudar para o tema claro");
+      b.setAttribute("aria-pressed", String(t === "claro"));
+    });
+    corDaBarra();
+    try { localStorage.setItem("tema", t); } catch (e) {}
+  };
+  setTema(document.documentElement.dataset.tema === "claro" ? "claro" : "escuro");
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".tema-btn")) setTema(document.documentElement.dataset.tema === "claro" ? "escuro" : "claro", true);
+  });
   let modoInicial = "design";
   try { modoInicial = localStorage.getItem("modo") || "design"; } catch (e) {}
   setModo(modoInicial === "it" ? "it" : "design");

@@ -509,3 +509,65 @@ form .btn{justify-self:start}
   .digita .cursor,.quem .disp i::after{animation:none}
   .quem .disp i::after{opacity:0}
 }
+
+/* =====================================================================
+   TEMA CLARO
+   O site começa escuro. O botão do sol/lua no topo muda para claro e a
+   escolha fica guardada. As faixas com 3D e o mosaico ficam escuras nos
+   dois temas (são "janelas" escuras dentro da página clara).
+   ===================================================================== */
+html[data-tema=claro]{color-scheme:light;
+  --bg:#F5F6F9;--ink:#131722;--suave:#E9ECF2;--superficie:#FFFFFF;--linha:#D8DCE4;--mute:#596273;
+  --acento:#3F57D9;--acento-txt:#FFFFFF;--palco:#ECEFF6;
+  --vidro:rgba(255,255,255,.62);--vidro-forte:rgba(255,255,255,.9);--vidro-borda:rgba(19,23,34,.12);
+  --vidro-brilho:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0) 60%);
+  --vidro-sombra:inset 0 1px 0 rgba(255,255,255,.9),0 8px 24px rgba(20,30,60,.10)}
+html[data-tema=claro][data-modo=it]{--acento:#0E8C7A;--palco:#E8F2F0}
+html[data-tema=claro] :root,html[data-tema=claro] body{background:var(--bg)}
+
+html[data-tema=claro] .topo{background:rgba(245,246,249,.88)}
+html[data-tema=claro] .btn:hover{border-color:rgba(19,23,34,.24)}
+html[data-tema=claro] .btn.cheio{color:#fff;background:var(--acento);border-color:var(--acento);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 22px color-mix(in srgb,var(--acento) 32%,transparent)}
+html[data-tema=claro] .btn.cheio:hover{background:color-mix(in srgb,var(--acento) 86%,#000)}
+html[data-tema=claro] .modo button{color:var(--ink)}
+html[data-tema=claro] .modo button[aria-pressed=true],
+html[data-tema=claro] .chip[aria-pressed=true]{color:#fff;background:var(--acento);border-color:var(--acento)}
+html[data-tema=claro] .card:hover .thumb{box-shadow:0 20px 40px rgba(20,30,60,.16),0 0 0 1px var(--linha)}
+html[data-tema=claro] dialog::backdrop{background:rgba(19,23,34,.55)}
+html[data-tema=claro] .marcas a{color:var(--ink)}
+html[data-tema=claro] .marcas img{filter:brightness(0)}
+html[data-tema=claro] .resumo-col .col-design h3{color:#3F57D9}
+html[data-tema=claro] .resumo-col .col-it h3{color:#0E8C7A}
+html[data-tema=claro] .orbita li{background:var(--vidro-brilho),rgba(255,255,255,.86)}
+html[data-tema=claro] .pend-n::before{border-color:var(--ink)}
+html[data-tema=claro] .palco-foto::before{background:radial-gradient(closest-side,color-mix(in srgb,var(--acento) 28%,transparent),transparent)}
+@media (hover:none),(max-width:760px){
+  html[data-tema=claro] .topo{background:rgba(245,246,249,.97)}
+  html[data-tema=claro] .orbita li{background:rgba(255,255,255,.95)}
+  html[data-tema=claro] .numeros li{background:rgba(255,255,255,.9)}
+  html[data-tema=claro] .menu-btn,html[data-tema=claro] .quem{background:rgba(19,23,34,.05)}
+}
+
+/* faixas que ficam sempre escuras */
+html[data-tema=claro] :is(.mosaico-faixa,.mundo,.morph){
+  --bg:#0F1218;--ink:#E9ECF1;--suave:#161A22;--superficie:#1B2029;--linha:#272D38;--mute:#98A1AE;--acento:#6E8BFF;--acento-txt:#0B0E14;
+  --vidro:rgba(255,255,255,.06);--vidro-forte:rgba(255,255,255,.11);--vidro-borda:rgba(255,255,255,.16);
+  --vidro-brilho:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 58%);
+  --vidro-sombra:inset 0 1px 0 rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.28);color:var(--ink)}
+html[data-tema=claro][data-modo=it] :is(.mosaico-faixa,.mundo,.morph){--acento:#3CC8B4}
+html[data-tema=claro] :is(.mundo,.morph) .btn.cheio{color:#0B0E14}
+
+/* botão do tema */
+.tema-btn{display:inline-grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;cursor:pointer;color:var(--ink);
+  background:var(--vidro-brilho),var(--vidro);border:1px solid var(--vidro-borda);box-shadow:var(--vidro-sombra);transition:background .3s,transform .3s}
+.tema-btn:hover{transform:rotate(-15deg)}
+.tema-btn svg{width:20px;height:20px}
+.tema-btn .sol{display:none}
+html[data-tema=claro] .tema-btn .sol{display:block}
+html[data-tema=claro] .tema-btn .lua{display:none}
+@media (max-width:760px){.tema-btn{order:1;width:40px;height:40px}}
+/* passagem suave de cores ao trocar de tema */
+html.a-trocar-tema,html.a-trocar-tema *{transition:background-color .35s,color .35s,border-color .35s!important}
+/* telemóveis estreitos: o N chega para identificar; o nome dá lugar aos botões */
+@media (max-width:430px){.topo .marca-nome{display:none}.topo{gap:8px}}

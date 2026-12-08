@@ -28,7 +28,7 @@ const ponto = (lat, lon, r) => {
 
 function iniciar() {
   const movel = innerWidth < 760 || matchMedia("(hover: none)").matches;
-  const css = getComputedStyle(document.documentElement);
+  const css = getComputedStyle(caixa) /* cores da faixa (fica escura nos dois temas) */;
   const corAcento = () => new THREE.Color(css.getPropertyValue("--acento").trim() || "#6E8BFF");
   const DOURADO = new THREE.Color("#F2B33D");
 
@@ -125,7 +125,7 @@ function iniciar() {
     halo.material.uniforms.c.value = c;
     linhas.forEach((l) => { l.linha.material.color = c; l.alvo.material.color = c; });
   };
-  new MutationObserver(() => requestAnimationFrame(pintar)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-modo"] });
+  new MutationObserver(() => requestAnimationFrame(pintar)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-modo", "data-tema"] });
 
   // ---------- arrastar para rodar ----------
   let arrastar = false, ux = 0, uy = 0, velY = 0, velX = 0;

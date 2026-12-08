@@ -2,6 +2,7 @@
 <html lang="pt" data-modo="design">
 <head>
 <meta charset="utf-8">
+<script>/* tema guardado: aplica antes de desenhar a página, para não piscar */try{if(localStorage.getItem("tema")==="claro")document.documentElement.dataset.tema="claro"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nélio Chiulele, Design e IT</title>
 <meta name="description" content="Nélio Chiulele, designer gráfico e técnico de IT em Moçambique. Identidade visual, artes para redes sociais, suporte técnico, redes e sites.">
@@ -30,7 +31,7 @@
 <header class="topo">
   <a class="marca" href="index.html" aria-label="Nélio Chiulele, início">
     <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#6E8BFF"/><path d="M11.5 25V11l13 14V11" fill="none" stroke="#0B0E14" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
-    Nélio Chiulele
+    <span class="marca-nome">Nélio Chiulele</span>
   </a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span>Menu</button>
   <nav id="menu" aria-label="Páginas">
@@ -39,6 +40,10 @@
     <a href="sobre.html">Sobre</a>
     <a href="contacto.html">Contacto</a>
   </nav>
+  <button class="tema-btn" type="button" aria-label="Mudar para o tema claro" title="Tema claro / escuro">
+    <svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+  </button>
   <a class="btn cheio js-whats" href="contacto.html">WhatsApp</a>
 </header>
 

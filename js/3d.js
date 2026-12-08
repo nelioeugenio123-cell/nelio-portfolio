@@ -56,7 +56,7 @@ if (morph) {
         let i = 0;
         passos.forEach((p, k) => { if (p.getBoundingClientRect().top < meio) i = k; });
         passos.forEach((p, k) => p.classList.toggle("ativo", k === i));
-        if (i !== atual) { atual = i; desenhar(cv, i + 1, getComputedStyle(document.documentElement).getPropertyValue("--acento").trim()); }
+        if (i !== atual) { atual = i; desenhar(cv, i + 1, getComputedStyle(morph).getPropertyValue("--acento").trim()); }
       };
       addEventListener("scroll", ver, { passive: true });
       ver();

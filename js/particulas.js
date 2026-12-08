@@ -15,7 +15,7 @@ if (palco && passos.length) iniciar();
 function iniciar() {
   const movel = innerWidth < 760 || matchMedia("(hover: none)").matches;
   const N = movel ? 2200 : 5000;
-  const css = getComputedStyle(document.documentElement);
+  const css = getComputedStyle(palco) /* cores da faixa (fica escura nos dois temas) */;
   const acento = () => new THREE.Color(css.getPropertyValue("--acento").trim() || "#6E8BFF");
 
   // moldes: 0 = nuvem esférica, 1..5 = desenhos dos serviços
@@ -55,7 +55,7 @@ function iniciar() {
   grupo.add(pontos);
   cena.add(grupo);
   pintar();
-  new MutationObserver(pintar).observe(document.documentElement, { attributes: true, attributeFilter: ["data-modo"] });
+  new MutationObserver(pintar).observe(document.documentElement, { attributes: true, attributeFilter: ["data-modo", "data-tema"] });
 
   // pequeno atraso por partícula, para a transformação parecer uma onda
   const atraso = new Float32Array(N).map(() => Math.random() * 0.35);
