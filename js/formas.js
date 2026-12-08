@@ -2,7 +2,7 @@
 //  FORMAS DOS SERVIÇOS
 //  Cada forma é desenhada num canvas 2D. As partículas (particulas.js)
 //  usam estes desenhos como molde; sem 3D, o desenho aparece tal como é.
-//  Ordem: nuvem, identidade, redes sociais, impressos, redes/Wi-Fi, sites
+//  Ordem: nuvem, identidade, UX/UI, redes sociais, impressos, redes/Wi-Fi, sites
 // =====================================================================
 
 const traco = (c, w) => { c.lineWidth = w; c.lineCap = "round"; c.lineJoin = "round"; };
@@ -27,6 +27,24 @@ export const FORMAS = [
     [[70, 70], [186, 70]].forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 12, 0, Math.PI * 2); c.fill(); });
     // aparo da caneta no topo da curva
     c.beginPath(); c.moveTo(128, 64); c.lineTo(108, 108); c.lineTo(128, 140); c.lineTo(148, 108); c.closePath(); c.fill();
+  },
+
+  // 2. Design UX/UI: três ecrãs ligados por setas (um fluxo) e o cursor
+  (c) => {
+    traco(c, 8);
+    [[18, 70], [98, 70], [178, 70]].forEach(([x, y], i) => {
+      retRedondo(c, x, y, 60, 104, 10); c.stroke();
+      c.fillRect(x + 10, y + 14, 40, 8);
+      if (i === 1) c.fillRect(x + 10, y + 30, 40, 30); else { c.fillRect(x + 10, y + 32, 28, 6); c.fillRect(x + 10, y + 44, 36, 6); }
+      retRedondo(c, x + 12, y + 78, 36, 14, 7); c.fill();
+    });
+    traco(c, 6);
+    [[80, 122], [160, 122]].forEach(([x, y]) => {
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x + 16, y); c.stroke();
+      c.beginPath(); c.moveTo(x + 18, y); c.lineTo(x + 10, y - 7); c.lineTo(x + 10, y + 7); c.closePath(); c.fill();
+    });
+    // cursor
+    c.beginPath(); c.moveTo(150, 168); c.lineTo(150, 222); c.lineTo(163, 209); c.lineTo(174, 232); c.lineTo(184, 227); c.lineTo(173, 205); c.lineTo(190, 204); c.closePath(); c.fill();
   },
 
   // 2. Redes sociais: telemóvel com uma publicação e um coração

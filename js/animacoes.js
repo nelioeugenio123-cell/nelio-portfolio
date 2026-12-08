@@ -20,9 +20,9 @@
 
   /* ---------- 1. frase escrita à máquina ---------- */
   const alvo = $(".digita-t");
-  if (alvo && menosMovimento) alvo.textContent = "Design gráfico, Design UX e Técnico de TI";
+  if (alvo && menosMovimento) alvo.textContent = "Design gráfico, Design UX/UI e Técnico de TI";
   if (alvo && !menosMovimento) {
-    const frases = ["Design gráfico", "Design UX", "Técnico de TI"];
+    const frases = ["Design gráfico", "Design UX/UI", "Técnico de TI"];
     let f = 0, n = frases[0].length, apagar = true;
     const passo = () => {
       const frase = frases[f];
@@ -48,7 +48,9 @@
   /* ---------- 2. ferramentas em órbita ---------- */
   const caixa = $("#foto-orbita"), lista = $("#ferramentas");
   if (caixa && lista) {
-    if (menosMovimento) {
+    // no telemóvel (ecrã estreito) as competências ficam em lista por baixo da foto:
+    // são muitas para caberem à volta sem se tocarem, e assim o telemóvel trabalha menos
+    if (menosMovimento || innerWidth <= 560) {
       lista.classList.add("parada");
     } else {
       const ns = "http://www.w3.org/2000/svg";
@@ -66,8 +68,14 @@
         rasto.setAttribute("viewBox", `0 0 ${W} ${H}`);
         itens = [...lista.children].map((li, k, todos) => ({
           li, w: li.offsetWidth, h: li.offsetHeight,
-          anel: k % 2,                          // dois anéis, um por fora e outro mais perto
-          a0: (k / todos.length) * Math.PI * 2, // espalhados à volta
+          // dois anéis (por fora e mais perto), cada um com os seus itens bem espaçados;
+          // os anéis rodam juntos, por isso os itens nunca se cruzam
+          anel: k % 2,
+          a0: (() => {
+            const n = k % 2 ? Math.floor(todos.length / 2) : Math.ceil(todos.length / 2);
+            const pos = Math.floor(k / 2);
+            return ((pos + (k % 2 ? 0.5 : 0)) / n) * Math.PI * 2;
+          })(),
           dx: 0, dy: 0, vx: 0, vy: 0            // empurrão do rato (com mola)
         }));
         anel.forEach((e, k) => {
@@ -100,7 +108,7 @@
         const tempo = (t - t0) / 1000;
         for (const it of itens) {
           const [rx, ry] = raios(it.anel);
-          const a = it.a0 + tempo * (it.anel ? -0.11 : 0.08);
+          const a = it.a0 + tempo * 0.07;
           const bx = W / 2 + Math.cos(a) * rx, by = H / 2 + Math.sin(a) * ry;
           // o rato empurra os itens que estão perto
           const ex = bx + it.dx - px, ey = by + it.dy - py;

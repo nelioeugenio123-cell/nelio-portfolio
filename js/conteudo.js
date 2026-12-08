@@ -21,6 +21,7 @@ window.CONTEUDO = {
   servicos: {
     design: [
       { t: "Identidade visual", d: "Logótipo, cores, tipografia e um guia simples para usar a marca em todo o lado." },
+      { t: "Design UX/UI", d: "Ecrãs de sites e apps pensados para quem os usa: pesquisa, wireframes e protótipos no Figma." },
       { t: "Artes para redes sociais", d: "Posts, stories e capas com a cara do teu negócio, prontos a publicar." },
       { t: "Material impresso", d: "Flyers, cartões de visita, banners, menus e etiquetas." },
       { t: "Catálogos e promoções", d: "Artes de produto com preços, para partilhar no WhatsApp e no Facebook." }
@@ -101,5 +102,5 @@ window.CONTEUDO = {
     { curso: "Design UX", detalhe: "" }
   ],
 
-  ferramentas: ["Photoshop", "Illustrator", "Canva", "Figma", "Windows", "Redes e Wi-Fi", "HTML e CSS"]
+  ferramentas: ["Figma", "Design UI", "Pesquisa UX", "Photoshop", "Wireframes", "Illustrator", "Protótipos", "Canva", "HTML e CSS", "Windows", "Redes e Wi-Fi"]
 };
