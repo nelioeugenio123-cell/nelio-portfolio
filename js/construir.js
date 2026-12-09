@@ -1,8 +1,8 @@
 // =====================================================================
 //  DO RASCUNHO AO SITE
-//  Na primeira vez que uma secção aparece, mostra o esqueleto (caixas com
-//  as medidas em píxeis, como no Figma). Três cursores — Design, UX e IT —
-//  passam pelos blocos e cada bloco "fica pronto" quando um cursor chega.
+//  Na primeira vez que uma secção aparece, mostra um esqueleto discreto
+//  (contornos tracejados finos). Um só cursor, o do Nélio, passa pelos
+//  blocos e cada bloco aparece com calma quando ele chega.
 //  Só acontece uma vez por secção. Com "reduzir movimento" não acontece.
 // =====================================================================
 (() => {
@@ -10,12 +10,7 @@
   const seccoes = [...document.querySelectorAll("[data-construir]")];
   if (!seccoes.length) return;
 
-  const CURSORES = [
-    { nome: "Design", cor: "#8FA0FF" },
-    { nome: "UX", cor: "#F2B33D" },
-    { nome: "IT", cor: "#3CC8B4" }
-  ];
-  const seta = (cor) => `<svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 2l15 8-6.5 1.6L8 18z" fill="${cor}" stroke="#0B0E14" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  const seta = `<svg width="16" height="18" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 2l15 8-6.5 1.6L8 18z" fill="currentColor" stroke="#0B0E14" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
   const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
   const construir = async (sec) => {
@@ -34,37 +29,34 @@
       const r = b.getBoundingClientRect();
       const c = document.createElement("div");
       c.className = "rascunho-caixa";
-      c.style.cssText = `left:${r.left - base.left}px;top:${r.top - base.top}px;width:${r.width}px;height:${r.height}px;transition-delay:${i * 45}ms`;
-      c.innerHTML = `<span>${Math.round(r.width)} × ${Math.round(r.height)}</span>`;
+      c.style.cssText = `left:${r.left - base.left}px;top:${r.top - base.top}px;width:${r.width}px;height:${r.height}px;transition-delay:${i * 40}ms`;
       camada.appendChild(c);
       return { c, r };
     });
     requestAnimationFrame(() => camada.classList.add("ver"));
 
-    // 2. cursores entram pela direita
-    const cursores = CURSORES.map((k, i) => {
-      const el = document.createElement("div");
-      el.className = "rascunho-cursor";
-      el.innerHTML = seta(k.cor) + `<b style="background:${k.cor}">${k.nome}</b>`;
-      el.style.transform = `translate(${base.width + 40}px, ${base.height * (0.25 + i * 0.25)}px)`;
-      camada.appendChild(el);
-      return el;
-    });
-    await espera(420);
+    // 2. o cursor entra pela direita
+    const cur = document.createElement("div");
+    cur.className = "rascunho-cursor";
+    cur.innerHTML = seta + "<b>Nélio</b>";
+    cur.style.transform = `translate(${base.width + 30}px, ${base.height * 0.2}px)`;
+    camada.appendChild(cur);
+    await espera(300);
 
-    // 3. cada cursor vai a um bloco; o bloco fica pronto quando ele chega
+    // 3. passa por cada bloco; o bloco aparece quando ele chega
     for (let i = 0; i < blocos.length; i++) {
-      const cur = cursores[i % cursores.length], { c, r } = caixas[i];
-      const x = r.left - base.left + Math.min(r.width * 0.7, r.width - 12), y = r.top - base.top + Math.min(r.height * 0.6, r.height - 8);
+      const { c, r } = caixas[i];
+      const x = r.left - base.left + Math.min(r.width * 0.6, r.width - 12), y = r.top - base.top + Math.min(r.height * 0.5, r.height - 8);
       cur.style.transform = `translate(${x}px, ${y}px)`;
-      await espera(i < cursores.length ? 380 : 170);
+      await espera(i === 0 ? 520 : 300);
       blocos[i].classList.add("pronto");
       c.classList.add("feita");
     }
-    await espera(450);
+    await espera(400);
 
-    // 4. cursores saem e o rascunho desaparece
-    cursores.forEach((cur, i) => { cur.style.transform = `translate(${base.width + 60}px, ${-60 - i * 20}px)`; });
+    // 4. o cursor sai e o rascunho desaparece
+    cur.style.transform = `translate(${base.width + 40}px, -40px)`;
+    cur.classList.add("sai");
     camada.classList.add("fim");
     await espera(700);
     camada.remove();

@@ -434,21 +434,21 @@ form .btn{justify-self:start}
 }
 @media (prefers-reduced-motion:reduce){.palavra span{animation:none}}
 
-/* Do rascunho ao site: esqueleto com medidas e cursores */
+/* Do rascunho ao site: esqueleto discreto e um só cursor */
 [data-construir]{position:relative}
 .por-construir :is(h2,.cabeca p,article,.card,.mais .btn){opacity:0}
-.por-construir .pronto{opacity:1;animation:pronto .5s cubic-bezier(.2,.8,.2,1) both}
-@keyframes pronto{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.por-construir .pronto{opacity:1;animation:pronto .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pronto{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .rascunho{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
-.rascunho-caixa{position:absolute;border:1.5px solid #0D99FF;border-radius:4px;background:rgba(13,153,255,.06);opacity:0;transform:scale(.97);
-  transition:opacity .35s ease,transform .35s ease,border-color .3s,background .3s}
-.rascunho.ver .rascunho-caixa{opacity:1;transform:none}
-.rascunho-caixa span{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);padding:1px 6px;border-radius:4px;background:#0D99FF;color:#fff;font:600 11px/1.5 var(--texto);white-space:nowrap}
-.rascunho-caixa.feita{opacity:0!important;transition-delay:.15s!important}
+.rascunho-caixa{position:absolute;border:1px dashed color-mix(in srgb,var(--ink) 22%,transparent);border-radius:10px;opacity:0;transition:opacity .4s ease}
+.rascunho.ver .rascunho-caixa{opacity:1}
+.rascunho-caixa.feita{opacity:0!important;transition-delay:.1s!important}
 .rascunho.fim .rascunho-caixa{opacity:0}
-.rascunho-cursor{position:absolute;left:0;top:0;display:flex;align-items:flex-start;gap:2px;transition:transform .42s cubic-bezier(.5,0,.2,1);will-change:transform}
-.rascunho-cursor svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
-.rascunho-cursor b{margin-top:14px;padding:2px 8px;border-radius:6px 6px 6px 2px;font:700 12px/1.4 var(--texto);color:#0B0E14;white-space:nowrap}
+.rascunho-cursor{position:absolute;left:0;top:0;display:flex;align-items:flex-start;gap:1px;color:var(--acento);
+  transition:transform .5s cubic-bezier(.45,0,.25,1),opacity .4s;will-change:transform}
+.rascunho-cursor.sai{opacity:0}
+.rascunho-cursor svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.rascunho-cursor b{margin-top:12px;padding:1px 7px;border-radius:6px 6px 6px 2px;font:600 11px/1.5 var(--texto);color:var(--acento-txt);background:var(--acento);white-space:nowrap}
 
 
 /* =====================================================================
