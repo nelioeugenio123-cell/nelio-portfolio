@@ -201,7 +201,7 @@
     const forca = 0.28, max = 10;
     document.addEventListener("pointermove", (e) => {
       const b = e.target.closest(".btn");
-      if (!b) return;
+      if (!b || b.closest(".topo")) return;
       b.classList.add("iman");
       const r = b.getBoundingClientRect();
       const x = Math.max(-max, Math.min(max, (e.clientX - r.left - r.width / 2) * forca));

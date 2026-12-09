@@ -42,11 +42,10 @@ img{max-width:100%;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* ---------- topo ---------- */
-.topo{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:24px;flex-wrap:wrap;
-  padding:12px max(5vw,16px);background:rgba(15,18,24,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha);color:var(--ink)}
+.topo{position:sticky;top:0;z-index:10;display:flex;align-items:stretch;gap:0;height:64px;
+  background:rgba(15,18,24,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha);color:var(--ink)}
 .marca{display:flex;align-items:center;gap:10px;font:700 15px var(--display);text-decoration:none}
-.marca svg{width:36px;height:36px}
-.topo .btn{min-height:42px;padding:0 18px;font-size:15px}
+.marca svg{width:32px;height:32px}
 
 /* ---------- modos ---------- */
 html{--palco:#121722}
@@ -538,39 +537,62 @@ html.a-trocar-tema,html.a-trocar-tema *{transition:background-color .35s,color .
 @media (max-width:520px){.marcas .wrap{align-items:center}.marcas ul{flex-wrap:nowrap;gap:12px}}
 
 /* =====================================================================
-   NAVEGAÇÃO
-   Computador: links no topo; uma bolha de vidro desliza para o link
-   debaixo do rato e volta à página em que estás.
-   Telemóvel: o menu vira uma barra fixa em baixo, ao alcance do polegar,
-   com a mesma bolha e o Contacto em destaque ao centro.
-   Ao mudar de página, a bolha parte da página anterior (js/app.js).
+   TOPO EM PAINEL
+   O topo é uma fila de células separadas por linhas finas, como um painel
+   de instrumentos: marca, páginas, estado (disponível + hora de Maputo),
+   tema e WhatsApp num bloco sólido. Por baixo, uma linha mostra quanto da
+   página já foi lido (só em navegadores que o suportam, sem JavaScript).
+   No computador, a marca da página atual desliza entre células (js/app.js).
+   No telemóvel, as páginas vão para a barra fixa em baixo.
    ===================================================================== */
 .topo{transition:top .3s ease,background .5s}
-.topo nav{position:relative;display:flex;align-items:center;gap:2px;margin-left:auto}
-.topo nav a{position:relative;z-index:1;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
-  text-decoration:none;font-weight:600;color:var(--ink);opacity:.75;transition:opacity .2s,color .25s}
+.topo .marca{padding:0 28px 0 max(5vw,16px);border-right:1px solid var(--linha)}
+.marca-nome{display:grid;line-height:1.15}
+.marca-nome small{font:500 12px var(--texto);color:var(--mute);letter-spacing:.01em}
+.topo nav{position:relative;display:flex;align-items:stretch;margin-left:auto;border-left:1px solid var(--linha)}
+.topo nav a{position:relative;z-index:1;display:flex;align-items:center;gap:8px;padding:0 26px;border-right:1px solid var(--linha);
+  text-decoration:none;font-size:14px;font-weight:600;color:var(--ink);opacity:.66;transition:opacity .2s,color .25s}
 .topo nav a:hover,.topo nav a[aria-current=page]{opacity:1}
-.topo nav a:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.topo nav a:focus-visible{outline:2px solid var(--acento);outline-offset:-4px}
 .topo nav .ic,.topo nav .so-movel{display:none}
 .topo nav .ab-contacto{order:9}
-.bolha{position:absolute;left:0;top:50%;width:var(--w,0px);height:40px;margin-top:-20px;border-radius:999px;pointer-events:none;opacity:0;
-  transform:translateX(var(--x,0px));background:var(--vidro-brilho),var(--vidro-forte);border:1px solid var(--vidro-borda);box-shadow:var(--vidro-sombra);
-  transition:transform .5s cubic-bezier(.3,1.35,.45,1),width .5s cubic-bezier(.3,1.35,.45,1),opacity .25s}
+.bolha{position:absolute;left:0;top:0;bottom:0;width:var(--w,0px);pointer-events:none;opacity:0;transform:translateX(var(--x,0px));
+  background:linear-gradient(to top,color-mix(in srgb,var(--acento) 14%,transparent),transparent 75%);box-shadow:inset 0 -2px 0 var(--acento);
+  transition:transform .45s cubic-bezier(.65,0,.35,1),width .45s cubic-bezier(.65,0,.35,1),opacity .25s}
 .bolha.ver{opacity:1}
 .bolha.sem-anim{transition:none}
+.estado{display:grid;align-content:center;gap:2px;padding:0 22px;border-right:1px solid var(--linha);font:600 13px var(--texto);white-space:nowrap}
+.estado .disp{display:flex;align-items:center;gap:7px}
+.estado .disp i{width:7px;height:7px;border-radius:50%;background:#2BD27C;box-shadow:0 0 0 3px rgba(43,210,124,.18)}
+.estado .hora{font-weight:500;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.topo .tema-btn{align-self:center;margin:0 18px}
+.topo .btn{align-self:stretch;min-height:0;padding:0 30px;border:0;border-left:1px solid var(--linha);border-radius:0;box-shadow:none;
+  font-size:14px;color:var(--acento-txt);background:var(--acento)}
+.topo .btn:hover{background:color-mix(in srgb,var(--acento) 86%,#fff);border-color:var(--linha)}
+.topo .btn::after{display:none}
+@supports (animation-timeline:scroll()){
+  .topo::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:left;transform:scaleX(0);
+    background:color-mix(in srgb,var(--acento) 65%,transparent);pointer-events:none;animation:lido linear both;animation-timeline:scroll(root)}
+  @keyframes lido{to{transform:scaleX(1)}}
+}
+@media (max-width:1080px){.topo nav a{padding:0 18px}.topo .marca{padding-right:20px}}
+@media (max-width:1000px) and (min-width:761px){.estado{display:none}}
+@media (max-width:880px){.marca-nome{display:none}}
 
 @media (max-width:760px){
-  .topo{flex-wrap:nowrap;gap:10px;padding-top:10px;padding-bottom:10px}
-  .topo .marca{margin-right:auto}
-  .topo .btn{min-height:40px;padding:0 14px}
-  .topo.escondido{top:-72px}
+  .topo{height:56px}
+  .topo .marca{padding:0 14px}
+  .estado{flex:1;padding:0 14px;font-size:12px}
+  .topo .tema-btn{margin:0 12px}
+  .topo .btn{padding:0 16px;font-size:13px}
+  .topo.escondido{top:-64px}
   body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
   .aviso{bottom:calc(96px + env(safe-area-inset-bottom))}
   .topo nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;height:64px;margin:0 auto;max-width:520px;
     display:grid;grid-template-columns:repeat(5,1fr);align-items:stretch;gap:0;padding:0 4px;border-radius:24px;
     background:var(--vidro-brilho),rgba(20,24,33,.96);border:1px solid var(--vidro-borda);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 34px rgba(0,0,0,.45)}
-  .topo nav a{flex-direction:column;justify-content:center;gap:3px;padding:0;border-radius:18px;font-size:11px;opacity:.68;-webkit-tap-highlight-color:transparent}
+  .topo nav a{flex-direction:column;justify-content:center;gap:3px;padding:0;border:0;border-radius:18px;font-size:11px;opacity:.68;-webkit-tap-highlight-color:transparent}
   .topo nav a[aria-current=page]{color:var(--acento)}
   .topo nav .ic{display:block;width:22px;height:22px}
   .topo nav .so-movel{display:flex}
@@ -580,12 +602,13 @@ html.a-trocar-tema,html.a-trocar-tema *{transition:background-color .35s,color .
     box-shadow:0 0 0 5px var(--bg),0 10px 24px color-mix(in srgb,var(--acento) 45%,transparent);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
   .topo nav .ab-contacto:active .ic{transform:scale(.9)}
   .topo nav .ab-contacto[aria-current=page] .ic{box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--acento)}
-  .bolha{top:7px;height:50px;margin:0 0 0 4px;width:calc(var(--w,0px) - 8px);border-radius:18px;
-    background:var(--vidro-brilho),color-mix(in srgb,var(--acento) 16%,transparent);border-color:color-mix(in srgb,var(--acento) 35%,transparent)}
+  .bolha{top:7px;bottom:auto;height:50px;margin:0 0 0 4px;width:calc(var(--w,0px) - 8px);border-radius:18px;box-shadow:none;
+    background:var(--vidro-brilho),color-mix(in srgb,var(--acento) 16%,transparent);border:1px solid color-mix(in srgb,var(--acento) 35%,transparent);
+    transition:transform .5s cubic-bezier(.3,1.35,.45,1),width .5s cubic-bezier(.3,1.35,.45,1),opacity .25s}
   html[data-tema=claro] .topo nav{background:var(--vidro-brilho),rgba(255,255,255,.96);box-shadow:inset 0 1px 0 #fff,0 14px 34px rgba(19,23,34,.16)}
 }
-/* telemóveis estreitos: o N chega para identificar; o nome dá lugar aos botões */
-@media (max-width:430px){.topo .marca-nome{display:none}.topo{gap:8px}}
+/* telemóveis muito estreitos: a hora sai, fica o "Disponível" */
+@media (max-width:370px){.estado .hora{display:none}.topo .tema-btn{margin:0 10px}}
 
 /* Interruptor do tema: o N salta para o outro lado e o tema muda a meio do salto */
 .tema-btn{position:relative;flex:none;width:66px;height:36px;padding:0;border-radius:999px;cursor:pointer;color:var(--ink);

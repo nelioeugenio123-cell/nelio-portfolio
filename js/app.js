@@ -306,6 +306,18 @@
     }, { passive: true });
   }
 
+  /* ---------- hora de Maputo no topo (muda a cada minuto) ---------- */
+  const horas = document.querySelectorAll(".estado .hora");
+  if (horas.length) {
+    let fmt = null;
+    try { fmt = new Intl.DateTimeFormat("pt-PT", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Maputo" }); } catch (e) {}
+    const tique = () => {
+      if (fmt) horas.forEach((h) => { h.textContent = "Maputo " + fmt.format(new Date()); });
+      setTimeout(tique, 60000 - (Date.now() % 60000) + 50);
+    };
+    tique();
+  }
+
   $("#ano").textContent = new Date().getFullYear();
   if (C.rascunho) $("#aviso").hidden = false;
 }
