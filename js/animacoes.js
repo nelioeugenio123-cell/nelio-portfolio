@@ -1,6 +1,6 @@
 // =====================================================================
 //  ANIMAÇÕES DO SITE
-//  1. Frase escrita à máquina no topo
+//  1. Habilidades a subir e descer por baixo do nome (pingue-pongue)
 //  2. Ferramentas em órbita à volta da foto (reagem ao rato e ao toque)
 //  3. Conversa de WhatsApp no contacto (mensagens a aparecer uma a uma)
 //  4. Botões magnéticos
@@ -18,31 +18,37 @@
     io.observe(el);
   };
 
-  /* ---------- 1. frase escrita à máquina ---------- */
-  const alvo = $(".digita-t");
-  if (alvo && menosMovimento) alvo.textContent = "Design gráfico, Design UX/UI e Técnico de TI";
-  if (alvo && !menosMovimento) {
-    const frases = ["Design gráfico", "Design UX/UI", "Técnico de TI"];
-    let f = 0, n = frases[0].length, apagar = true;
-    const passo = () => {
-      const frase = frases[f];
-      if (apagar) {
-        n--;
-        alvo.textContent = frase.slice(0, n);
-        if (n <= 0) { apagar = false; f = (f + 1) % frases.length; return setTimeout(passo, 280); }
-        return setTimeout(passo, 38);
-      }
-      n++;
-      alvo.textContent = frases[f].slice(0, n);
-      if (n >= frases[f].length) { apagar = true; return setTimeout(passo, 2200); }
-      setTimeout(passo, 75 + Math.random() * 60);
+  /* ---------- 1. habilidades em pingue-pongue ---------- */
+  // Design gráfico → Design UX/UI → Técnico de TI → Design UX/UI → Design gráfico …
+  const rolo = $(".rolo");
+  if (rolo && menosMovimento) {
+    rolo.classList.add("parado");
+    rolo.querySelector(".rolo-janela").textContent = rolo.getAttribute("aria-label");
+  }
+  if (rolo && !menosMovimento) {
+    const lista = rolo.querySelector(".rolo-lista"), itens = [...lista.children];
+    let i = 0, dir = 1, relogio;
+    const mostrar = (n) => {
+      i = n;
+      lista.style.setProperty("--i", i);
+      itens.forEach((el, k) => el.classList.toggle("ativo", k === i));
     };
-    // Ao mudar para IT, a frase seguinte é "Técnico de TI"; ao voltar, "Design gráfico"
+    const passo = () => {
+      if (i + dir < 0 || i + dir >= itens.length) dir = -dir;
+      mostrar(i + dir);
+      relogio = setTimeout(passo, 2600);
+    };
+    // Ao mudar para IT salta para "Técnico de TI"; ao voltar a Design, para "Design gráfico"
     new MutationObserver(() => {
-      const alvoModo = document.documentElement.dataset.modo === "it" ? 2 : 0;
-      if (f !== alvoModo) { f = (alvoModo + frases.length - 1) % frases.length; n = Math.min(n, frases[f].length); apagar = true; }
+      const n = document.documentElement.dataset.modo === "it" ? itens.length - 1 : 0;
+      if (n === i) return;
+      clearTimeout(relogio);
+      dir = n === 0 ? 1 : -1;
+      mostrar(n);
+      relogio = setTimeout(passo, 2600);
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-modo"] });
-    setTimeout(passo, 2400);
+    if (document.documentElement.dataset.modo === "it") { dir = -1; mostrar(itens.length - 1); }
+    relogio = setTimeout(passo, 2600);
   }
 
   /* ---------- 2. ferramentas em órbita ---------- */

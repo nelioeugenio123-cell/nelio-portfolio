@@ -18,7 +18,7 @@ contacto.html    contactos, conversa de WhatsApp e formulário
 css/estilo.css     cores, letras, layout, tema claro/escuro e versão de telemóvel
 js/conteudo.js     TODO o conteúdo editável: projetos, serviços, competências, formação, contactos
 js/app.js          modo Design/IT, interruptor do tema, menu com bolha (barra em baixo no telemóvel), filtros, detalhe dos projetos, WhatsApp
-js/animacoes.js    frase escrita, órbita, conversa de WhatsApp, botões magnéticos, números
+js/animacoes.js    habilidades em pingue-pongue, órbita, conversa de WhatsApp, botões magnéticos, números
 js/mosaico.js      mosaico de Moçambique
 js/construir.js    secções do Início que se constroem "do rascunho ao site"
 js/pendulo.js      pêndulo com o N no fim do Início

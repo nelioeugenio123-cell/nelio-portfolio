@@ -193,11 +193,15 @@ form .btn{justify-self:start}
    ANIMAÇÕES (inspiradas no vídeo de referência)
    ===================================================================== */
 
-/* Frase escrita à máquina no topo */
-.hero-linha .digita{width:100%;flex:none;max-width:none;display:flex;align-items:center;min-height:1.5em;
+/* Habilidades a subir e descer (pingue-pongue suave) por baixo do nome */
+.hero-linha .rolo{width:100%;flex:none;max-width:none;display:flex;align-items:center;min-height:1.5em;
   font:700 clamp(20px,2.4vw,28px)/1.2 var(--display);color:var(--acento);letter-spacing:-.01em;transition:color .5s}
-.digita .cursor{display:inline-block;width:3px;height:1.05em;margin-left:4px;border-radius:2px;background:currentColor;animation:piscar 1s steps(1) infinite}
-@keyframes piscar{50%{opacity:0}}
+.rolo-janela{display:block;height:1.6em;padding:.2em 0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.rolo-lista{display:flex;flex-direction:column;transform:translateY(calc(var(--i,0) * -1.2em));transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.rolo-lista span{height:1.2em;white-space:nowrap;opacity:0;transform:scale(.96);transform-origin:left center;transition:opacity .9s ease,transform .9s cubic-bezier(.65,0,.35,1)}
+.rolo-lista span.ativo{opacity:1;transform:none}
+.rolo.parado .rolo-janela{height:auto;padding:0;white-space:normal;-webkit-mask-image:none;mask-image:none}
 
 /* Capas que revelam outra imagem a partir do rato */
 .thumb{position:relative}
@@ -463,7 +467,7 @@ form .btn{justify-self:start}
   .morph-passo h3,.morph-passo p{background:rgba(8,11,16,.85)}
   .orbita li,.fila,.pend-n,.rascunho-cursor{will-change:transform}
   /* animações que não param: no telemóvel ficam paradas (o ponto verde e o cursor continuam visíveis) */
-  .digita .cursor,.quem .disp i::after{animation:none}
+  .quem .disp i::after{animation:none}
   .quem .disp i::after{opacity:0}
 }
 
