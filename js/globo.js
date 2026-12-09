@@ -30,7 +30,8 @@ function iniciar() {
   const movel = innerWidth < 760 || matchMedia("(hover: none)").matches;
   const css = getComputedStyle(caixa) /* cores da faixa (fica escura nos dois temas) */;
   const corAcento = () => new THREE.Color(css.getPropertyValue("--acento").trim() || "#6E8BFF");
-  const DOURADO = new THREE.Color("#F2B33D");
+  // Maputo e as linhas que saem dele brilham a vermelho neon ("é daqui que eu trabalho")
+  const NEON = new THREE.Color("#FF2E4D");
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(movel ? 1 : Math.min(devicePixelRatio || 1, 2));
@@ -45,7 +46,7 @@ function iniciar() {
   const R = 1.9;
 
   // ---------- esfera de partículas (espiral de Fibonacci, com "pelo" à volta) ----------
-  const N = movel ? 3500 : 6500, pos = new Float32Array(N * 3), cor = new Float32Array(N * 3), ouro = new Uint8Array(N);
+  const N = movel ? 3500 : 6500, pos = new Float32Array(N * 3), cor = new Float32Array(N * 3), vermelho = new Uint8Array(N);
   const base = corAcento(), branco = new THREE.Color("#E9ECF1");
   const moz = ponto(-18.7, 35.5, 1); // centro de Moçambique
   for (let i = 0; i < N; i++) {
@@ -55,10 +56,10 @@ function iniciar() {
     const fofo = i % 5 === 0 ? 1 + Math.random() ** 2 * 0.12 : 1 + (Math.random() - 0.5) * 0.02;
     v.multiplyScalar(R * fofo);
     pos.set([v.x, v.y, v.z], i * 3);
-    // pontos perto de Moçambique ficam dourados
+    // pontos perto de Moçambique ficam a vermelho
     const perto = v.clone().normalize().angleTo(moz);
-    ouro[i] = perto < 0.16 ? 1 : 0;
-    const c = ouro[i] ? DOURADO : base.clone().lerp(branco, Math.random() * 0.35);
+    vermelho[i] = perto < 0.16 ? 1 : 0;
+    const c = vermelho[i] ? NEON : base.clone().lerp(branco, Math.random() * 0.35);
     cor.set([c.r, c.g, c.b], i * 3);
   }
   const geo = new THREE.BufferGeometry();
@@ -79,29 +80,36 @@ function iniciar() {
 
   // ---------- Maputo e as linhas para outras cidades ----------
   const maputo = ponto(-25.97, 32.57, R);
-  const marca = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 16), new THREE.MeshBasicMaterial({ color: DOURADO }));
+  const marca = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 16), new THREE.MeshBasicMaterial({ color: NEON }));
   marca.position.copy(maputo);
   globo.add(marca);
-  const onda = new THREE.Mesh(new THREE.RingGeometry(0.07, 0.09, 40), new THREE.MeshBasicMaterial({ color: DOURADO, transparent: true, side: THREE.DoubleSide }));
+  // brilho neon à volta do ponto
+  const brilho = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 16),
+    new THREE.MeshBasicMaterial({ color: NEON, transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false }));
+  brilho.position.copy(maputo);
+  globo.add(brilho);
+  const onda = new THREE.Mesh(new THREE.RingGeometry(0.07, 0.09, 40), new THREE.MeshBasicMaterial({ color: NEON, transparent: true, side: THREE.DoubleSide }));
   onda.position.copy(maputo.clone().multiplyScalar(1.002));
   onda.lookAt(maputo.clone().multiplyScalar(2));
   globo.add(onda);
 
   const destinos = [[38.72, -9.14], [-23.55, -46.63], [51.5, -0.12], [25.2, 55.27], [-26.2, 28.04], [-1.29, 36.82], [6.52, 3.38], [-33.92, 18.42]];
+  const matFio = new THREE.MeshBasicMaterial({ color: NEON, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false });
+  const matBrilho = new THREE.MeshBasicMaterial({ color: NEON, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false });
   const linhas = destinos.map(([la, lo], k) => {
     const fim = ponto(la, lo, R);
     const meio = maputo.clone().add(fim).multiplyScalar(0.5);
     meio.setLength(R + maputo.distanceTo(fim) * 0.42);
     const curva = new THREE.QuadraticBezierCurve3(maputo, meio, fim);
-    const linha = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curva.getPoints(60)),
-      new THREE.LineBasicMaterial({ color: base, transparent: true, opacity: 0.5 }));
-    globo.add(linha);
-    const pulso = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    // tubo fino (o fio) e tubo largo e transparente (o brilho neon)
+    globo.add(new THREE.Mesh(new THREE.TubeGeometry(curva, 48, 0.007, 5), matFio));
+    globo.add(new THREE.Mesh(new THREE.TubeGeometry(curva, 48, 0.024, 6), matBrilho));
+    const pulso = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffd6dc }));
     globo.add(pulso);
     const alvo = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 10), new THREE.MeshBasicMaterial({ color: base }));
     alvo.position.copy(fim);
     globo.add(alvo);
-    return { curva, pulso, linha, alvo, atraso: k * 0.37 };
+    return { curva, pulso, alvo, atraso: k * 0.37 };
   });
 
   // ---------- satélite em órbita ----------
@@ -117,13 +125,13 @@ function iniciar() {
   const pintar = () => {
     const c = corAcento();
     for (let i = 0; i < N; i++) {
-      if (ouro[i]) continue;
+      if (vermelho[i]) continue;
       const m = c.clone().lerp(branco, Math.random() * 0.35);
       cor.set([m.r, m.g, m.b], i * 3);
     }
     geo.attributes.color.needsUpdate = true;
     halo.material.uniforms.c.value = c;
-    linhas.forEach((l) => { l.linha.material.color = c; l.alvo.material.color = c; });
+    linhas.forEach((l) => { l.alvo.material.color = c; });
   };
   new MutationObserver(() => requestAnimationFrame(pintar)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-modo", "data-tema"] });
 
