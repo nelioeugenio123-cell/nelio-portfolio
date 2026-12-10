@@ -703,3 +703,51 @@ html[data-tema=claro] .srv-arte{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0
   .leque li:hover,.leque li:focus-within{transform:rotate(0)}
 }
 @media (prefers-reduced-motion:reduce){.leque li{transition:none}}
+
+/* =====================================================================
+   AVALIAÇÕES (Início): média, cartões de avaliação e a janela para avaliar.
+   ===================================================================== */
+.avaliacoes .cabeca{align-items:end}
+.aval-resumo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 0 0;color:var(--mute)}
+.aval-resumo b{font:800 34px/1 var(--display);color:var(--ink)}
+.aval-obrigado{flex-basis:100%;color:#2BD27C;font-weight:600}
+.estrelas{display:inline-flex;gap:2px}
+.estrelas i{display:block;width:18px;height:18px}
+.estrelas svg{width:100%;height:100%;fill:color-mix(in srgb,var(--ink) 16%,transparent)}
+.estrelas i.cheia svg{fill:#F5B83D}
+.aval-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.aval{display:grid;align-content:start;gap:12px;padding:22px;border-radius:18px;background:var(--superficie);border:1px solid var(--linha)}
+.aval p{margin:0;line-height:1.55}
+.aval time{font-size:13px;color:var(--mute)}
+.aval-quem{display:flex;align-items:center;gap:12px}
+.aval-quem div{display:grid;gap:2px}
+.aval-quem span{font-size:13px;color:var(--mute)}
+.aval-ini{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;font:700 15px var(--display);color:#fff;background:var(--cor)}
+.selo-cliente{font-style:normal;font-weight:700;color:var(--acento)}
+.aval-vazio{grid-column:1 / -1;padding:28px;border:1px dashed var(--linha);border-radius:18px;text-align:center;color:var(--mute)}
+.avaliacoes .mais{margin-top:20px}
+#aval-dlg{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--linha);border-radius:22px;background:var(--bg);color:var(--ink)}
+#aval-dlg::backdrop{background:rgba(5,7,12,.7)}
+.aval-form{display:grid;gap:16px;padding:28px}
+.aval-form h3{margin:0;padding-right:40px;font-size:26px}
+.aval-form .nota{margin:-6px 0 0;color:var(--mute);font-size:14px}
+.aval-form fieldset{margin:0;padding:0;border:0;display:grid;gap:8px}
+.aval-form legend{margin-bottom:8px;font-weight:600}
+.aval-form > label{display:grid;gap:6px;font-weight:600}
+.aval-form label .nota{margin:0;font-weight:400}
+.aval-form input:not([type=radio]),.aval-form textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--linha);background:var(--suave);color:var(--ink);font:inherit;font-weight:400}
+.aval-form input:focus-visible,.aval-form textarea:focus-visible{outline:2px solid var(--acento);outline-offset:1px}
+.aval-tipo label{display:flex;align-items:center;gap:10px;font-weight:500}
+.aval-tipo input{accent-color:var(--acento);width:18px;height:18px}
+/* estrelas para escolher: ordem invertida no HTML para o "~" pintar as anteriores */
+.estrelas-escolha{display:inline-flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.estrelas-escolha input{position:absolute;opacity:0;pointer-events:none}
+.estrelas-escolha label{cursor:pointer;width:38px;height:38px;transition:transform .15s}
+.estrelas-escolha svg{width:100%;height:100%;fill:color-mix(in srgb,var(--ink) 16%,transparent);transition:fill .15s}
+.estrelas-escolha label:hover svg,.estrelas-escolha label:hover ~ label svg,.estrelas-escolha input:checked ~ label svg{fill:#F5B83D}
+.estrelas-escolha label:hover{transform:scale(1.12)}
+.estrelas-escolha input:focus-visible + label{outline:2px solid var(--acento);outline-offset:2px;border-radius:8px}
+.aval-erro{margin:0;min-height:1.2em;color:#FF6B6B;font-weight:600}
+.aval-erro:empty{display:none}
+@media (max-width:760px){.avaliacoes .cabeca{align-items:start}.aval-form{padding:22px}}
+#aval-mais[hidden]{display:none}

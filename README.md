@@ -18,6 +18,9 @@ contacto.html    contactos, conversa de WhatsApp e formulário
 css/estilo.css     cores, letras, layout, tema claro/escuro e versão de telemóvel
 js/conteudo.js     TODO o conteúdo editável: projetos, serviços, competências, formação, contactos
 js/app.js          modo Design/IT, interruptor do tema, topo em painel (hora de Maputo, marca que desliza; barra em baixo no telemóvel), filtros, detalhe dos projetos, WhatsApp
+api/avaliacoes.js  avaliações: lista, publica e apaga (função da Vercel + Vercel Blob)
+js/avaliacoes.js   secção "O que dizem" no Início e a janela para avaliar
+admin.html         página privada para apagar avaliações (precisa da ADMIN_CHAVE)
 js/arquivo.js      arquivo visual da página Trabalhos (artes a espalhar ao descer)
 js/animacoes.js    habilidades em pingue-pongue, ferramentas a cair, cartões em leque, órbita, conversa de WhatsApp, botões magnéticos, números
 js/mosaico.js      mosaico de Moçambique

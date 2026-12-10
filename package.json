@@ -1,0 +1,9 @@
+{
+  "name": "nelio-portfolio",
+  "private": true,
+  "type": "module",
+  "description": "Site de Nélio Chiulele. Estático; a pasta api/ tem a função das avaliações.",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}

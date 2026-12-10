@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Avaliações: administração</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root{color-scheme:dark;--bg:#0F1218;--sup:#1B2029;--linha:#272D38;--ink:#E9ECF1;--mute:#98A1AE;--acento:#6E8BFF}
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px max(5vw,16px);font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+  h1{margin:0 0 6px;font-size:28px}
+  p{color:var(--mute);margin:0 0 20px}
+  form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+  input{flex:1;min-width:220px;padding:11px 14px;border-radius:10px;border:1px solid var(--linha);background:var(--sup);color:var(--ink);font:inherit}
+  button{padding:11px 16px;border-radius:10px;border:0;font:600 15px system-ui;cursor:pointer;background:var(--acento);color:#0B0E14}
+  ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:820px}
+  li{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:16px;border-radius:14px;background:var(--sup);border:1px solid var(--linha)}
+  li small{color:var(--mute)}
+  li .apagar{grid-row:span 3;align-self:center;background:#3a1d22;color:#FF8A8A}
+  .msg{min-height:1.4em;color:var(--mute)}
+</style>
+</head>
+<body>
+  <h1>Avaliações</h1>
+  <p>Página privada para apagar avaliações do site. Não aparece no menu nem no Google.</p>
+  <form id="f"><input id="chave" type="password" placeholder="Chave de administração (ADMIN_CHAVE)" autocomplete="current-password"><button>Guardar chave</button></form>
+  <p class="msg" id="msg"></p>
+  <ul id="lista"></ul>
+<script>
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let chave = sessionStorage.getItem("chave") || "";
+  $("#chave").value = chave;
+  $("#f").addEventListener("submit", (e) => { e.preventDefault(); chave = $("#chave").value.trim(); sessionStorage.setItem("chave", chave); $("#msg").textContent = "Chave guardada nesta janela."; });
+  const carregar = async () => {
+    const r = await fetch("/api/avaliacoes", { cache: "no-store" });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { $("#msg").textContent = d.erro || "Não foi possível carregar."; return; }
+    $("#lista").innerHTML = d.lista.length ? d.lista.map((a) => `<li><b>${esc(a.nome)} · ${"★".repeat(a.estrelas)}${"☆".repeat(5 - a.estrelas)}</b>
+      <button class="apagar" data-id="${esc(a.id)}">Apagar</button>
+      <small>${a.tipo === "cliente" ? "Cliente" : "Visitante"}${a.empresa ? " · " + esc(a.empresa) : ""} · ${new Date(a.data).toLocaleString("pt-PT")}</small>
+      <span>${esc(a.comentario)}</span></li>`).join("") : "<li>Ainda não há avaliações.</li>";
+  };
+  $("#lista").addEventListener("click", async (e) => {
+    const b = e.target.closest(".apagar"); if (!b) return;
+    if (!chave) { $("#msg").textContent = "Escreve primeiro a chave de administração."; return; }
+    if (!confirm("Apagar esta avaliação? Não dá para desfazer.")) return;
+    const r = await fetch("/api/avaliacoes?id=" + encodeURIComponent(b.dataset.id), { method: "DELETE", headers: { "x-chave": chave } });
+    const d = await r.json().catch(() => ({}));
+    $("#msg").textContent = r.ok ? "Avaliação apagada. O site atualiza em menos de 1 minuto." : (d.erro || "Não foi possível apagar.");
+    if (r.ok) carregar();
+  });
+  carregar();
+</script>
+</body>
+</html>

@@ -143,6 +143,39 @@
   <div class="det-media" id="det-media"></div>
 </dialog>
 
+<section class="band avaliacoes" id="avaliacoes" aria-labelledby="aval-t">
+  <div class="wrap">
+    <div class="cabeca">
+      <div>
+        <h2 id="aval-t">O que dizem</h2>
+        <p class="aval-resumo" id="aval-resumo" aria-live="polite"></p>
+      </div>
+      <button class="btn cheio" type="button" id="aval-abrir">Deixar avaliação</button>
+    </div>
+    <ul class="aval-lista" id="aval-lista"></ul>
+    <div class="mais"><button class="btn" type="button" id="aval-mais" hidden>Ver mais avaliações</button></div>
+  </div>
+</section>
+
+<dialog id="aval-dlg" aria-labelledby="aval-dlg-t">
+  <button class="fechar" type="button" id="aval-fechar" aria-label="Fechar">×</button>
+  <form id="aval-form" class="aval-form" novalidate>
+    <h3 id="aval-dlg-t">Deixa a tua avaliação</h3>
+    <p class="nota">Conta como foi navegar no site ou trabalhar comigo. A avaliação aparece logo na página.</p>
+    <fieldset class="aval-estrelas"><legend>A tua avaliação</legend><div class="estrelas-escolha"><input type="radio" name="estrelas" id="e5" value="5" required><label for="e5" title="5 estrelas"><span class="so-leitor">5 estrelas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></label><input type="radio" name="estrelas" id="e4" value="4"><label for="e4" title="4 estrelas"><span class="so-leitor">4 estrelas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></label><input type="radio" name="estrelas" id="e3" value="3"><label for="e3" title="3 estrelas"><span class="so-leitor">3 estrelas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></label><input type="radio" name="estrelas" id="e2" value="2"><label for="e2" title="2 estrelas"><span class="so-leitor">2 estrelas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></label><input type="radio" name="estrelas" id="e1" value="1"><label for="e1" title="1 estrela"><span class="so-leitor">1 estrela</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></label></div></fieldset>
+    <fieldset class="aval-tipo"><legend>Já trabalhaste comigo?</legend>
+      <label><input type="radio" name="tipo" value="cliente"> Sim, sou cliente</label>
+      <label><input type="radio" name="tipo" value="visitante" checked> Não, estou a visitar o site</label>
+    </fieldset>
+    <label>O teu nome<input name="nome" maxlength="60" autocomplete="name" required></label>
+    <label>Empresa ou profissão <span class="nota">(opcional)</span><input name="empresa" maxlength="60" autocomplete="organization"></label>
+    <label>Comentário<textarea name="comentario" rows="4" maxlength="600" required></textarea><span class="nota" id="aval-conta">0 / 600</span></label>
+    <label class="so-leitor" aria-hidden="true">Não preencher<input name="site" tabindex="-1" autocomplete="off"></label>
+    <p class="aval-erro" id="aval-erro" role="alert"></p>
+    <button class="btn cheio" type="submit" id="aval-enviar">Publicar avaliação</button>
+  </form>
+</dialog>
+
 <section class="band chamada" id="chamada">
   <svg class="pend-fio" id="pend-fio" aria-hidden="true"><line id="pend-linha" x1="0" y1="0" x2="0" y2="0"/></svg>
   <button class="pend-n" id="pend-n" type="button" aria-label="Mostrar a frase seguinte">
@@ -188,5 +221,6 @@ if (!/^(localhost|127\.|.*claudeusercontent|.*claude\.ai)/.test(location.hostnam
 <script src="js/animacoes.js"></script>
 <script src="js/pendulo.js"></script>
 <script src="js/construir.js"></script>
+<script src="js/avaliacoes.js"></script>
 </body>
 </html>
