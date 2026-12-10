@@ -632,6 +632,7 @@ html[data-tema=claro] .tema-n{transform:none;box-shadow:0 2px 8px rgba(19,23,34,
 .ia-lista li:hover{background:color-mix(in srgb,var(--acento) 6%,transparent)}
 .ia-lista li:hover::after{transform:scaleX(1)}
 .ia-logo{position:absolute;top:22px;left:24px;width:40px;height:40px;object-fit:contain}
+.ia-logo.mono{display:block;background:var(--ink);-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .ia-lista b{font:700 clamp(20px,2vw,26px)/1.1 var(--display);letter-spacing:-.01em}
 .ia-lista span{font-size:14px;color:var(--mute)}
 @media (max-width:760px){.ia-lista{grid-template-columns:repeat(2,minmax(0,1fr))}.ia-lista li{min-height:120px;padding:18px}.ia-logo{top:16px;left:18px;width:32px;height:32px}}

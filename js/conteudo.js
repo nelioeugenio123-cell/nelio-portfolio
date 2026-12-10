@@ -103,15 +103,15 @@ window.CONTEUDO = {
   ],
 
   // IA e ferramentas de código (página Sobre).
-  // "logo": caminho do ficheiro do logótipo oficial, ex. "img/ferramentas/claude.svg".
-  // Vazio = o cartão mostra só o nome.
+  // "logo": ficheiro do logótipo. "mono: true" = logótipo de uma só cor, que
+  // fica branco no tema escuro e escuro no tema claro (pintado pelo CSS).
   ia: [
-    { nome: "Claude", tipo: "Assistente de IA", logo: "" },
-    { nome: "ChatGPT", tipo: "Assistente de IA", logo: "" },
-    { nome: "Grok", tipo: "Assistente de IA", logo: "" },
-    { nome: "VS Code", tipo: "Editor de código", logo: "" },
-    { nome: "GitHub", tipo: "Código e versões", logo: "" },
-    { nome: "DeepSeek", tipo: "Assistente de IA", logo: "" }
+    { nome: "Claude", tipo: "Assistente de IA", logo: "img/ferramentas/claude.png" },
+    { nome: "ChatGPT", tipo: "Assistente de IA", logo: "img/ferramentas/chatgpt.png", mono: true },
+    { nome: "Grok", tipo: "Assistente de IA", logo: "img/ferramentas/grok.png", mono: true },
+    { nome: "VS Code", tipo: "Editor de código", logo: "img/ferramentas/vscode.png" },
+    { nome: "GitHub", tipo: "Código e versões", logo: "img/ferramentas/github.png", mono: true },
+    { nome: "Vercel", tipo: "Publicação de sites", logo: "img/ferramentas/vercel.png", mono: true }
   ],
   ferramentas: ["Figma", "Design UI", "Pesquisa UX", "Photoshop", "Wireframes", "Illustrator", "Protótipos", "Canva", "HTML e CSS", "Windows", "Redes e Wi-Fi"]
 };
