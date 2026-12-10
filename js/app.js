@@ -133,7 +133,7 @@
     }
     $("#grelha").innerHTML = lista.length
       ? lista.map(({ p, i }) => `<button type="button" class="card" data-i="${i}">
-          <span class="thumb">${capa(p, i)}${revela(p)}</span>
+          <span class="thumb">${capa(p, i)}${p.video ? `<video class="previa" src="${esc(p.video)}" muted loop playsinline preload="none" aria-hidden="true"></video><span class="selo-video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Vídeo</span>` : revela(p)}</span>
           <span class="card-t">${esc(p.titulo)}</span>
           <span class="card-c">${esc(cats[p.categoria] || "")}</span>
         </button>`).join("")
@@ -166,14 +166,29 @@
     });
   }
 
+  // Projetos em vídeo: no computador, o vídeo toca sem som ao passar o rato pela capa
+  if (grelha && matchMedia("(hover: hover)").matches) {
+    grelha.addEventListener("pointerover", (e) => {
+      const v = e.target.closest(".card")?.querySelector(".previa");
+      if (v && v.paused) v.play().catch(() => {});
+    });
+    grelha.addEventListener("pointerout", (e) => {
+      const card = e.target.closest(".card"), v = card?.querySelector(".previa");
+      if (v && !card.contains(e.relatedTarget)) { v.pause(); v.currentTime = 0; }
+    });
+  }
+
   const dlg = $("#det");
   if (grelha && dlg) grelha.addEventListener("click", (e) => {
     const card = e.target.closest(".card");
     if (!card) return;
     const i = +card.dataset.i, p = C.projetos[i];
-    $("#det-media").classList.toggle("varias", (p.imagens || []).length > 1);
-    $("#det-media").classList.toggle("impar", (p.imagens || []).length > 1 && (p.imagens || []).length % 2 === 1);
-    $("#det-media").innerHTML = (p.imagens && p.imagens.length)
+    const varias = !p.video && (p.imagens || []).length > 1;
+    $("#det-media").classList.toggle("varias", varias);
+    $("#det-media").classList.toggle("impar", varias && p.imagens.length % 2 === 1);
+    $("#det-media").innerHTML = p.video
+      ? `<video class="det-video" src="${esc(p.video)}" poster="${esc(leve(p.imagens[0], false))}" controls playsinline preload="metadata"></video>`
+      : (p.imagens && p.imagens.length)
       ? p.imagens.map((src, k) => img(src, `alt="${esc(p.titulo)}, imagem ${k + 1}" loading="lazy" decoding="async"`, false)).join("")
       : arte(p, i);
     $("#det-t").textContent = p.titulo;
@@ -190,6 +205,7 @@
   });
   if (dlg) {
     $("#det-fechar").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("close", () => { const v = dlg.querySelector("video"); if (v) v.pause(); });
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   }
 

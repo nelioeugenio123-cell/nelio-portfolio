@@ -118,6 +118,14 @@ dialog::backdrop{background:rgba(5,7,10,.78)}
 .det-media.varias{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px}
 .det-media.varias img{border-radius:8px}
 .det-media.impar img:last-child{grid-column:span 2}
+/* Projetos em vídeo */
+.det-video{display:block;width:auto;max-width:100%;height:min(78vh,720px);aspect-ratio:9/16;margin:0 auto;background:#000}
+.thumb .previa{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.card:hover .thumb .previa{opacity:1}
+.selo-video{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border-radius:999px;
+  font:600 12px var(--texto);color:#fff;background:rgba(11,14,20,.72);transition:opacity .3s}
+.selo-video svg{width:14px;height:14px}
+.card:hover .selo-video{opacity:0}
 .mosaico{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%;height:100%}
 .mosaico img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
 .det-texto{padding:24px clamp(20px,4vw,36px) 32px;display:grid;gap:10px}

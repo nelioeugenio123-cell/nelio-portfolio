@@ -23,6 +23,7 @@ window.CONTEUDO = {
       { t: "Identidade visual", d: "Logótipo, cores, tipografia e um guia simples para usar a marca em todo o lado." },
       { t: "Design UX/UI", d: "Ecrãs de sites e apps pensados para quem os usa: pesquisa, wireframes e protótipos no Figma." },
       { t: "Artes para redes sociais", d: "Posts, stories e capas com a cara do teu negócio, prontos a publicar." },
+      { t: "Motion design", d: "Vídeos e animações curtas para stories, Reels e estados do WhatsApp: datas especiais, lançamentos e promoções." },
       { t: "Material impresso", d: "Flyers, cartões de visita, banners, menus e etiquetas." },
       { t: "Catálogos e promoções", d: "Artes de produto com preços, para partilhar no WhatsApp e no Facebook." }
     ],
@@ -37,11 +38,13 @@ window.CONTEUDO = {
   categorias: [
     { id: "identidade", nome: "Identidade visual" },
     { id: "redes", nome: "Redes sociais" },
+    { id: "motion", nome: "Motion design" },
     { id: "impressos", nome: "Impressos" },
     { id: "it", nome: "IT e web" }
   ],
 
   // Cada projeto: põe as imagens na pasta /img e escreve o caminho, ex: "img/nexa-1.jpg".
+  // Projetos em vídeo: "video" aponta para o .mp4 (pasta /video) e a 1.ª imagem é a capa.
   // Sem imagem, o site desenha uma arte provisória com a cor indicada.
   projetos: [
     { destaque: true, titulo: "Redes sociais da Aanzoo Distribuidor", cliente: "Aanzoo Distribuidor", categoria: "redes", ano: "2026", cor: "#1F2A44", capa: [0, 1],
@@ -51,6 +54,12 @@ window.CONTEUDO = {
       resultado: "",
       resumo: "Gestão das páginas de Facebook, Instagram e TikTok de um grande distribuidor em Moçambique: artes de produto, vídeos promocionais para lojas clientes e anúncios pagos.",
       links: [{ t: "Ver no Instagram", url: "https://www.instagram.com/aanzoodistribuidor.shop/" }] },
+    { titulo: "Vídeo de Boas Festas da Aanzoo", cliente: "Aanzoo Distribuidor", categoria: "motion", ano: "2026", cor: "#B3121B",
+      video: "video/aanzoo-boas-festas.mp4", imagens: ["img/aanzoo-boas-festas.jpg"],
+      desafio: "Uma mensagem de fim de ano para os clientes da Aanzoo, em formato vertical para stories, Reels e estados do WhatsApp.",
+      solucao: "Animação de 20 segundos: a marca ganha enfeites de Natal, surge o agradecimento pela parceria em 2026 e um laço dourado abre o cartão final com o contacto para encomendas.",
+      resultado: "",
+      resumo: "Animação de Boas Festas em formato vertical para as redes sociais da Aanzoo Distribuidor." },
     { destaque: true, titulo: "Site da NEXA Microcrédito & Finanças", cliente: "NEXA (empresa própria)", categoria: "it", ano: "2026", cor: "#0E4D3A", capa: 0,
       imagens: ["img/nexa-site-1.jpg", "img/nexa-site-2.jpg"],
       desafio: "Explicar o microcrédito de forma simples e receber pedidos sem obrigar o cliente a ir ao escritório.",

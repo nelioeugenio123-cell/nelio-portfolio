@@ -27,6 +27,8 @@ js/globo.js        globo de partículas (Sobre)
 js/particulas.js   partículas que mudam de forma (Serviços); formas em js/formas.js
 img/               imagens (.jpg original + .webp leve); img/mini = miniaturas das capas
 img/marcas/        logótipos da faixa de marcas
+img/ferramentas/   logótipos das ferramentas de IA e código (Sobre)
+video/             vídeos dos projetos de motion (.mp4 leve, 720p)
 img/og.jpg         imagem que aparece ao partilhar o link
 ```
 
@@ -35,4 +37,5 @@ img/og.jpg         imagem que aparece ao partilhar o link
 - Projetos, serviços, competências, formação e contactos: `js/conteudo.js`.
 - Para um projeto aparecer no Início, põe `destaque: true` nele.
 - Imagens novas: põe o `.jpg` em `img/` e escreve o caminho no projeto (`"img/nome.jpg"`). Se houver `img/nome.webp` e `img/mini/nome.webp`, o site usa essas versões leves; se não, mostra o `.jpg`.
+- Vídeos novos: põe o `.mp4` em `video/`, escreve `video: "video/nome.mp4"` no projeto e usa uma imagem do vídeo como 1.ª imagem (capa).
 - Números do topo (anos, projetos, marcas): `index.html`, na lista `numeros`.
