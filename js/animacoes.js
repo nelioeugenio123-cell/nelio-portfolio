@@ -4,6 +4,9 @@
 //  2. Ferramentas em órbita à volta da foto (reagem ao rato e ao toque)
 //  3. Conversa de WhatsApp no contacto (mensagens a aparecer uma a uma)
 //  4. Botões magnéticos
+//  6. Números do topo a contar
+//  7. Ferramentas a cair e a empilhar (Sobre)
+//  8. Cartões de serviços que abrem em leque (Início)
 //  Quem tem "reduzir movimento" ativo vê tudo parado e completo.
 // =====================================================================
 {
@@ -224,5 +227,73 @@
       if (p < 1) requestAnimationFrame(contar);
     };
     requestAnimationFrame(contar);
+  }
+
+  /* ---------- 7. ferramentas a cair e a empilhar (Sobre) ---------- */
+  const palco = $("#ia-palco");
+  if (palco && !menosMovimento && "IntersectionObserver" in window) {
+    const lista = palco.querySelector(".ia-lista");
+    const cartoes = () => [...lista.children];
+    let alvos = [];
+    // Pilha: uma fila em baixo e as restantes por cima, apoiadas entre duas
+    const arrumar = () => {
+      const cs = cartoes(); if (!cs.length) return;
+      const W = palco.clientWidth, S = cs[0].offsetWidth;
+      const naBase = Math.min(cs.length, W < 560 ? 3 : 4);
+      const filas = [];
+      for (let n = naBase, k = 0; k < cs.length; n = Math.max(1, n - 1)) { filas.push(cs.slice(k, k + n).length); k += n; }
+      const passo = S * (W < 560 ? 1.06 : 1.2), H = S * (filas.length * 0.92 + 0.5);
+      lista.style.setProperty("--h", Math.round(H) + "px");
+      alvos = []; let k = 0, semente = 7;
+      const acaso = () => ((semente = (semente * 9301 + 49297) % 233280) / 233280) - 0.5;
+      filas.forEach((n, f) => {
+        const largura = (n - 1) * passo, x0 = (W - S) / 2 - largura / 2;
+        for (let j = 0; j < n; j++, k++) {
+          alvos.push({ x: x0 + j * passo + acaso() * S * 0.12, y: H - S - f * S * 0.92 - 6, r: (f ? 14 : 6) * acaso() * 2 });
+        }
+      });
+      cs.forEach((c, i) => { const a = alvos[i]; c.style.transform = `translate(${a.x}px,${a.y}px) rotate(${a.r}deg)`; });
+    };
+    palco.classList.add("fisica");
+    arrumar();
+    cartoes().forEach((c) => { c.style.opacity = "0"; });
+    let caiu = false;
+    const cair = () => {
+      caiu = true;
+      cartoes().forEach((c, i) => {
+        const a = alvos[i], dx = (i % 2 ? 1 : -1) * (30 + (i * 37) % 70), r0 = a.r + (i % 2 ? 120 : -100);
+        c.style.opacity = "";
+        c.animate([
+          { transform: `translate(${a.x + dx}px,${-c.offsetHeight * 2 - i * 40}px) rotate(${r0}deg)`, easing: "cubic-bezier(.55,0,1,.45)" },
+          { transform: `translate(${a.x}px,${a.y}px) rotate(${a.r}deg)`, offset: 0.62, easing: "cubic-bezier(.2,.8,.4,1)" },
+          { transform: `translate(${a.x}px,${a.y - 22}px) rotate(${a.r * 0.6}deg)`, offset: 0.8, easing: "cubic-bezier(.6,0,1,.6)" },
+          { transform: `translate(${a.x}px,${a.y}px) rotate(${a.r}deg)` }
+        ], { duration: 1100, delay: 140 * i, fill: "backwards" });
+      });
+    };
+    new IntersectionObserver((es, ob) => {
+      if (es.some((e) => e.isIntersecting)) { ob.disconnect(); cair(); }
+    }, { threshold: 0.35 }).observe(palco);
+    // tocar ou passar o rato num cartão: dá um pulinho
+    lista.addEventListener("pointerenter", (e) => {
+      const c = e.target.closest?.("li"), i = cartoes().indexOf(c), a = alvos[i];
+      if (!c || !a || !caiu || c.getAnimations().length) return;
+      c.animate([
+        { transform: `translate(${a.x}px,${a.y}px) rotate(${a.r}deg)` },
+        { transform: `translate(${a.x}px,${a.y - 26}px) rotate(${-a.r}deg)`, easing: "cubic-bezier(.6,0,1,.6)" },
+        { transform: `translate(${a.x}px,${a.y}px) rotate(${a.r}deg)` }
+      ], { duration: 520, easing: "cubic-bezier(.2,.8,.4,1)" });
+    }, true);
+    addEventListener("resize", () => { if (palco.clientWidth) arrumar(); });
+  }
+
+  /* ---------- 8. cartões de serviços em leque (Início) ---------- */
+  const leque = $("#leque");
+  if (leque && !menosMovimento && innerWidth > 760 && "IntersectionObserver" in window) {
+    leque.style.setProperty("--meio", (leque.children.length - 1) / 2);
+    leque.classList.add("fechado");
+    new IntersectionObserver((es, ob) => {
+      if (es.some((e) => e.isIntersecting)) { ob.disconnect(); setTimeout(() => leque.classList.remove("fechado"), 150); }
+    }, { threshold: 0.4 }).observe(leque);
   }
 }

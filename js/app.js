@@ -214,17 +214,14 @@
   const encher = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
   encher("#serv-design", servicos("design"));
   encher("#serv-it", servicos("it"));
-  const resumo = (k) => C.servicos[k].slice(0, 3).map((s) => `<li>${esc(s.t)}</li>`).join("");
-  encher("#res-design", resumo("design"));
-  encher("#res-it", resumo("it"));
   encher("#passos", C.processo.map((s) => `<li><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p></li>`).join(""));
   encher("#formacao", (C.formacao || []).map((f) =>
     `<li><b>${esc(f.curso)}</b>${f.detalhe ? `<span>${esc(f.detalhe)}</span>` : ""}</li>`).join(""));
   encher("#ferramentas", C.ferramentas.map((f) => `<li>${esc(f)}</li>`).join(""));
   encher("#ia-ferramentas", (C.ia || []).map((f) =>
-    `<li>${!f.logo ? "" : f.mono
+    `<li title="${esc(f.nome)}: ${esc(f.tipo)}">${!f.logo ? "" : f.mono
       ? `<i class="ia-logo mono" style="-webkit-mask-image:url('${esc(f.logo)}');mask-image:url('${esc(f.logo)}')" aria-hidden="true"></i>`
-      : `<img class="ia-logo" src="${esc(f.logo)}" alt="" width="40" height="40" loading="lazy">`}<b>${esc(f.nome)}</b><span>${esc(f.tipo)}</span></li>`).join(""));
+      : `<img class="ia-logo" src="${esc(f.logo)}" alt="" width="56" height="56" loading="lazy">`}<b>${esc(f.nome)}</b><span class="so-leitor">${esc(f.tipo)}</span></li>`).join(""));
 
   /* ---------- contactos e WhatsApp ---------- */
   const k = C.contacto;
@@ -252,6 +249,11 @@
     ["Behance", k.behance ? link(k.behance, perfil(k.behance)) : ""],
     ["Onde estou", k.local ? `<b>${esc(k.local)}</b>` : ""]
   ];
+  // Rodapé: contactos e redes (só os que estão preenchidos)
+  const itens = (lista) => lista.filter(([, v]) => v).map(([, v]) => `<li>${v}</li>`).join("");
+  encher("#rod-contacto", itens([linhas[0], linhas[1], ["", k.local ? esc(k.local) : ""]]));
+  encher("#rod-redes", itens([["", k.instagram ? link(k.instagram, "Instagram") : ""], ["", k.linkedin ? link(k.linkedin, "LinkedIn") : ""],
+    ["", k.facebook ? link(k.facebook, "Facebook") : ""], ["", k.behance ? link(k.behance, "Behance") : ""]]));
   if ($("#contactos")) $("#contactos").innerHTML = linhas
     .filter(([, v]) => v)
     .map(([n, v]) => `<li><span>${n}</span>${v}</li>`).join("");

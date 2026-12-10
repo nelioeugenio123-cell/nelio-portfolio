@@ -192,7 +192,6 @@ form .btn{justify-self:start}
 @media (max-width:760px){.contacto .wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- rodapé e aviso ---------- */
-.rodape{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:15px;color:var(--mute)}
 .aviso{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;width:max-content;max-width:calc(100% - 32px);
   padding:10px 18px;border-radius:999px;background:var(--acento);color:var(--acento-txt);font-weight:600;font-size:14px;box-shadow:0 6px 20px rgba(8,13,43,.3)}
 
@@ -301,8 +300,6 @@ form .btn{justify-self:start}
 .chamada h2{font-size:clamp(32px,5vw,60px)}
 .chamada p{color:var(--mute);max-width:46ch;font-size:19px}
 .chamada-acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
-.rodape nav{display:flex;flex-wrap:wrap;gap:6px 18px}
-.rodape nav a{text-decoration:none}.rodape nav a:hover{color:var(--ink)}
 
 /* Passagem suave entre páginas (navegadores que suportam) */
 @view-transition{navigation:auto}
@@ -382,13 +379,6 @@ form .btn{justify-self:start}
 .marcas .hub svg{height:clamp(24px,2.8vw,32px);width:auto;display:block}
 @media (max-width:520px){.marcas .wrap{flex-direction:column;align-items:flex-start;gap:14px}.marcas h2{max-width:none}}
 
-.resumo-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
-.resumo-col article{padding:clamp(22px,3vw,36px);border-radius:20px;background:var(--superficie);border:1px solid var(--linha)}
-.resumo-col h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px}
-.resumo-col ul{list-style:none;margin:0;padding:0}
-.resumo-col li{padding:12px 0;border-top:1.5px solid var(--linha);font-weight:600;font-size:18px}
-.resumo-col .col-design h3{color:#8FA0FF}.resumo-col .col-it h3{color:#3CC8B4}
-@media (max-width:640px){.resumo-col{grid-template-columns:minmax(0,1fr)}}
 
 /* 4 destaques: grelha 2 × 2, todos do mesmo tamanho */
 .grelha[data-limite="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -509,8 +499,6 @@ html[data-tema=claro] .card:hover .thumb{box-shadow:0 20px 40px rgba(20,30,60,.1
 html[data-tema=claro] dialog::backdrop{background:rgba(19,23,34,.55)}
 html[data-tema=claro] .marcas a{color:var(--ink)}
 html[data-tema=claro] .marcas img{filter:brightness(0)}
-html[data-tema=claro] .resumo-col .col-design h3{color:#3F57D9}
-html[data-tema=claro] .resumo-col .col-it h3{color:#0E8C7A}
 html[data-tema=claro] .orbita li{background:var(--vidro-brilho),rgba(255,255,255,.86)}
 html[data-tema=claro] .pend-n::before{border-color:var(--ink)}
 html[data-tema=claro] .palco-foto::before{background:radial-gradient(closest-side,color-mix(in srgb,var(--acento) 28%,transparent),transparent)}
@@ -630,17 +618,88 @@ html.a-trocar-tema,html.a-trocar-tema *{transition:background-color .35s,color .
 .tema-n svg{width:15px;height:15px}
 html[data-tema=claro] .tema-n{transform:none;box-shadow:0 2px 8px rgba(19,23,34,.25)}
 
-/* IA e ferramentas de código (Sobre): grelha de células com linhas finas,
-   no mesmo estilo de painel do topo. Cada célula: logótipo (se houver), nome, tipo. */
-.ia-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  border-top:1px solid var(--linha);border-left:1px solid var(--linha)}
-.ia-lista li{position:relative;display:grid;align-content:end;gap:4px;min-height:150px;padding:24px;
-  border-right:1px solid var(--linha);border-bottom:1px solid var(--linha);transition:background .3s}
-.ia-lista li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--acento);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.65,0,.35,1)}
-.ia-lista li:hover{background:color-mix(in srgb,var(--acento) 6%,transparent)}
-.ia-lista li:hover::after{transform:scaleX(1)}
-.ia-logo{position:absolute;top:22px;left:24px;width:40px;height:40px;object-fit:contain}
+/* IA e ferramentas de código (Sobre): os cartões caem do alto e empilham-se
+   quando a secção aparece (js/animacoes.js). Sem JavaScript ou com
+   "reduzir movimento", ficam numa fila simples. */
+.ia-palco{position:relative;border:1px solid var(--linha);border-radius:24px;overflow:hidden;
+  background:radial-gradient(70% 90% at 50% 100%,color-mix(in srgb,var(--acento) 12%,transparent),transparent 70%),var(--suave)}
+.ia-lista{list-style:none;margin:0;padding:clamp(20px,3vw,32px);display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.ia-lista li{--s:148px;position:relative;display:grid;place-items:center;align-content:center;gap:10px;width:var(--s);height:var(--s);
+  border-radius:30%;background:var(--superficie);border:1px solid var(--linha);cursor:default;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 30px rgba(0,0,0,.35);user-select:none}
+.ia-logo{width:56px;height:56px;object-fit:contain;pointer-events:none}
 .ia-logo.mono{display:block;background:var(--ink);-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-.ia-lista b{font:700 clamp(20px,2vw,26px)/1.1 var(--display);letter-spacing:-.01em}
-.ia-lista span{font-size:14px;color:var(--mute)}
-@media (max-width:760px){.ia-lista{grid-template-columns:repeat(2,minmax(0,1fr))}.ia-lista li{min-height:120px;padding:18px}.ia-logo{top:16px;left:18px;width:32px;height:32px}}
+.ia-lista b{font:700 14px/1 var(--texto);letter-spacing:.01em}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ia-palco.fisica .ia-lista{height:var(--h,380px);padding:0}
+.ia-palco.fisica .ia-lista li{position:absolute;left:0;top:0;will-change:transform}
+html[data-tema=claro] .ia-lista li{box-shadow:inset 0 1px 0 #fff,0 12px 26px rgba(19,23,34,.12)}
+@media (max-width:760px){.ia-lista li{--s:96px;gap:7px}.ia-logo{width:40px;height:40px}.ia-lista b{font-size:12px}}
+
+/* =====================================================================
+   RODAPÉ: colunas (chamada, páginas, contacto, redes), linha de base e o
+   nome "Nélio" gigante e esbatido a fechar a página, cortado em baixo.
+   ===================================================================== */
+.rodape{position:relative;overflow:hidden;padding:clamp(48px,6vw,88px) max(5vw,16px) 0;border-top:1px solid var(--linha);font-size:15px;color:var(--mute)}
+.rodape-topo{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px clamp(20px,4vw,56px);max-width:1240px;margin:0 auto}
+.rodape-chamada p{margin:0 0 18px;max-width:18ch;font:700 clamp(24px,2.6vw,34px)/1.15 var(--display);color:var(--ink);letter-spacing:-.01em}
+.rodape h3{margin:0 0 14px;font:600 14px var(--texto);color:var(--ink)}
+.rodape nav,.rodape ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.rodape a{text-decoration:none;color:var(--mute);transition:color .2s;overflow-wrap:anywhere}
+.rodape a:hover{color:var(--ink)}
+.rodape-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;max-width:1240px;margin:clamp(40px,5vw,64px) auto 0;
+  padding-top:20px;border-top:1px solid var(--linha);font-size:14px}
+.rodape-nome{margin:0 0 -.2em;text-align:center;font:800 clamp(130px,30vw,460px)/.82 var(--display);letter-spacing:-.05em;
+  color:transparent;background:linear-gradient(to bottom,color-mix(in srgb,var(--ink) 16%,transparent),transparent 82%);
+  -webkit-background-clip:text;background-clip:text;user-select:none;pointer-events:none}
+@media (max-width:760px){
+  .rodape-topo{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rodape-chamada{grid-column:1 / -1}
+  .rodape-topo > div:last-child{grid-column:auto}
+}
+
+/* =====================================================================
+   ARQUIVO VISUAL (Trabalhos): secção alta com um palco que fica preso ao
+   ecrã; a palavra gigante ao centro e as artes à volta (js/arquivo.js).
+   ===================================================================== */
+.arquivo{position:relative;height:240vh;border-top:1px solid var(--linha)}
+.arquivo-palco{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);overflow:hidden;display:grid;place-content:center;justify-items:center;text-align:center}
+.arquivo-palavra{margin:0;font:800 clamp(72px,17vw,280px)/.86 var(--display);letter-spacing:-.05em;
+  color:color-mix(in srgb,var(--ink) calc(8% + var(--p,0) * 10%),transparent);transition:color .2s}
+.arquivo-palavra span{display:block;font-size:.42em;letter-spacing:-.03em}
+.arquivo-nota{position:relative;z-index:2;margin:18px 0 0;color:var(--mute);font-size:16px}
+.arquivo-arte{position:absolute;left:50%;top:50%;width:clamp(130px,15vw,230px);height:auto;border-radius:12px;opacity:0;
+  box-shadow:0 22px 50px rgba(0,0,0,.45);will-change:transform,opacity;pointer-events:none}
+.arquivo.parado{height:auto}
+.arquivo.parado .arquivo-palco{position:relative}
+html[data-tema=claro] .arquivo-arte{box-shadow:0 18px 40px rgba(19,23,34,.18)}
+@media (max-width:760px){.arquivo{height:200vh}.arquivo-palco{top:0;height:calc(100svh - 92px - env(safe-area-inset-bottom))}.arquivo-arte{width:31vw;border-radius:9px}.arquivo-nota{font-size:14px;max-width:24ch}}
+
+/* =====================================================================
+   O QUE FAÇO (Início): cartões coloridos em leque, um por serviço.
+   Quando a secção aparece, saem do monte ao centro e abrem em leque;
+   ao passar o rato, o cartão sobe e endireita-se. No telemóvel ficam
+   numa fila que se arrasta para o lado.
+   ===================================================================== */
+.leque{list-style:none;margin:8px 0 0;padding:40px 0 20px;display:flex;justify-content:center}
+.leque li{--x:0px;--s:1;position:relative;flex:none;width:clamp(150px,15vw,200px);margin-left:-28px;z-index:var(--i);
+  transform:translateX(var(--x)) translateY(var(--y)) rotate(var(--r)) scale(var(--s));
+  transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 60ms)}
+.leque li:first-child{margin-left:0}
+.leque a{display:block;text-decoration:none;color:#fff;border-radius:22px;outline-offset:6px}
+.srv-arte{position:relative;display:grid;place-items:center;aspect-ratio:4/5;border-radius:22px;overflow:hidden;
+  background:radial-gradient(120% 80% at 30% 10%,rgba(255,255,255,.28),transparent 60%),linear-gradient(150deg,var(--c1),var(--c2));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 22px 40px rgba(0,0,0,.4)}
+.srv-arte svg{width:62%;height:auto;margin-top:-14%}
+.srv-arte em{position:absolute;left:14px;top:12px;font:600 12px var(--texto);font-style:normal;color:#fff;opacity:.85}
+.leque b{position:absolute;left:14px;right:14px;bottom:14px;font:700 clamp(14px,1.2vw,17px)/1.2 var(--display);letter-spacing:-.01em;text-shadow:0 1px 8px rgba(0,0,0,.18)}
+.leque.fechado li{--x:calc((var(--meio) - var(--i)) * (clamp(150px,15vw,200px) - 28px));--r:0deg;--y:0px;transition-delay:0s}
+.leque li:hover,.leque li:focus-within{--y:-30px;--r:0deg;--s:1.05;z-index:20;transition-delay:0s}
+html[data-tema=claro] .srv-arte{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 34px rgba(19,23,34,.18)}
+@media (max-width:760px){
+  .leque{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:26px max(5vw,16px) 18px;margin:0 calc(-1 * max(5vw,16px));scrollbar-width:none}
+  .leque::-webkit-scrollbar{display:none}
+  .leque li{width:58vw;max-width:240px;margin:0;scroll-snap-align:center;transform:rotate(calc(var(--r) * .3));transition:none}
+  .leque li:hover,.leque li:focus-within{transform:rotate(0)}
+}
+@media (prefers-reduced-motion:reduce){.leque li{transition:none}}
