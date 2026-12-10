@@ -205,6 +205,8 @@
   encher("#formacao", (C.formacao || []).map((f) =>
     `<li><b>${esc(f.curso)}</b>${f.detalhe ? `<span>${esc(f.detalhe)}</span>` : ""}</li>`).join(""));
   encher("#ferramentas", C.ferramentas.map((f) => `<li>${esc(f)}</li>`).join(""));
+  encher("#ia-ferramentas", (C.ia || []).map((f) =>
+    `<li>${f.logo ? `<img class="ia-logo" src="${esc(f.logo)}" alt="" width="40" height="40" loading="lazy">` : ""}<b>${esc(f.nome)}</b><span>${esc(f.tipo)}</span></li>`).join(""));
 
   /* ---------- contactos e WhatsApp ---------- */
   const k = C.contacto;

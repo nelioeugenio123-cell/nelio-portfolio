@@ -102,5 +102,16 @@ window.CONTEUDO = {
     { curso: "Design UX", detalhe: "" }
   ],
 
+  // IA e ferramentas de código (página Sobre).
+  // "logo": caminho do ficheiro do logótipo oficial, ex. "img/ferramentas/claude.svg".
+  // Vazio = o cartão mostra só o nome.
+  ia: [
+    { nome: "Claude", tipo: "Assistente de IA", logo: "" },
+    { nome: "ChatGPT", tipo: "Assistente de IA", logo: "" },
+    { nome: "Grok", tipo: "Assistente de IA", logo: "" },
+    { nome: "VS Code", tipo: "Editor de código", logo: "" },
+    { nome: "GitHub", tipo: "Código e versões", logo: "" },
+    { nome: "DeepSeek", tipo: "Assistente de IA", logo: "" }
+  ],
   ferramentas: ["Figma", "Design UI", "Pesquisa UX", "Photoshop", "Wireframes", "Illustrator", "Protótipos", "Canva", "HTML e CSS", "Windows", "Redes e Wi-Fi"]
 };
