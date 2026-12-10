@@ -39,7 +39,9 @@
     fetch("/api/avaliacoes", { headers: { Accept: "application/json" } })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((d) => { todas = d.lista || []; desenhar(); })
-      .catch(() => { lista.innerHTML = `<li class="aval-vazio">As avaliações aparecem aqui no site publicado.</li>`; });
+      .catch((st) => {
+        lista.innerHTML = `<li class="aval-vazio">${st === 503 ? "As avaliações abrem em breve." : "As avaliações aparecem aqui no site publicado."}</li>`;
+      });
 
     /* ---------- janela para avaliar ---------- */
     const dlg = $("#aval-dlg"), form = $("#aval-form"), erro = $("#aval-erro"), enviar = $("#aval-enviar");
