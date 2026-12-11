@@ -328,6 +328,42 @@
     }, { passive: true });
   }
 
+  /* ---------- cursor próprio (igual ao site da HUBSOCIAL) ----------
+     Um ponto que segue o rato à risca e um anel que vai atrás dele, com
+     atraso suave. Ao passar por um link ou botão, o anel cresce e ganha
+     cor. Só em computadores com rato; nos campos de escrever volta o normal. */
+  if (matchMedia("(pointer: fine)").matches) {
+    const ponto = document.createElement("div"), anel = document.createElement("div");
+    ponto.className = "cur-ponto"; anel.className = "cur-anel";
+    ponto.setAttribute("aria-hidden", "true"); anel.setAttribute("aria-hidden", "true");
+    document.body.append(anel, ponto);
+    document.documentElement.classList.add("cursor-proprio");
+    const lento = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 0.18;
+    let mx = -100, my = -100, rx = mx, ry = my, pedido = 0;
+    const mexer = () => {
+      rx += (mx - rx) * lento; ry += (my - ry) * lento;
+      anel.style.transform = `translate(${rx}px,${ry}px)`;
+      pedido = Math.abs(mx - rx) + Math.abs(my - ry) > 0.2 ? requestAnimationFrame(mexer) : 0;
+    };
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      mx = e.clientX; my = e.clientY;
+      ponto.style.transform = `translate(${mx}px,${my}px)`;
+      // com uma janela aberta (dialog), o cursor normal volta: o próprio ficaria por trás dela
+      document.documentElement.classList.toggle("cursor-ver", !document.querySelector("dialog[open]"));
+      if (!pedido) pedido = requestAnimationFrame(mexer);
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => document.documentElement.classList.remove("cursor-ver"));
+    const ativo = "a,button,label,summary,select,[role=button],[role=switch],.card,.leque li,.ia-lista li";
+    document.addEventListener("pointerover", (e) => {
+      const t = e.target;
+      document.documentElement.classList.toggle("cursor-escrever", !!t.closest?.("input:not([type=radio]):not([type=checkbox]),textarea"));
+      anel.classList.toggle("sobre", !!t.closest?.(ativo));
+    });
+    addEventListener("pointerdown", () => anel.classList.add("carrega"));
+    addEventListener("pointerup", () => anel.classList.remove("carrega"));
+  }
+
   /* ---------- hora de Maputo no topo (muda a cada minuto) ---------- */
   const horas = document.querySelectorAll(".estado .hora");
   if (horas.length) {

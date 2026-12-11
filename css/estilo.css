@@ -751,3 +751,18 @@ html[data-tema=claro] .srv-arte{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0
 .aval-erro:empty{display:none}
 @media (max-width:760px){.avaliacoes .cabeca{align-items:start}.aval-form{padding:22px}}
 #aval-mais[hidden]{display:none}
+
+/* =====================================================================
+   CURSOR PRÓPRIO (como no site da HUBSOCIAL): ponto + anel com atraso.
+   Só com rato (js/app.js põe a classe "cursor-proprio" no <html>).
+   ===================================================================== */
+.cur-ponto,.cur-anel{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .25s}
+.cur-ponto{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--acento)}
+.cur-anel{width:32px;height:32px;margin:-16px 0 0 -16px;border:1.5px solid color-mix(in srgb,var(--acento) 65%,transparent);
+  transition:opacity .25s,width .25s ease,height .25s ease,margin .25s ease,background .25s,border-color .25s}
+.cur-anel.sobre{width:52px;height:52px;margin:-26px 0 0 -26px;background:color-mix(in srgb,var(--acento) 12%,transparent);border-color:var(--acento)}
+.cur-anel.carrega{width:24px;height:24px;margin:-12px 0 0 -12px}
+html.cursor-proprio.cursor-ver .cur-ponto,html.cursor-proprio.cursor-ver .cur-anel{opacity:1}
+html.cursor-proprio.cursor-ver,html.cursor-proprio.cursor-ver *{cursor:none!important}
+html.cursor-proprio.cursor-escrever .cur-ponto,html.cursor-proprio.cursor-escrever .cur-anel{opacity:0}
+html.cursor-proprio input:not([type=radio]):not([type=checkbox]),html.cursor-proprio textarea{cursor:text!important}
