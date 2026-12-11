@@ -766,3 +766,36 @@ html.cursor-proprio.cursor-ver .cur-ponto,html.cursor-proprio.cursor-ver .cur-an
 html.cursor-proprio.cursor-ver,html.cursor-proprio.cursor-ver *{cursor:none!important}
 html.cursor-proprio.cursor-escrever .cur-ponto,html.cursor-proprio.cursor-escrever .cur-anel{opacity:0}
 html.cursor-proprio input:not([type=radio]):not([type=checkbox]),html.cursor-proprio textarea{cursor:text!important}
+
+/* =====================================================================
+   MODO NOITE EM VIDRO (só no tema escuro)
+   Atrás de tudo, luzes suaves de cor, fixas e sem animação; por cima,
+   as superfícies são vidro translúcido com brilho no topo e borda clara.
+   O desfoque só no computador; no telemóvel o vidro é só translúcido,
+   para o site continuar leve.
+   ===================================================================== */
+html:not([data-tema=claro]) body::before{content:"";position:fixed;inset:-10vh -10vw;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(42vmax 42vmax at 10% 6%,color-mix(in srgb,var(--acento) 30%,transparent),transparent 68%),
+    radial-gradient(36vmax 36vmax at 90% 28%,rgba(163,92,255,.22),transparent 68%),
+    radial-gradient(44vmax 44vmax at 26% 80%,rgba(46,196,182,.16),transparent 68%),
+    radial-gradient(36vmax 36vmax at 94% 96%,color-mix(in srgb,var(--acento) 18%,transparent),transparent 68%)}
+html:not([data-tema=claro]) :is(.marcas,.servicos){background:transparent}
+html:not([data-tema=claro]) :is(.coluna,.aval,.aval-vazio,.ia-lista li,.formacao li,form:not(.aval-form),.ia-palco){
+  background:var(--vidro-brilho),rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 40px rgba(0,0,0,.28)}
+html:not([data-tema=claro]) .formacao li{border-left:3px solid var(--acento)}
+html:not([data-tema=claro])[data-modo=design] .col-design,html:not([data-tema=claro])[data-modo=it] .col-it{
+  background:var(--vidro-brilho),color-mix(in srgb,var(--acento) 10%,transparent);
+  box-shadow:inset 0 0 0 1.5px var(--acento),0 18px 40px rgba(0,0,0,.28)}
+html:not([data-tema=claro]) :is(input,textarea,select){background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
+html:not([data-tema=claro]) :is(dialog,#aval-dlg){background:var(--vidro-brilho),rgba(17,21,29,.9);border-color:rgba(255,255,255,.14)}
+html:not([data-tema=claro]) .topo{background:rgba(13,16,22,.62)}
+@media (hover:hover) and (min-width:761px){
+  html:not([data-tema=claro]) :is(.coluna,.aval,.ia-lista li,.formacao li,form:not(.aval-form),.ia-palco){
+    -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+  html:not([data-tema=claro]) :is(dialog,#aval-dlg){background:var(--vidro-brilho),rgba(17,21,29,.72);
+    -webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%)}
+  html:not([data-tema=claro]) .topo{-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+}
+@media (hover:none),(max-width:760px){html:not([data-tema=claro]) .topo{background:rgba(13,16,22,.9)}}
