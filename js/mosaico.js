@@ -131,7 +131,10 @@
       }
       const nome = sorteiaMotivo();
       const destaque = viva ? (fundo === a ? "#E9E1D3" : a) : (frente === a ? "#F2B33D" : a);
-      return `<svg viewBox="0 0 100 100" aria-hidden="true" style="background:${fundo}">${M[nome](frente, fundo, destaque)}</svg>`;
+      // Cada azulejo vira uma imagem (SVG dentro de um <img>): o navegador desenha-a uma vez e
+      // guarda-a pronta, em vez de redesenhar dezenas de formas sempre que algo mexe (pesava no telemóvel).
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${fundo}"/>${M[nome](frente, fundo, destaque)}</svg>`;
+      return `<img src="data:image/svg+xml,${encodeURIComponent(svg)}" alt="" decoding="async" draggable="false">`;
     };
 
     // ---------- montar a grelha ----------
@@ -168,8 +171,17 @@
     ro.observe(grelha);
 
     // ---------- filas em camadas: deslizam em sentidos opostos com o scroll ----------
+    // Onde o navegador sabe animar com o scroll sozinho (CSS animation-timeline), é ele que move as
+    // filas, sem JavaScript e sem atrasos. Senão: no computador move o JavaScript; no telemóvel as
+    // filas ficam paradas (o JavaScript chegava atrasado ao scroll e dava solavancos).
+    const cssDesliza = CSS.supports?.("animation-timeline: view()");
+    const jsDesliza = !menosMovimento && !cssDesliza && !matchMedia("(hover: none)").matches;
     const deslizar = () => {
-      if (menosMovimento || !filas.length) return;
+      if (cssDesliza && filas.length) {
+        filas.forEach((f, k) => f.style.setProperty("--d", (passoT * 1.8 * (1 - (k % 3) * 0.18)).toFixed(1) + "px"));
+        return;
+      }
+      if (!jsDesliza || !filas.length) return;
       const r = grelha.getBoundingClientRect();
       const p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
       const d = (p - 0.5) * 2 * passoT * 1.8;
@@ -179,7 +191,7 @@
       });
     };
     let pedido = 0;
-    addEventListener("scroll", () => { if (!pedido) pedido = requestAnimationFrame(() => { pedido = 0; deslizar(); }); }, { passive: true });
+    if (jsDesliza) addEventListener("scroll", () => { if (!pedido) pedido = requestAnimationFrame(() => { pedido = 0; deslizar(); }); }, { passive: true });
 
     // ---------- trocar azulejos ----------
     const trocar = (el, atraso = 0) => {
