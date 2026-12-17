@@ -100,7 +100,7 @@
 
   const movel = matchMedia("(max-width: 700px), (pointer: coarse)").matches;
   const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
-  let W = 0, H = 0, flocos = [], monte = [], COL = 8, rato = null, vento = 0, t0 = 0, raf = 0, visivel = true;
+  let W = 0, H = 0, flocos = [], monte = [], manto = [], COL = 8, rato = null, vento = 0, t0 = 0, raf = 0, visivel = true;
 
   // desenhos prontos (sprites): ponto suave e cristal de 6 braços
   function sprite(tam, fn) {
@@ -154,7 +154,12 @@
     while (flocos.length < alvo) flocos.push(novo(false));
     flocos.length = alvo;
     const n = Math.ceil(W / COL) + 1;
-    if (monte.length !== n) monte = Array.from({ length: n }, (_, i) => monte[i] || 0);
+    if (monte.length !== n) {
+      monte = Array.from({ length: n }, (_, i) => monte[i] || 0);
+      // um manto fino de neve já assente, com ondas suaves
+      const s1 = Math.random() * 6, s2 = Math.random() * 6;
+      manto = Array.from({ length: n }, (_, i) => (movel ? 3 : 4) + 1.6 * Math.sin(i * .09 + s1) + 1.1 * Math.sin(i * .23 + s2));
+    }
   }
 
   function cor() {
@@ -187,8 +192,13 @@
 
       // chegou ao fundo: assenta (só os de perto) e volta a cair lá de cima
       const col = Math.max(0, Math.min(monte.length - 1, Math.round(px / COL)));
-      if (f.y > H - monte[col] - 1) {
-        if (f.z > .45 && monte[col] < (movel ? 10 : 16)) monte[col] += f.cristal ? 1.4 : .5 + f.r * .12;
+      if (f.y > H - manto[col] - monte[col] - 1) {
+        if (f.z > .35 && monte[col] < (movel ? 6 : 10)) {
+          const q = f.cristal ? 1.6 : .9 + f.r * .2;
+          monte[col] += q * .5;
+          if (col > 0) monte[col - 1] += q * .25;
+          if (col < monte.length - 1) monte[col + 1] += q * .25;
+        }
         Object.assign(f, novo(true));
         continue;
       }
@@ -215,11 +225,11 @@
     }
 
     // neve assentada no fundo do topo: suaviza e derrete devagar
-    for (let p = 0; p < 2; p++) for (let i = 1; i < monte.length - 1; i++) monte[i] = (monte[i - 1] + monte[i] * 2 + monte[i + 1]) / 4;
-    for (let i = 0; i < monte.length; i++) monte[i] = Math.max(0, monte[i] - dt * .15);
+    for (let i = 1; i < monte.length - 1; i++) monte[i] = (monte[i - 1] + monte[i] * 6 + monte[i + 1]) / 8;
+    for (let i = 0; i < monte.length; i++) monte[i] = Math.max(0, monte[i] - dt * .012);
     ctx.globalAlpha = claro ? 1 : .9;
     ctx.beginPath(); ctx.moveTo(0, H);
-    for (let i = 0; i < monte.length; i++) ctx.lineTo(i * COL, H - monte[i]);
+    for (let i = 0; i < monte.length; i++) ctx.lineTo(i * COL, H - manto[i] - monte[i]);
     ctx.lineTo(W, H); ctx.closePath();
     const gr = ctx.createLinearGradient(0, H - 18, 0, H);
     gr.addColorStop(0, claro ? "rgba(255,255,255,.95)" : "rgba(240,244,255,.85)");
