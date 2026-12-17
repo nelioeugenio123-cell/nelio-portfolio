@@ -23,7 +23,7 @@ js/avaliacoes.js   secção "O que dizem" no Início e a janela para avaliar
 admin.html         página privada para apagar avaliações (precisa da ADMIN_CHAVE)
 js/arquivo.js      arquivo visual da página Trabalhos (artes a espalhar ao descer)
 js/animacoes.js    habilidades em pingue-pongue, ferramentas a cair, cartões em leque, órbita, conversa de WhatsApp, botões magnéticos, números
-js/mosaico.js      mosaico de Moçambique
+js/mosaico.js      mosaico de Moçambique (carrossel contínuo)
 js/construir.js    secções do Início que se constroem "do rascunho ao site"
 js/pendulo.js      pêndulo com o N no fim do Início
 js/3d.js           decide se o aparelho aguenta 3D e carrega globo.js / particulas.js

@@ -3,8 +3,8 @@
 //  Azulejos gerados em SVG que misturam padrões moçambicanos
 //  (capulana, cestaria, timbila, ondas do Índico, esteira) com motivos
 //  de design (curvas de Bézier, proporção áurea, píxeis) e de TI
-//  (circuitos, código, Wi-Fi). Os azulejos vão trocando sozinhos e
-//  seguem o modo Design ou IT.
+//  (circuitos, código, Wi-Fi). Os azulejos passam em carrossel contínuo,
+//  vão trocando sozinhos e seguem o modo Design ou IT.
 // =====================================================================
 {
   const grelha = document.getElementById("mosaico");
@@ -137,11 +137,12 @@
       return `<img src="data:image/svg+xml,${encodeURIComponent(svg)}" alt="" decoding="async" draggable="false">`;
     };
 
-    // ---------- montar a grelha ----------
-    // Cada fila tem 2 azulejos a mais de cada lado, para poder deslizar
-    // com o scroll sem mostrar buracos nas pontas.
+    // ---------- montar a grelha: carrossel contínuo ----------
+    // Cada fila leva um conjunto de azulejos repetido duas vezes e desliza sem parar
+    // (filas alternadas em sentidos opostos, cada uma ao seu ritmo). Quando o primeiro
+    // conjunto sai, o segundo está exatamente no mesmo sítio, por isso o ciclo não tem costura.
+    // Quem move é o CSS (transform), que corre liso também no telemóvel.
     let cols = 1;
-    const contarColunas = () => cols;
     const linhas = () => (innerWidth < 600 ? 4 : 3);
     const medida = () => {
       const w = grelha.clientWidth, alvo = innerWidth < 600 ? 64 : 84;
@@ -150,18 +151,16 @@
       grelha.style.setProperty("--t", t + "px");
       return t;
     };
-    let filas = [], passoT = 0;
+    const VEL = [22, 15, 28, 18]; // píxeis por segundo, um ritmo por fila
     const montar = () => {
-      passoT = medida() + 3;
+      const t = medida(), k = cols + 2, passo = k * (t + 3);
       let html = "";
       for (let l = 0; l < linhas(); l++) {
-        html += `<div class="fila">`;
-        for (let i = 0; i < cols + 4; i++) html += `<div class="azulejo">${azulejo()}</div>`;
-        html += `</div>`;
+        const conjunto = Array.from({ length: k }, (_, i) => `<div class="azulejo" data-i="${i}">${azulejo()}</div>`).join("");
+        const dur = passo / VEL[l % VEL.length];
+        html += `<div class="fila" style="--passo:${passo.toFixed(1)}px;--dur:${dur.toFixed(1)}s;animation-delay:-${(Math.random() * dur).toFixed(1)}s">${conjunto}${conjunto}</div>`;
       }
       grelha.innerHTML = html;
-      filas = [...grelha.querySelectorAll(".fila")];
-      deslizar();
     };
     let ultimas = "";
     const ro = new ResizeObserver(() => {
@@ -170,43 +169,35 @@
     });
     ro.observe(grelha);
 
-    // ---------- filas em camadas: deslizam em sentidos opostos com o scroll ----------
-    // Onde o navegador sabe animar com o scroll sozinho (CSS animation-timeline), é ele que move as
-    // filas, sem JavaScript e sem atrasos. Senão: no computador move o JavaScript; no telemóvel as
-    // filas ficam paradas (o JavaScript chegava atrasado ao scroll e dava solavancos).
-    const cssDesliza = CSS.supports?.("animation-timeline: view()");
-    const jsDesliza = !menosMovimento && !cssDesliza && !matchMedia("(hover: none)").matches;
-    const deslizar = () => {
-      if (cssDesliza && filas.length) {
-        filas.forEach((f, k) => f.style.setProperty("--d", (passoT * 1.8 * (1 - (k % 3) * 0.18)).toFixed(1) + "px"));
-        return;
-      }
-      if (!jsDesliza || !filas.length) return;
-      const r = grelha.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
-      const d = (p - 0.5) * 2 * passoT * 1.8;
-      filas.forEach((f, k) => {
-        const sentido = k % 2 ? -1 : 1, vel = 1 - (k % 3) * 0.18;
-        f.style.transform = `translate3d(${(d * sentido * vel).toFixed(1)}px,0,0)`;
-      });
-    };
-    let pedido = 0;
-    if (jsDesliza) addEventListener("scroll", () => { if (!pedido) pedido = requestAnimationFrame(() => { pedido = 0; deslizar(); }); }, { passive: true });
+    // Fora do ecrã o carrossel para, para não gastar bateria
+    let visivel = false;
+    new IntersectionObserver((en) => {
+      visivel = en[0].isIntersecting;
+      grelha.classList.toggle("parado", !visivel);
+    }).observe(grelha);
 
     // ---------- trocar azulejos ----------
+    // O azulejo e o seu gémeo na segunda metade da fila trocam juntos, para o ciclo continuar sem saltos.
     const trocar = (el, atraso = 0) => {
+      const gemeos = el.parentElement.querySelectorAll(`.azulejo[data-i="${el.dataset.i}"]`);
       setTimeout(() => {
-        el.classList.add("vira");
-        setTimeout(() => { el.innerHTML = azulejo(); el.classList.remove("vira"); }, 260);
+        const novo = azulejo();
+        gemeos.forEach((g) => g.classList.add("vira"));
+        setTimeout(() => gemeos.forEach((g) => { g.innerHTML = novo; g.classList.remove("vira"); }), 260);
       }, atraso);
     };
 
     // Ao mudar de modo, uma onda percorre o mosaico da esquerda para a direita
     new MutationObserver(() => {
-      const cols = contarColunas() + 4;
-      grelha.querySelectorAll(".azulejo").forEach((el, i) => {
-        if (menosMovimento) { el.innerHTML = azulejo(); return; }
-        trocar(el, (i % cols) * 35 + Math.floor(i / cols) * 60);
+      grelha.querySelectorAll(".fila").forEach((fila, l) => {
+        const k = fila.children.length / 2;
+        for (let i = 0; i < k; i++) {
+          const el = fila.children[i];
+          if (menosMovimento) {
+            const novo = azulejo();
+            fila.querySelectorAll(`.azulejo[data-i="${i}"]`).forEach((g) => { g.innerHTML = novo; });
+          } else trocar(el, i * 35 + l * 60);
+        }
       });
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-modo"] });
 
@@ -218,12 +209,12 @@
 
     // Troca lenta e automática enquanto o mosaico está à vista
     if (!menosMovimento) {
-      let visivel = false;
-      new IntersectionObserver((en) => { visivel = en[0].isIntersecting; }).observe(grelha);
       setInterval(() => {
         if (!visivel || document.hidden) return;
-        const todos = grelha.querySelectorAll(".azulejo");
-        if (todos.length) trocar(todos[r(todos.length)]);
+        const filas = grelha.querySelectorAll(".fila");
+        if (!filas.length) return;
+        const fila = filas[r(filas.length)];
+        trocar(fila.children[r(fila.children.length / 2)]);
       }, matchMedia("(hover: none)").matches ? 2600 : 1300); // no telemóvel, metade das trocas
     }
   }

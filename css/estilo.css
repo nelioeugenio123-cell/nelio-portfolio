@@ -226,19 +226,14 @@ form .btn{justify-self:start}
 @keyframes brilho{0%{left:-60%;opacity:1}100%{left:120%;opacity:1}}
 .btn.iman{transition:background .35s,border-color .35s,box-shadow .35s,transform .25s cubic-bezier(.2,.8,.2,1)}
 
-/* Mosaico em camadas: filas que deslizam em sentidos opostos */
+/* Mosaico em carrossel contínuo: cada fila leva o mesmo conjunto duas vezes e desliza um conjunto inteiro, em ciclo sem costura */
 .mosaico-grelha{display:grid;gap:3px;padding:3px 0;grid-template-columns:none;overflow:hidden}
-.fila{display:flex;gap:3px;margin-left:calc(-2 * (var(--t) + 3px));will-change:transform}
-/* as filas deslizam com o scroll pela mão do próprio navegador (sem JavaScript), onde é suportado */
-@supports (animation-timeline: view()){
-  @media (prefers-reduced-motion:no-preference){
-    .mosaico-grelha{view-timeline-name:--mosaico}
-    .fila{animation:filaDir linear both;animation-timeline:--mosaico;animation-range:cover 0% cover 100%}
-    .fila:nth-child(even){animation-name:filaEsq}
-  }
-}
-@keyframes filaDir{from{transform:translate3d(calc(var(--d,0px) * -1),0,0)}to{transform:translate3d(var(--d,0px),0,0)}}
-@keyframes filaEsq{from{transform:translate3d(var(--d,0px),0,0)}to{transform:translate3d(calc(var(--d,0px) * -1),0,0)}}
+.fila{display:flex;gap:3px;width:max-content;will-change:transform;animation:rolar var(--dur,40s) linear infinite}
+.fila:nth-child(even){animation-direction:reverse}
+.mosaico-grelha.parado .fila{animation-play-state:paused}
+/* com o rato em cima, a fila para, para se poder brincar com os azulejos */
+@media (hover:hover){.fila:hover{animation-play-state:paused}}
+@keyframes rolar{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(var(--passo,0px) * -1),0,0)}}
 .fila .azulejo{flex:none;width:var(--t)}
 
 /* Ferramentas em órbita à volta da foto */
