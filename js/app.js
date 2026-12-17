@@ -218,6 +218,9 @@
   encher("#formacao", (C.formacao || []).map((f) =>
     `<li><b>${esc(f.curso)}</b>${f.detalhe ? `<span>${esc(f.detalhe)}</span>` : ""}</li>`).join(""));
   encher("#ferramentas", C.ferramentas.map((f) => `<li>${esc(f)}</li>`).join(""));
+  const cartaoProg = (f) =>
+    `<li title="${esc(f.nome)}: ${esc(f.tipo)}">${f.logo ? `<img class="ia-logo" src="${esc(f.logo)}" alt="" width="56" height="56" loading="lazy">` : `<i class="ia-logo sem-logo" aria-hidden="true">${esc(f.nome.slice(0, 2))}</i>`}<b>${esc(f.nome)}</b><span class="so-leitor">${esc(f.tipo)}</span></li>`;
+  encher("#programas", (C.programas || []).map(cartaoProg).join(""));
   encher("#ia-ferramentas", (C.ia || []).map((f) =>
     `<li title="${esc(f.nome)}: ${esc(f.tipo)}">${!f.logo ? "" : f.mono
       ? `<i class="ia-logo mono" style="-webkit-mask-image:url('${esc(f.logo)}');mask-image:url('${esc(f.logo)}')" aria-hidden="true"></i>`

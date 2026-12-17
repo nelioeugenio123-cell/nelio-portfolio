@@ -111,6 +111,13 @@ window.CONTEUDO = {
     { curso: "Design UX", detalhe: "" }
   ],
 
+  // Programas de design (página Sobre). "logo" vazio = só o nome.
+  programas: [
+    { nome: "Photoshop", tipo: "Edição de imagem e artes", logo: "img/ferramentas/photoshop.svg" },
+    { nome: "Illustrator", tipo: "Logótipos e ilustração vetorial", logo: "img/ferramentas/illustrator.svg" },
+    { nome: "InDesign", tipo: "Paginação de catálogos e impressos", logo: "" }
+  ],
+
   // IA e ferramentas de código (página Sobre).
   // "logo": ficheiro do logótipo. "mono: true" = logótipo de uma só cor, que
   // fica branco no tema escuro e escuro no tema claro (pintado pelo CSS).
@@ -122,5 +129,5 @@ window.CONTEUDO = {
     { nome: "GitHub", tipo: "Código e versões", logo: "img/ferramentas/github.png", mono: true },
     { nome: "Vercel", tipo: "Publicação de sites", logo: "img/ferramentas/vercel.png", mono: true }
   ],
-  ferramentas: ["Figma", "Design UI", "Pesquisa UX", "Photoshop", "Wireframes", "Illustrator", "Protótipos", "Canva", "HTML e CSS", "Windows", "Redes e Wi-Fi"]
+  ferramentas: ["Figma", "Design UI", "Pesquisa UX", "Photoshop", "Wireframes", "Illustrator", "InDesign", "Protótipos", "Canva", "HTML e CSS", "Windows", "Redes e Wi-Fi"]
 };

@@ -642,6 +642,7 @@ html[data-tema=claro] .tema-n{transform:none;box-shadow:0 2px 8px rgba(19,23,34,
 .ia-logo{width:56px;height:56px;object-fit:contain;pointer-events:none}
 .ia-logo.mono{display:block;background:var(--ink);-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .ia-lista b{font:700 14px/1 var(--texto);letter-spacing:.01em}
+.ia-logo.sem-logo{display:grid;place-items:center;border-radius:14px;border:1px solid var(--linha);background:var(--suave);color:var(--ink);font:700 22px/1 var(--texto);font-style:normal}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ia-palco.fisica .ia-lista{height:var(--h,380px);padding:0}
 .ia-palco.fisica .ia-lista li{position:absolute;left:0;top:0;will-change:transform}
