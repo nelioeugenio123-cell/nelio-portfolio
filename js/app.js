@@ -196,7 +196,7 @@
     // História do projeto: o desafio, o que fiz e o resultado (se houver); senão, o resumo
     const bloco = (t, x) => (x ? `<h4>${t}</h4><p>${esc(x)}</p>` : "");
     $("#det-d").innerHTML = p.desafio
-      ? bloco("O desafio", p.desafio) + bloco("O que fiz", p.solucao) + bloco("O resultado", p.resultado)
+      ? bloco("O desafio", p.desafio) + bloco("O que fiz", p.solucao) + bloco("Porque fiz assim", p.porque) + bloco("O resultado", p.resultado)
       : `<p>${esc(p.resumo || "")}</p>`;
     $("#det-links").innerHTML = (p.links || [])
       .map((l) => `<a class="btn cheio" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("");
