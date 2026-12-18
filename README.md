@@ -26,6 +26,7 @@ js/animacoes.js    habilidades em pingue-pongue, ferramentas a cair, cartões em
 js/mosaico.js      mosaico de Moçambique (carrossel contínuo)
 js/construir.js    secções do Início que se constroem "do rascunho ao site"
 js/pendulo.js      pêndulo com o N no fim do Início
+js/natal.js        toque de Natal (1 dez a 6 jan): neve no Início, azulejos de Natal, ícone e título do separador, linha do ano novo, rajada de neve no N
 js/3d.js           decide se o aparelho aguenta 3D e carrega globo.js / particulas.js
 js/globo.js        globo de partículas (Sobre)
 js/particulas.js   partículas que mudam de forma (Serviços); formas em js/formas.js

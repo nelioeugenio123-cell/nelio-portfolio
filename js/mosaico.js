@@ -118,7 +118,14 @@
       return escolhe(GRUPOS[grupo]);
     };
 
-    const azulejo = () => {
+    // Motivos de época (ex.: Natal) podem ser acrescentados por outro ficheiro:
+    // window.MOSAICO_EXTRA = { prob: 0.15, motivos: { nome: (frente, fundo, destaque) => "<svg…>" } }
+    const extra = () => {
+      const ex = window.MOSAICO_EXTRA;
+      return ex && ex.motivos && Object.keys(ex.motivos).length ? ex : null;
+    };
+
+    const azulejo = (forcarExtra = false) => {
       const viva = Math.random() < 0.3;
       const a = acento();
       let fundo, frente;
@@ -129,11 +136,12 @@
         fundo = escolhe(FUNDOS);
         frente = escolhe([...VIVAS, a, a]);
       }
-      const nome = sorteiaMotivo();
+      const ex = extra();
+      const desenho = ex && (forcarExtra || Math.random() < ex.prob) ? escolhe(Object.values(ex.motivos)) : M[sorteiaMotivo()];
       const destaque = viva ? (fundo === a ? "#E9E1D3" : a) : (frente === a ? "#F2B33D" : a);
       // Cada azulejo vira uma imagem (SVG dentro de um <img>): o navegador desenha-a uma vez e
       // guarda-a pronta, em vez de redesenhar dezenas de formas sempre que algo mexe (pesava no telemóvel).
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${fundo}"/>${M[nome](frente, fundo, destaque)}</svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${fundo}"/>${desenho(frente, fundo, destaque)}</svg>`;
       return `<img src="data:image/svg+xml,${encodeURIComponent(svg)}" alt="" decoding="async" draggable="false">`;
     };
 
@@ -175,6 +183,19 @@
       visivel = en[0].isIntersecting;
       grelha.classList.toggle("parado", !visivel);
     }).observe(grelha);
+
+    // Troca já uma parte dos azulejos por motivos de época (chamado por quem os acrescenta)
+    window.mosaicoSemear = (fracao = 0.15) => {
+      if (!extra()) return;
+      grelha.querySelectorAll(".fila").forEach((fila) => {
+        const k = fila.children.length / 2;
+        for (let i = 0; i < k; i++) {
+          if (Math.random() >= fracao) continue;
+          const novo = azulejo(true);
+          fila.querySelectorAll(`.azulejo[data-i="${i}"]`).forEach((g) => { g.innerHTML = novo; });
+        }
+      });
+    };
 
     // ---------- trocar azulejos ----------
     // O azulejo e o seu gémeo na segunda metade da fila trocam juntos, para o ciclo continuar sem saltos.
