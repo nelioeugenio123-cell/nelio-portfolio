@@ -143,7 +143,7 @@ window.CONTEUDO = {
     { nome: "Photoshop", tipo: "Edição de imagem e artes", logo: "img/ferramentas/photoshop.svg" },
     { nome: "Illustrator", tipo: "Logótipos e ilustração vetorial", logo: "img/ferramentas/illustrator.svg" },
     { nome: "InDesign", tipo: "Paginação de catálogos e impressos", logo: "" },
-    { nome: "Blender", tipo: "Modelação e animação 3D", logo: "" }
+    { nome: "Blender", tipo: "Modelação e animação 3D", logo: "img/ferramentas/blender.png" }
   ],
 
   // IA e ferramentas de código (página Sobre).
