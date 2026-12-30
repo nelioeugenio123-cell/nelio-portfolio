@@ -7,7 +7,7 @@
    No Início:
    - neve a cair no fundo do topo, com flocos de cristal e profundidade
    - a neve desvia-se do rato / do dedo e vai assentando no fundo do topo
-   - "Boas Festas" junto ao "Disponível", botão com floco para ligar /
+   - "Boas Festas" por cima do nome, botão com floco para ligar /
      desligar a neve (fica guardado)
    - azulejos de Natal no mosaico (estrela, floco em píxeis, presente em
      circuito, árvore de triângulos)
@@ -38,7 +38,8 @@
 .hero > .wrap{position:relative;z-index:1}
 .natal-neve{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
 .natal-neve.vis{opacity:1}
-.natal-voto{display:inline-flex;align-items:center;gap:6px;margin-left:2px;padding-left:12px;border-left:1px solid var(--linha);font-weight:600;font-size:15px;color:var(--mute)}
+.natal-voto{display:inline-flex;align-items:center;gap:6px;width:fit-content;font-weight:600;font-size:15px;color:var(--mute)}
+@media (min-width:960px){.natal-voto{grid-column:1;grid-row:1;align-self:end;margin-top:24px}}
 .natal-voto svg{width:14px;height:14px;color:var(--acento)}
 .natal-btn{position:absolute;z-index:2;right:max(5vw,16px);top:14px;width:38px;height:38px;display:grid;place-items:center;padding:0;border-radius:50%;
   border:1px solid var(--vidro-borda);background:var(--vidro);color:var(--ink);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
@@ -56,7 +57,6 @@
 .chamada .natal-2027 svg{flex:none;width:15px;height:15px;color:var(--acento)}
 .natal-rajada{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
 @media (max-width:959px){.natal-btn{top:10px;width:34px;height:34px}}
-@media (max-width:520px){.natal-voto{display:none}}
 `;
   const st = document.createElement("style");
   st.textContent = css;
@@ -105,13 +105,13 @@
   /* ---------- só no Início ---------- */
   if (!hero) return;
 
-  // "Boas Festas" junto ao "Disponível para projetos"
-  const quem = hero.querySelector(".quem");
-  if (quem) {
+  // "Boas Festas" por cima do nome
+  const nome = hero.querySelector("h1");
+  if (nome) {
     const v = document.createElement("span");
     v.className = "natal-voto";
     v.innerHTML = FLOCO + "Boas Festas";
-    quem.appendChild(v);
+    nome.before(v);
   }
 
   // azulejos de Natal no mosaico, no mesmo traço dos outros (viewBox 0 0 100 100)

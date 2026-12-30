@@ -132,11 +132,11 @@
       lista = (marcados.length ? marcados : lista).slice(0, limite);
     }
     $("#grelha").innerHTML = lista.length
-      ? lista.map(({ p, i }) => `<button type="button" class="card" data-i="${i}">
+      ? lista.map(({ p, i }) => `<a class="card" href="projeto/${esc(p.slug)}.html" data-i="${i}">
           <span class="thumb">${capa(p, i)}${p.video ? `<video class="previa" src="${esc(p.video)}" muted loop playsinline preload="none" aria-hidden="true"></video><span class="selo-video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Vídeo</span>` : revela(p)}</span>
           <span class="card-t">${esc(p.titulo)}</span>
           <span class="card-c">${esc(cats[p.categoria] || "")}</span>
-        </button>`).join("")
+        </a>`).join("")
       : `<p class="vazio">Ainda não há projetos nesta categoria.</p>`;
   };
   if (filtros) filtros.addEventListener("click", (e) => {
@@ -181,7 +181,9 @@
   const dlg = $("#det");
   if (grelha && dlg) grelha.addEventListener("click", (e) => {
     const card = e.target.closest(".card");
-    if (!card) return;
+    // o cartão é um link para a página do projeto; o clique normal abre a janela rápida
+    if (!card || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !dlg.showModal) return;
+    e.preventDefault();
     const i = +card.dataset.i, p = C.projetos[i];
     const varias = !p.video && (p.imagens || []).length > 1;
     $("#det-media").classList.toggle("varias", varias);
@@ -199,8 +201,9 @@
       ? bloco("O desafio", p.desafio) + bloco("O que fiz", p.solucao) + bloco("Porque fiz assim", p.porque) + bloco("O resultado", p.resultado)
       : `<p>${esc(p.resumo || "")}</p>`;
     $("#det-links").innerHTML = (p.links || [])
-      .map((l) => `<a class="btn cheio" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("");
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+      .map((l) => `<a class="btn cheio" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")
+      + `<a class="btn" href="projeto/${esc(p.slug)}.html">Página do projeto</a>`;
+    dlg.showModal();
     dlg.scrollTop = 0;
   });
   if (dlg) {
@@ -308,8 +311,9 @@
     let antes = null;
     try {
       const h = sessionStorage.getItem("aba");
-      if (h) antes = nav.querySelector(`a[href="${h}"]`);
-      if (atual) sessionStorage.setItem("aba", atual.getAttribute("href"));
+      // só o nome do ficheiro: nas páginas dos projetos os links começam por "../"
+      if (h) antes = nav.querySelector(`a[href$="${h}"]`);
+      if (atual) sessionStorage.setItem("aba", atual.getAttribute("href").replace("../", ""));
     } catch (e) {}
     if (antes && antes !== atual && serve(antes) && serve(atual)) {
       ir(antes, true);

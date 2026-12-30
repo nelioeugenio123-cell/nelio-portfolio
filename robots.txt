@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nelio-portfolio.vercel.app/sitemap.xml

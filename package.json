@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "description": "Site de Nélio Chiulele. Estático; a pasta api/ tem a função das avaliações.",
+  "scripts": {
+    "paginas": "node gerar.mjs"
+  },
   "dependencies": {
     "@vercel/blob": "^2.9.0"
   }
